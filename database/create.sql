@@ -1,0 +1,81 @@
+--UML Diagram: https://www.figma.com/board/RsK2rLz4OSzpTExc1YQxea/LTW-Database?node-id=105-941&t=im9N3WMjePzROZt1-1 
+
+-- Drop existing tables if they exist
+DROP TABLE IF EXISTS "User";
+DROP TABLE IF EXISTS "Category";
+DROP TABLE IF EXISTS "TutoringSession";
+DROP TABLE IF EXISTS "Review";
+DROP TABLE IF EXISTS "Subscription";
+DROP TABLE IF EXISTS "SessionCategory";
+DROP TABLE IF EXISTS "Transaction";
+
+-- User Table
+CREATE TABLE "User" (
+    "id" INTEGER NOT NULL PRIMARY KEY,
+    "name" TEXT NOT NULL,
+    "email" TEXT NOT NULL UNIQUE,
+    "password" TEXT NOT NULL,
+    "phone_number" TEXT NOT NULL UNIQUE,
+    "is_tutor" BOOLEAN NOT NULL DEFAULT 0
+);
+
+-- Category Table
+CREATE TABLE "Category" (
+    "id" INTEGER NOT NULL PRIMARY KEY,
+    "name" TEXT NOT NULL UNIQUE
+);
+
+-- Tutoring Session Table
+CREATE TABLE "TutoringSession" (
+    "id" INTEGER NOT NULL PRIMARY KEY,
+    "title" TEXT NOT NULL,
+    "description" TEXT NOT NULL,
+    "user_id" INTEGER NOT NULL,
+    "price" FLOAT NOT NULL CHECK("price" > 0),
+    "start_time" DATETIME NOT NULL,
+    "end_time" DATETIME NOT NULL,
+    FOREIGN KEY("user_id") REFERENCES "User"("id")
+);
+
+-- Review Table
+CREATE TABLE "Review" (
+    "id" INTEGER NOT NULL PRIMARY KEY,
+    "session_id" INTEGER NOT NULL,
+    "user_id" INTEGER NOT NULL,
+    "rating" INTEGER NOT NULL CHECK("rating" BETWEEN 1 AND 5),
+    "comment" TEXT,
+    FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id"),
+    FOREIGN KEY("user_id") REFERENCES "User"("id")
+);
+
+-- Subscription Table (Users subscribing to sessions)
+CREATE TABLE "Subscription" (
+    "user_id" INTEGER NOT NULL,
+    "session_id" INTEGER NOT NULL,
+    PRIMARY KEY("user_id", "session_id"),
+    FOREIGN KEY("user_id") REFERENCES "User"("id"),
+    FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id")
+);
+
+-- Many-to-Many Relationship: Sessions and Categories
+CREATE TABLE "SessionCategory" (
+    "session_id" INTEGER NOT NULL,
+    "category_id" INTEGER NOT NULL,
+    PRIMARY KEY("session_id", "category_id"),
+    FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id"),
+    FOREIGN KEY("category_id") REFERENCES "Category"("id")
+);
+
+-- Transaction Table
+CREATE TABLE "Transaction" (
+    "id" INTEGER NOT NULL PRIMARY KEY,
+    "session_id" INTEGER NOT NULL,
+    "client_id" INTEGER NOT NULL,
+    "tutor_id" INTEGER NOT NULL,
+    "amount" FLOAT NOT NULL CHECK("amount" > 0),
+    "status" TEXT NOT NULL CHECK("status" IN ('Pending', 'Completed', 'Cancelled')),
+    "timestamp" DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id"),
+    FOREIGN KEY("client_id") REFERENCES "User"("id"),
+    FOREIGN KEY("tutor_id") REFERENCES "User"("id")
+);
