@@ -133,15 +133,4 @@ INSERT INTO "Review" ("id", "session_id", "user_id", "rating", "comment") VALUES
 (9, 9, 19, 3, 'Could be more structured.'),
 (10, 10, 20, 4, 'Fun and informative.');
 
--- Sample Transactions
-INSERT INTO "Transaction" ("id", "session_id", "client_id", "tutor_id", "amount", "status") VALUES
-(1, 1, 2, 1, 20.0, 'Completed'),
-(2, 2, 4, 3, 25.0, 'Completed'),
-(3, 3, 7, 5, 30.0, 'Pending'),
-(4, 4, 9, 6, 22.0, 'Completed'),
-(5, 5, 11, 8, 18.0, 'Completed'),
-(6, 6, 13, 10, 20.0, 'Completed'),
-(7, 7, 15, 12, 28.0, 'Cancelled'),
-(8, 8, 17, 14, 35.0, 'Completed'),
-(9, 9, 19, 16, 18.0, 'Completed'),
-(10, 10, 20, 18, 24.0, 'Completed');
+-- Transactions (added via triggers)
