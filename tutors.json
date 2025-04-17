@@ -1,0 +1,25 @@
+[
+    {
+      "id": 1,
+      "name": "Jane Doe",
+      "subject": "Math & Physics",
+      "price": "$20/hour",
+      "rating": "4.7",
+      "image": "professor1.jpeg",
+      "bio": "Jane is passionate about helping students excel in STEM subjects...",
+      "experience": "BS in Physics, 3 years tutoring high school, 2 years SAT prep.",
+      "subjects": ["Algebra", "Calculus", "Physics"]
+    },
+    {
+      "id": 2,
+      "name": "Carl Smith",
+      "subject": "English Literature",
+      "price": "$25/hour",
+      "rating": "4.8",
+      "image": "professor2.jpeg",
+      "bio": "Carl specializes in essay writing and literature analysis.",
+      "experience": "MA in English Lit, 5 years teaching A-Levels.",
+      "subjects": ["Shakespeare", "Modern Poetry", "Essay Writing"]
+    }
+  ]
+  
