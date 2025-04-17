@@ -1,0 +1,42 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build output
+dist/
+build/
+out/
+.temp/
+.cache/
+.next/
+.vercel/
+.storybook/
+coverage/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Environment files
+.env
+.env.*.local
+!.env.example
+
+# Logs
+*.log
+
+# Optional: Ignore generated files by bundlers/transpilers
+*.map
+
+# Svelte/Vite specific (caso uses)
+.svelte-kit/
