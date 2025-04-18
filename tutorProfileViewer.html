@@ -39,18 +39,25 @@
     </section>
 
     <script>
-        // Load header
         fetch('header.html')
-            .then(res => {
-                if (!res.ok) throw new Error("Fetch failed: " + res.status);
-                return res.text();
-            })
+            .then(res => res.text())
             .then(data => {
                 document.getElementById('header-placeholder').innerHTML = data;
+
+                const script = document.createElement('script');
+                script.src = 'header.js';
+                script.onload = () => {
+                    if (typeof initHeaderEvents === 'function') {
+                        initHeaderEvents();
+                    } else {
+                        console.error("initHeaderEvents not found!");
+                    }
+                };
+                document.body.appendChild(script);
             })
             .catch(err => console.error("Header load error:", err));
     </script>
-
+    
     <script>
         const urlParams = new URLSearchParams(window.location.search);
         const tutorId = urlParams.get("id");

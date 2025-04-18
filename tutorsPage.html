@@ -102,27 +102,24 @@
 
     <script>
         fetch('header.html')
-            .then(res => {
-                if (!res.ok) throw new Error("Fetch failed: " + res.status);
-                return res.text();
-            })
+            .then(res => res.text())
             .then(data => {
                 document.getElementById('header-placeholder').innerHTML = data;
-    
-                setTimeout(() => {
-                    const tutorsNavLink = document.querySelector('#header-placeholder #nav-tutors');
-                    if (tutorsNavLink) {
-                        tutorsNavLink.classList.add('active');
-    
-                        tutorsNavLink.addEventListener('click', (e) => {
-                            e.preventDefault();
-                            location.reload();
-                        });
+
+                const script = document.createElement('script');
+                script.src = 'header.js';
+                script.onload = () => {
+                    if (typeof initHeaderEvents === 'function') {
+                        initHeaderEvents();
+                    } else {
+                        console.error("initHeaderEvents not found!");
                     }
-                }, 0); 
+                };
+                document.body.appendChild(script);
             })
             .catch(err => console.error("Header load error:", err));
     </script>
+    
     
 
     <script>
