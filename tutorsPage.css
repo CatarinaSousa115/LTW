@@ -1,5 +1,3 @@
-/* Boz Sizing */
-
 *,
 *::before,
 *::after {
@@ -48,54 +46,6 @@ body {
     flex-direction: column;
 }
 
-.top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 2rem;
-    background: white;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.top button{
-    background-color: #1761FF;
-    color: white;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.logo {
-    font-size: 24px;
-    color: #1761FF;
-    font-weight: 800;
-    font-style: italic;
-    letter-spacing: 1px;
-}
-
-.nav-items a {
-    color: #333;
-    font-weight: 500;
-    padding: 0 1rem;
-    transition: color 0.2s;
-}
-
-.nav-items a:hover {
-    color: #1761FF;
-}
-
-.nav-items a.active {
-    color: #1761FF;
-    font-weight: 700;
-    text-decoration: underline;
-    pointer-events: none;
-}
-
-
 #tutorSearch {
     padding: 20px;
     background-color: #1760ff50;
@@ -110,7 +60,7 @@ body {
     font-weight: 700;
     margin-bottom: 1.5rem;
     color: #222;
-    
+
 }
 
 #tutorSearch::after {
@@ -177,7 +127,7 @@ body {
     background-color: #1760ff50;
     gap: 20px;
     padding: 20px;
-    
+
 }
 
 .tutorCard {
@@ -285,4 +235,17 @@ body {
 .pagination a.disabled {
     color: grey;
     pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    #tutorList {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem;
+    }
+
+    .tutorCard {
+        max-width: 90%;
+    }
 }

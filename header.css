@@ -13,37 +13,12 @@ html {
     text-size-adjust: none;
 }
 
-h1,
-h2,
-h3,
-h4 {
-    text-wrap: balance;
-}
-
-img,
-picture {
-    max-width: 100%;
-    display: block;
-}
-
 textarea:not([rows]) {
     min-height: 10em;
 }
 
 :target {
     scroll-margin-block: 5ex;
-}
-
-body {
-    min-height: 100vh;
-    line-height: 1.5;
-    background: linear-gradient(to bottom right, #e4ecff, #cdddff);
-    color: #333;
-    font-family: 'Inter', sans-serif;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
 }
 
 .top {
@@ -56,9 +31,20 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
+    flex-wrap: wrap;
 }
 
-.top button{
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.top-right a {
+    text-decoration: none;
+}
+
+#login-btn {
     background-color: #1761FF;
     color: white;
     border: none;
@@ -67,7 +53,7 @@ body {
     cursor: pointer;
 }
 
-.logo {
+#logo {
     font-size: 24px;
     color: #1761FF;
     font-weight: 800;
@@ -75,13 +61,50 @@ body {
     letter-spacing: 1px;
 }
 
-.nav-items a {
+#nav-items {
+    display: flex;
+    gap: 1rem;
+}
+
+#nav-items a {
     color: #333;
     font-weight: 500;
     padding: 0 1rem;
     transition: color 0.2s;
 }
 
-.nav-items a:hover {
+#nav-items a:hover {
     color: #1761FF;
+}
+
+#mobile-menu {
+    display: none;
+    font-size: 1rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+    #nav-items {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background-color: white;
+        border: 1px solid #ddd;
+        width: 150px;
+        box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+    }
+
+    #nav-items.show {
+        display: flex;
+    }
+
+    #mobile-menu {
+        display: block;
+    }
 }
