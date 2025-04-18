@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Apply as a Tutor - Eureka</title>
+  <link rel="stylesheet" href="tutorApplication.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="logo">EUREKA</div>
+
+  <div class="application-wrapper">
+    <div class="application-container">
+      <h2>Tutor Application Form</h2>
+
+      <form class="application-form" action="#" method="post">
+        <div class="input-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+
+        <div class="input-group">
+          <label for="subjects">Subjects You Can Teach</label>
+          <input type="text" id="subjects" name="subjects" placeholder="e.g. Math, Physics, English" required />
+        </div>
+
+        <div class="input-group">
+          <label for="bio">Tell us about yourself</label>
+          <textarea id="bio" name="bio" rows="5" placeholder="Why do you want to be a tutor?" required></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="availability">Availability</label>
+          <input type="text" id="availability" name="availability" placeholder="e.g. Weekdays 4-7pm" required />
+        </div>
+
+        <button type="submit">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

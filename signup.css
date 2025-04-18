@@ -82,7 +82,7 @@ body {
     color: #333;
 }
 
-button[type="submit"] {
+#signup-btn2 {
     width: 100%;
     padding: 10px;
     background-color: #1761FF;
@@ -94,7 +94,7 @@ button[type="submit"] {
     transition: background-color 0.3s ease;
 }
 
-button[type="submit"]:hover {
+#signup-btn2:hover {
     background-color: #0f4bd4;
 }
 

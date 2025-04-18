@@ -1,9 +1,9 @@
-// header.js
 function initHeaderEvents() {
     const loginBtn = document.querySelector('#header-placeholder #login-btn');
     const menuBtn = document.querySelector('#header-placeholder #mobile-menu');
     const nav = document.querySelector('#header-placeholder #nav-items');
-    const tutorsLink = document.querySelector('#header-placeholder #nav-tutors');
+
+    const navLinks = document.querySelectorAll('#header-placeholder nav a');
 
     if (loginBtn) {
         loginBtn.addEventListener('click', () => {
@@ -17,11 +17,13 @@ function initHeaderEvents() {
         });
     }
 
-    if (tutorsLink) {
-        tutorsLink.classList.add('active');
-        tutorsLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            alert('You clicked Tutors!');
-        });
-    }
+    const currentPage = window.location.pathname.split('/').pop();
+
+    navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === currentPage) {
+            link.classList.add('active');
+        }
+    });
+
 }
