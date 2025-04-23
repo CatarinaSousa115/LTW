@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EUREKA</title>
+    <link href="mainPage.css" rel="stylesheet">
+    <link href="header.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <script>
+        fetch('header.html')
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+
+                const script = document.createElement('script');
+                script.src = 'header.js';
+                script.onload = () => {
+                    if (typeof initHeaderEvents === 'function') {
+                        initHeaderEvents();
+                    } else {
+                        console.error("initHeaderEvents not found!");
+                    }
+                };
+                document.body.appendChild(script);
+            })
+            .catch(err => console.error("Header load error:", err));
+    </script>
+
+    <nav id="navbar">
+        <header>
+            <div id="header">
+                <div id="image">
+                    <img src="images_main/mainPage.png" alt="main" id="main">
+                </div>
+                <div id="text">
+                    <p>Your Mind. Your Moment. Unlock Your Potential. </p>
+                    <h1>EUREKA Online Tutors</h1>
+                    <p>Find expert tutors tailored to your goals, learn at your own pace with full flexibility, and
+                        transform your time into lasting knowledge — all online, all in one convenient platform. </p>
+                    <button onclick="window.location.href='tutorsPage.html'" id="FindTutor">Find a Tutor</button>
+                </div>
+
+            </div>
+
+            <div id="body">
+                <h1>How It Works – Quick, Easy and Effective</h1>
+                <p>Find the Perfect Online Tutor in Minutes</p>
+
+                <div id="tutoringProcess">
+                    <div id="find">
+                        <img src="images_main/step1.svg" alt="step1" id="step1">
+                        <h2>Click Find A Tutor</h2>
+                        <p>
+                            Click “Find a Tutor” to get started. Share more details to match with the right tutors —
+                            create a post and send it to qualified ones.
+                        </p>
+                    </div>
+
+                    <div id="bids">
+                        <img src="images_main/step2.svg" alt="step2" id="step2">
+                        <h2>Receive Bids from Top Tutors</h2>
+                        <p>
+                            Tutors who are available and ready to help will bid on your request. You’ll get fast
+                            responses and competitive offers from experienced educators.
+                        </p>
+                    </div>
+
+                    <div id="choose">
+                        <img src="images_main/step3.svg" alt="step3" id="step3">
+                        <h2>Hire the Right Tutor for You</h2>
+                        <p>
+                            Browse tutor profiles, compare hourly rates, and check reviews. Once you’ve found your
+                            favorites,connect easily through chat, phone, or video call.
+                        </p>
+                    </div>
+                    <div id="classes">
+                        <img src="images_main/step4.svg" alt="step4" id="step4">
+                        <h2>Have Your Classes — Anytime, Anywhere</h2>
+                        <p>
+                            Schedule sessions at your convenience. All classes are recorded for future review, and
+                            payments are processed securely via Stripe.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+</body>
+
+</html>
