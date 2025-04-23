@@ -1,0 +1,149 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    text-wrap: balance;
+}
+
+img,
+picture {
+    max-width: 100%;
+    display: block;
+}
+
+textarea:not([rows]) {
+    min-height: 10em;
+}
+
+:target {
+    scroll-margin-block: 5ex;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+    background: linear-gradient(to bottom right, #e4ecff, #cdddff);
+    color: #fff5e1;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.tutor-wrapper{
+    padding: 5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+#Welcome{
+    padding: 2rem;
+    background-color: #2b53ab;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    h1{
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+    p{
+        font-weight: 500;
+        margin-bottom: 1.5rem;
+        align-items: start;
+    }
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 400px;
+}
+
+#applyBtn{
+    width: 100%;
+    padding: 10px;
+    background-color: #fff5e1;
+    color: #2b53ab;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.benefits {
+    position: relative;
+    background-color: #fff5e1;
+    padding: 2rem;
+    align-self: flex-end;
+    margin-right: 2rem;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 100%;
+    color: #2b53ab;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+.mouse-icon{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 36px; 
+    height: auto;
+    background-color: #fff;
+    padding: 4px;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.benefits h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.benefits ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    font-weight: 500;
+}
+
+.benefits li {
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.testimonial {
+    max-width: 480px;
+    font-style: italic;
+    color: #e0e0ff;
+    text-align: center;
+}
+
+.testimonial cite {
+    display: block;
+    margin-top: 0.5rem;
+    font-style: normal;
+    font-weight: 600;
+    color: #d0d0ff;
+}

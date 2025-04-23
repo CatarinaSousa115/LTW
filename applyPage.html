@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutors</title>
+    <link rel="stylesheet" href="applyPage.css">
+    <link rel="stylesheet" href="header.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+    <div class="tutor-wrapper">
+        <div id="Welcome">
+            <header>
+                <h1>Become a Tutor</h1>
+            </header>
+            <p> We're seeking dedicated, experienced, and approachable tutors who are passionate about education and
+                committed to helping students reach their full potential.</p>
+            <p> If this is you, apply now! </p>
+            <button id="applyBtn"> Apply </button>
+        </div>
+    </div>
+
+    <section class="benefits">
+        <img src="click.png" alt="Mouse Icon" class="mouse-icon">
+        <h2>Why Tutor With Us?</h2>
+        <ul>
+          <li>📅 Flexible hours to match your schedule</li>
+          <li>💸 Competitive pay and prompt payments</li>
+          <li>🌍 Work from anywhere, anytime</li>
+          <li>🤝 Be part of a supportive, growing community</li>
+        </ul>
+      </section>
+  
+      <section class="testimonial">
+        <blockquote>
+          “Tutoring with Eureka has been an amazing experience. I get to help students and grow my skills while earning!”
+        </blockquote>
+        <cite>— Alex R., Tutor</cite>
+      </section>
+    </div>
+
+
+    <script>
+        fetch('header.html')
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+
+                const script = document.createElement('script');
+                script.src = 'header.js';
+                script.onload = () => {
+                    if (typeof initHeaderEvents === 'function') {
+                        initHeaderEvents();
+                    } else {
+                        console.error("initHeaderEvents not found!");
+                    }
+                };
+                document.body.appendChild(script);
+            })
+            .catch(err => console.error("Header load error:", err));
+    </script>
+
+
+</body>
+
+</html>
