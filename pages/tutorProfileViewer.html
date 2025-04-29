@@ -5,8 +5,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tutor Profile</title>
-    <link rel="stylesheet" href="tutorProfileViewer.css" />
-    <link rel="stylesheet" href="header.css" />
+    <link rel="stylesheet" href="../style/tutorProfileViewer.css" />
+    <link rel="stylesheet" href="../style/header.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
 </head>
 
@@ -45,7 +45,7 @@
                 document.getElementById('header-placeholder').innerHTML = data;
 
                 const script = document.createElement('script');
-                script.src = 'header.js';
+                script.src = 'js/header.js';
                 script.onload = () => {
                     if (typeof initHeaderEvents === 'function') {
                         initHeaderEvents();

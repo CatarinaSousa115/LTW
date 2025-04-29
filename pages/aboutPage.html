@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EUREKA</title>
-    <link href="aboutPage.css" rel="stylesheet">
-    <link href="header.css" rel="stylesheet" />
+    <link href="../style/aboutPage.css" rel="stylesheet">
+    <link href="../style/header.css" rel="stylesheet" />
 </head>
 
 <body>
@@ -19,7 +19,7 @@
                 document.getElementById('header-placeholder').innerHTML = data;
 
                 const script = document.createElement('script');
-                script.src = 'header.js';
+                script.src = 'js/header.js';
                 script.onload = () => {
                     if (typeof initHeaderEvents === 'function') {
                         initHeaderEvents();

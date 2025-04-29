@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EUREKA</title>
-    <link href="mainPage.css" rel="stylesheet">
-    <link href="header.css" rel="stylesheet" />
+    <link href="../style/mainPage.css" rel="stylesheet">
+    <link href="../style/header.css" rel="stylesheet" />
 </head>
 
 <body>
@@ -19,7 +19,7 @@
                 document.getElementById('header-placeholder').innerHTML = data;
 
                 const script = document.createElement('script');
-                script.src = 'header.js';
+                script.src = 'js/header.js';
                 script.onload = () => {
                     if (typeof initHeaderEvents === 'function') {
                         initHeaderEvents();
@@ -36,7 +36,7 @@
         <header>
             <div id="header">
                 <div id="image">
-                    <img src="images_main/mainPage.png" alt="main" id="main">
+                    <img src="../images/main/mainPage.png" alt="main" id="main">
                 </div>
                 <div id="text">
                     <p>Your Mind. Your Moment. Unlock Your Potential. </p>
@@ -54,7 +54,7 @@
 
                 <div id="tutoringProcess">
                     <div id="find">
-                        <img src="images_main/step1.svg" alt="step1" id="step1">
+                        <img src="../images/main/step1.svg" alt="step1" id="step1">
                         <h2>Click Find A Tutor</h2>
                         <p>
                             Click “Find a Tutor” to get started. Share more details to match with the right tutors —
@@ -63,7 +63,7 @@
                     </div>
 
                     <div id="bids">
-                        <img src="images_main/step2.svg" alt="step2" id="step2">
+                        <img src="../images/main/step2.svg" alt="step2" id="step2">
                         <h2>Receive Bids from Top Tutors</h2>
                         <p>
                             Tutors who are available and ready to help will bid on your request. You’ll get fast
@@ -72,7 +72,7 @@
                     </div>
 
                     <div id="choose">
-                        <img src="images_main/step3.svg" alt="step3" id="step3">
+                        <img src="../images/main/step3.svg" alt="step3" id="step3">
                         <h2>Hire the Right Tutor for You</h2>
                         <p>
                             Browse tutor profiles, compare hourly rates, and check reviews. Once you’ve found your
@@ -80,7 +80,7 @@
                         </p>
                     </div>
                     <div id="classes">
-                        <img src="images_main/step4.svg" alt="step4" id="step4">
+                        <img src="../images/main/step4.svg" alt="step4" id="step4">
                         <h2>Have Your Classes — Anytime, Anywhere</h2>
                         <p>
                             Schedule sessions at your convenience. All classes are recorded for future review, and
