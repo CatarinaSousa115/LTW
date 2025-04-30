@@ -17,6 +17,7 @@ CREATE TABLE "User" (
     "password" TEXT NOT NULL,
     "phone_number" TEXT NOT NULL UNIQUE,
     "is_tutor" BOOLEAN NOT NULL DEFAULT 0
+    "hours" INTEGER NOT NULL DEFAULT 0,
 );
 
 -- Category Table

@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tutors</title>
-    <link rel="stylesheet" href="tutorsPage.css">
-    <link rel="stylesheet" href="header.css" />
+    <link rel="stylesheet" href="../style/tutorsPage.css">
+    <link rel="stylesheet" href="../style/header.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 </head>
 
@@ -66,7 +66,7 @@
 
     <div id="tutorList">
         <div class="tutorCard">
-            <img src="professor1.jpeg" alt="Tutor Profile" class="tutorImage">
+            <img src="../images/tutors/professor1.jpeg" alt="Tutor Profile" class="tutorImage">
             <div class="tutorInfo">
                 <h3>Shanisse Doe</h3>
                 <p>Subject: Math</p>
@@ -76,7 +76,7 @@
             </div>
         </div>
         <div class="tutorCard">
-            <img src="professor2.jpeg" alt="Tutor Profile" class="tutorImage">
+            <img src="../images/tutors/professor2.jpeg" alt="Tutor Profile" class="tutorImage">
             <div class="tutorInfo">
                 <h3>Carl Smith</h3>
                 <p>Subject: English Literature</p>
@@ -107,7 +107,7 @@
                 document.getElementById('header-placeholder').innerHTML = data;
 
                 const script = document.createElement('script');
-                script.src = 'header.js';
+                script.src = 'js/header.js';
                 script.onload = () => {
                     if (typeof initHeaderEvents === 'function') {
                         initHeaderEvents();
@@ -124,6 +124,7 @@
 
     <script>
         function viewProfile(id) {
+            console.log("Redirecting to profile:", id);
             window.location.href = `tutorProfileViewer.html?id=${id}`;
         }
     </script>
