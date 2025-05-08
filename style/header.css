@@ -43,19 +43,19 @@
     letter-spacing: 1px;
 }
 
-#nav-items {
+#pages {
     display: flex;
     gap: 1rem;
 }
 
-#nav-items a {
+#pages a {
     color: #333;
     font-weight: 500;
     padding: 0 1rem;
     transition: color 0.2s;
 }
 
-#nav-items a:hover {
+#pages a:hover {
     color: #1761FF;
 }
 
@@ -69,7 +69,7 @@
 
 @media (max-width: 768px) {
 
-    #nav-items {
+    #pages {
         display: none;
         flex-direction: column;
         position: absolute;
@@ -82,7 +82,7 @@
         z-index: 1000;
     }
 
-    #nav-items.show {
+    #pages.show {
         display: flex;
     }
 

@@ -7,17 +7,17 @@ function initHeaderEvents() {
 
     if (loginBtn) {
         loginBtn.addEventListener('click', () => {
-            window.location.href = 'login.html';
+            window.location.href = 'pages/login.html';
         });
     }
 
     if (menuBtn && nav) {
         menuBtn.addEventListener('click', () => {
-            nav.classList.toggle('show');
+            nav.classList.toggle('show'); 
         });
     }
 
-    const currentPage = window.location.pathname.split('/').pop();
+    const currentPage = window.location.pathname.split('/').filter(segment => segment).pop();
 
     navLinks.forEach(link => {
         const href = link.getAttribute('href');

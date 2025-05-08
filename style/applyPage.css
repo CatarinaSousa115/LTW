@@ -1,0 +1,230 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    text-wrap: balance;
+}
+
+img,
+picture {
+    max-width: 100%;
+    display: block;
+}
+
+textarea:not([rows]) {
+    min-height: 10em;
+}
+
+:target {
+    scroll-margin-block: 5ex;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+    background: linear-gradient(to bottom right, #ebf1ff, #d6e4ff);
+    color: #fff5e1;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+
+#Welcome {
+    background-color: #2b53ab;
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    padding: 2rem 2rem 0;
+    text-align: start;
+    flex-wrap: wrap;
+    
+    align-items: center;
+    justify-content: center;
+    #text{
+        flex: 1;
+        color: #fff5e1;
+        max-width: 600px;
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        p {
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            align-items: start;
+        }
+    }
+
+    #applyBtn {
+        align-self: center;
+        background-color: #fff5e1;
+        color: #2b53ab;
+        border: none;
+        border-radius: 5px;
+        display: block;
+        margin: 1rem auto 0 auto;
+        padding: 10px 20px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    
+        &:hover {
+            background-color: #eee5d4;
+        }
+    }
+    
+    #onlineTutor {
+        flex: 2;
+        width: 40%;
+        max-width: 300px;
+        height: auto;
+        border-radius: 10px;
+        margin: 2rem;
+        align-self: flex-start;
+    
+    }
+}
+
+#body{
+    color: #2b53ab;
+    display: flex;
+    flex-direction: column;
+    font-size: small;
+    gap: 10px;
+    padding: 2rem;
+
+    section {
+        padding: 3rem 1.5rem;
+        max-width: 900px;
+        margin: 0 auto;
+        color: #2b53ab;
+      }
+      
+      h2 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+      
+      .features-list {
+        list-style: none;
+        padding-left: 0;
+        line-height: 1.8;
+        font-size: 1.1rem;
+      }
+      
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+      
+      .step h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+      }
+      
+      .faq-item {
+        margin-bottom: 1.5rem;
+      }
+      
+      
+      .divider-line {
+        content: "";
+        display: block;
+        height: 2px;
+        width: 100%;
+        background: linear-gradient(to right, transparent, #2b53ab, transparent);
+        margin: 2rem 0;
+    }
+    
+    }
+    
+    .final-cta {
+      background-color: #2b53ab;
+      color: #fff5e1;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    
+    .final-cta button {
+      background-color: #fff5e1;
+      color: #2b53ab;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    
+    .final-cta button:hover {
+      background-color: #eee5d4;
+    }
+
+    @media (max-width: 768px) {
+        #Welcome {
+          flex-direction: column;
+          text-align: center;
+          padding: 1.5rem 1rem;
+        }
+      
+        #Welcome #onlineTutor {
+          width: 80%;
+          max-width: 250px;
+          margin: 1rem auto;
+          align-self: center;
+        }
+      
+        #Welcome #text {
+          max-width: 100%;
+        }
+      
+        #body {
+          padding: 1.5rem 1rem;
+        }
+      
+        #body section {
+          padding: 2rem 1rem;
+        }
+      
+        .steps {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+      
+        .features-list {
+          font-size: 1rem;
+        }
+      
+        .final-cta {
+          padding: 2rem 1rem;
+        }
+      
+        .final-cta button {
+          width: 100%;
+          max-width: 300px;
+        }
+      }
+      
