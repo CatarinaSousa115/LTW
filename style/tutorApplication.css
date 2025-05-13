@@ -17,6 +17,7 @@ body {
 }
 
 #logo {
+  text-decoration: none;
   font-size: 24px;
   color: #1761FF;
   font-weight: 800;
@@ -68,6 +69,9 @@ body {
   border-radius: 8px;
   border: 1px solid #ccc;
   box-sizing: border-box;
+  resize: vertical;
+  max-height: 200px;
+  overflow: auto;
 }
 
 button[type="submit"] {
