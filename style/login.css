@@ -35,39 +35,40 @@ textarea:not([rows]) {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: #f4f6fa;
-  height: 100vh;
-  margin: 0;
-  position: relative;
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f6fa;
+    height: 100vh;
+    margin: 0;
+    position: relative;
 }
 
 #logo {
-  font-size: 24px;
-  color: #1761FF;
-  font-weight: 800;
-  font-style: italic;
-  letter-spacing: 1px;
-  position: absolute;
-  top: 20px;
-  left: 30px;
+    text-decoration: none;
+    font-size: 24px;
+    color: #1761FF;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 1px;
+    position: absolute;
+    top: 20px;
+    left: 30px;
 }
 
 .login-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
 }
 
 .login-container {
-  background: white;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  width: 100%;
-  max-width: 400px;
-  text-align: center;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
 }
 
 
