@@ -1,0 +1,251 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    text-wrap: balance;
+}
+
+img,
+picture {
+    max-width: 100%;
+    display: block;
+}
+
+textarea:not([rows]) {
+    min-height: 10em;
+}
+
+:target {
+    scroll-margin-block: 5ex;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+    background: linear-gradient(to bottom right, #e4ecff, #cdddff);
+    color: #333;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#tutorSearch {
+    padding: 20px;
+    background-color: #1760ff50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#tutorSearch h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #222;
+
+}
+
+#tutorSearch::after {
+    content: "";
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(to right, transparent, #1761FF, transparent);
+    margin-top: 2rem;
+}
+
+
+#tutorSearch>div {
+    margin-bottom: 10px;
+}
+
+.selectors {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.selectors>div {
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+    flex: 1;
+}
+
+.selectors label {
+    font-size: 0.75rem;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.selectors select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: white;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.selectors select:focus {
+    border-color: #1761FF;
+    box-shadow: 0 0 0 3px rgba(23, 97, 255, 0.2);
+    outline: none;
+}
+
+#tutorSearch button {
+    background-color: #1761FF;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#tutorList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    background-color: #1760ff50;
+    gap: 20px;
+    padding: 20px;
+
+}
+
+.tutorCard {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 300px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.tutorCard:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(23, 97, 255, 0.15);
+}
+
+.tutorImage {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    object-fit: cover;
+    border: 2px solid #1761FF;
+    padding: 2px;
+    background: white;
+}
+
+.tutorInfo {
+    flex-grow: 1;
+}
+
+.tutorInfo h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 10px 0 5px;
+}
+
+.tutorInfo p {
+    font-size: 0.95rem;
+    margin: 4px 0;
+    color: #555;
+}
+
+.viewProfile {
+    background-color: #1761FF;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.tutorCard button {
+    background-color: #1761FF;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.pagination-container {
+    text-align: center;
+    font-family: sans-serif;
+    background-color: #1760ff50;
+    padding: 10px;
+}
+
+.pagination-container p {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.pagination {
+    display: inline-flex;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 13px;
+}
+
+.pagination a,
+.pagination span {
+    padding: 6px 10px;
+    text-decoration: none;
+    color: #1761FF;
+    border-right: 1px solid #ddd;
+    background-color: white;
+}
+
+.pagination a:last-child,
+.pagination span:last-child {
+    border-right: none;
+}
+
+.pagination a.active {
+    background-color: #1761FF;
+    color: white;
+    font-weight: bold;
+}
+
+.pagination a.disabled {
+    color: grey;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    #tutorList {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem;
+    }
+
+    .tutorCard {
+        max-width: 90%;
+    }
+}

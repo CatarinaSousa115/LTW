@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutor Profile</title>
+  <link rel="stylesheet" href="../style/header.css" />
+  <link rel="stylesheet" href="../style/tutorProfileViewer.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div id="header-placeholder"></div>
+
+  <section class="profile">
+    <div class="profile-card">
+      <div class="profile-top">
+        <img id="profileImage" alt="Tutor" class="profile-pic" />
+        <div class="profile-info">
+          <h2 id="name"></h2>
+          <p id="subject" class="tagline"></p>
+          <p id="rating" class="rating-badge"></p>
+          <p id="price" class="price-tag"></p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>About</h3>
+        <p id="bio">Loading...</p>
+      </div>
+
+      <div class="section">
+        <h3>Subjects</h3>
+        <ul id="subjects" class="tag-list"></ul>
+      </div>
+
+      <div class="section">
+        <h3>Experience</h3>
+        <p id="experience"></p>
+        <div class="hours-highlight">
+            <div>
+              <span class="hours-number" id="hours">0</span>
+              <span class="hours-label">hours taught</span>
+            </div>
+            <div>
+              <span class="hours-number" id="classes">0</span>
+              <span class="hours-label">classes given</span>
+            </div>
+            <div>
+              <span class="hours-number" id="students">0</span>
+              <span class="hours-label">students</span>
+            </div>
+          </div>
+          
+          
+      </div>
+
+      
+
+      <button class="book-button">📚 Book a Session</button>
+
+      <div class="section">
+        <h3>Reviews</h3>
+        <div id="reviews-container">
+          <p>Loading reviews...</p>
+        </div>
+
+        <form id="review-form" class="review-form">
+            <textarea id="review-text" placeholder="Write your review..." required></textarea>
+            <div class="form-actions">
+              <div class="stars">
+                <input type="radio" name="rating" value="5" id="star5"><label for="star5">⭐</label>
+                <input type="radio" name="rating" value="4" id="star4"><label for="star4">⭐</label>
+                <input type="radio" name="rating" value="3" id="star3"><label for="star3">⭐</label>
+                <input type="radio" name="rating" value="2" id="star2"><label for="star2">⭐</label>
+                <input type="radio" name="rating" value="1" id="star1"><label for="star1">⭐</label>
+              </div>
+              <button type="submit" class="book-button">Submit Review</button>
+            </div>
+          </form>
+          
+          
+      </div>
+      
+      
+
+    </div>
+  </section>
+
+  <script>
+    fetch('header.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('header-placeholder').innerHTML = data;
+        const script = document.createElement('script');
+        script.src = 'js/header.js';
+        script.onload = () => {
+          if (typeof initHeaderEvents === 'function') initHeaderEvents();
+        };
+        document.body.appendChild(script);
+      });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const tutorId = urlParams.get("id");
+
+    fetch('/../../tutors.json')
+      .then(res => res.json())
+      .then(tutors => {
+        const tutor = tutors.find(t => t.id == tutorId);
+        if (!tutor) {
+          document.body.innerHTML = "<p>Tutor not found.</p>";
+          return;
+        }
+
+        document.getElementById("name").textContent = tutor.name;
+        document.getElementById("subject").textContent = tutor.subject;
+        document.getElementById("price").textContent = `💰 ${tutor.price}`;
+        document.getElementById("rating").textContent = `⭐ ${tutor.rating}`;
+        document.getElementById("profileImage").src = tutor.image;
+        document.getElementById("bio").textContent = tutor.bio || "No bio available.";
+        document.getElementById("experience").textContent = tutor.experience || "No experience listed.";
+
+        function animateCounter(id, endValue, duration = 1500) {
+  const el = document.getElementById(id);
+  const start = performance.now();
+
+  function update(timestamp) {
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = easeOutQuad(progress);
+    el.textContent = Math.floor(eased * endValue);
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    } else {
+      el.textContent = endValue;
+    }
+  }
+
+  requestAnimationFrame(update);
+
+  function easeOutQuad(t) {
+    return t * (2 - t);
+  }
+}
+
+// Animate each field if it exists
+if (tutor.hours) animateCounter("hours", tutor.hours);
+if (tutor.classes) animateCounter("classes", tutor.classes);
+if (tutor.students) animateCounter("students", tutor.students);
+
+
+        const subjectsList = document.getElementById("subjects");
+        subjectsList.innerHTML = "";
+        (tutor.subjects || []).forEach(sub => {
+          const li = document.createElement("li");
+          li.textContent = sub;
+          subjectsList.appendChild(li);
+        });
+        // Simulated reviews (you can replace with real data or fetch from a server)
+        const reviewsContainer = document.getElementById("reviews-container");
+reviewsContainer.innerHTML = ""; // Clear previous content
+
+(tutor.reviews || []).forEach(review => {
+  const div = document.createElement("div");
+  div.className = "review";
+
+  div.innerHTML = `
+    <div class="reviewer-info">
+      <img src="${review.image}" alt="${review.author}" class="reviewer-pic" />
+      <div>
+        <strong>${review.author}</strong>
+        <div class="review-rating">${'⭐'.repeat(review.rating)}</div>
+      </div>
+    </div>
+    <p class="review-text">${review.content}</p>
+  `;
+
+  reviewsContainer.appendChild(div);
+
+  const form = document.getElementById("review-form");
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const text = document.getElementById("review-text").value.trim();
+  const rating = document.querySelector('input[name="rating"]:checked')?.value;
+
+  if (!text || !rating) return;
+
+  const div = document.createElement("div");
+  div.className = "review";
+  div.innerHTML = `
+    <div class="reviewer-info">
+      <img src="../../images/tutors/default.jpg" alt="Default" class="reviewer-pic" />
+      <div>
+        <strong>You</strong>
+        <div class="review-rating">${'⭐'.repeat(rating)}</div>
+      </div>
+    </div>
+    <p class="review-text">${text}</p>
+  `;
+  reviewsContainer.appendChild(div);
+
+  document.getElementById("review-text").value = "";
+  const checkedStar = document.querySelector('input[name="rating"]:checked');
+  if (checkedStar) checkedStar.checked = false;
+});
+});
+
+
+// Handle form submission for new review (not saved in JSON, just added visually)
+const form = document.getElementById("review-form");
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const text = document.getElementById("review-text").value.trim();
+  if (!text) return;
+
+  const div = document.createElement("div");
+  div.className = "review";
+  div.textContent = `You: ${text}`;
+  reviewsContainer.appendChild(div);
+
+  document.getElementById("review-text").value = "";
+});
+
+      });
+
+    
+  </script>
+</body>
+
+</html>

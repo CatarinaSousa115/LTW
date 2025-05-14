@@ -104,7 +104,7 @@
     const urlParams = new URLSearchParams(window.location.search);
     const tutorId = urlParams.get("id");
 
-    fetch('../tutors.json')
+    fetch('/../tutors.json')
       .then(res => res.json())
       .then(tutors => {
         const tutor = tutors.find(t => t.id == tutorId);

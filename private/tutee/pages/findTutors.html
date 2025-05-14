@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutors</title>
+    <link rel="stylesheet" href="../style/findTutors.css">
+    <link rel="stylesheet" href="../style/header.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+    <nav id="tutorSearch">
+        <header>
+            <h1>Find Your Tutor</h1>
+        </header>
+        <div class="selectors">
+            <div id="chooseLevel">
+                <label for="Level">Level</label>
+                <select name="Level" id="level">
+                    <option value="clear">...</option>
+                    <option value="primary">Primary</option>
+                    <option value="secondary">Secondary</option>
+                </select>
+            </div>
+            <div id="chooseSubject">
+                <label for="Subject">Subject</label>
+                <select name="Subject" id="subject">
+                    <option value="clear">...</option>
+                    <option value="math">Math</option>
+                    <option value="englishLit">English Literature</option>
+                    <option value="science">Science</option>
+                    <option value="biology">Biology</option>
+                    <option value="chem">Chemistry</option>
+                    <option value="physics">Physics</option>
+                    <option value="compsci">Computer Science</option>
+                    <option value="geology">Geology</option>
+                    <option value="french">French</option>
+                    <option value="spanish">Spanish</option>
+                    <option value="philosophy">Philosophy</option>
+                    <option value="psychology">Psychology</option>
+                    <option value="geography">Geography</option>
+                    <option value="art">Art</option>
+                </select>
+            </div>
+            <div id="chooseSort">
+                <label for="Sort">Sort By</label>
+                <select name="Sort" id="sort">
+                    <option value="clear">...</option>
+                    <option value="rating">Rating</option>
+                    <option value="lastOnline">Last Online</option>
+                    <option value="hoursL2H">Hours (Low to High)</option>
+                    <option value="hoursH2L">Hours (High to Low)</option>
+                    <option value="priceL2H">Price (Low to High)</option>
+                    <option value="priceH2L">Price (High to Low)</option>
+                </select>
+            </div>
+        </div>
+
+        <div>
+            <button>Search</button>
+        </div>
+    </nav>
+
+    <div id="tutorList">
+        <div class="tutorCard">
+            <img src="/images/tutors/professor1.jpeg" alt="Tutor Profile" class="tutorImage">
+            <div class="tutorInfo">
+                <h3>Shanisse Doe</h3>
+                <p>Subject: Math</p>
+                <p>Price: $20/hour</p>
+                <p>Rating: 4.5</p>
+                <button onclick="viewProfile(1)">View Profile</button>
+            </div>
+        </div>
+        <div class="tutorCard">
+            <img src="/images/tutors/professor2.jpeg" alt="Tutor Profile" class="tutorImage">
+            <div class="tutorInfo">
+                <h3>Carl Smith</h3>
+                <p>Subject: English Literature</p>
+                <p>Price: $25/hour</p>
+                <p>Rating: 4.8</p>
+                <button onclick="viewProfile(2)">View Profile</button>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="pagination-container">
+        <p>page 1</p>
+        <div class="pagination">
+            <a class="disabled">previous</a>
+            <a class="active">1</a>
+            <a href="#">2</a>
+            <span>…</span>
+            <a href="#">10</a>
+            <a href="#">next</a>
+        </div>
+    </div>
+
+    <script>
+        fetch('header.html')
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+
+                const script = document.createElement('script');
+                script.src = 'js/header.js';
+                script.onload = () => {
+                    if (typeof initHeaderEvents === 'function') {
+                        initHeaderEvents();
+                    } else {
+                        console.error("initHeaderEvents not found!");
+                    }
+                };
+                document.body.appendChild(script);
+            })
+            .catch(err => console.error("Header load error:", err));
+    </script>
+  
+    <script>
+        function viewProfile(id) {
+            console.log("Redirecting to profile:", id);
+            window.location.href = `tutorProfileViewer.html?id=${id}`;
+        }
+    </script>
+
+    <script src="../js/filters.js"></script>
+
+</body>
+
+</html>
