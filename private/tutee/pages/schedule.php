@@ -1,6 +1,5 @@
-// Prototype just for testing
-
 <?php
+// Prototype just for testing
 session_start();
 
 // Mock user login (for testing only)
@@ -36,48 +35,49 @@ $sessions = [
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Schedule</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f3f3;
-            padding: 20px;
-        }
-        .session {
-            background: white;
-            padding: 15px;
-            margin-bottom: 10px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .session h3 {
-            margin-top: 0;
-        }
-        .btn {
-            display: inline-block;
-            margin-top: 10px;
-            background: #1761FF;
-            color: white;
-            padding: 8px 12px;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-        }
-    </style>
+    <link rel="stylesheet" href="../style/header.css" />
+    <link rel="stylesheet" href="../style/schedule.css" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+   
 </head>
 <body>
 
-<h1>📅 My Schedule</h1>
+    <div id="header-placeholder"></div>
 
-<?php foreach ($sessions as $session): ?>
-    <div class="session">
-        <h3><?= htmlspecialchars($session['subject']) ?></h3>
-        <p><strong>Tutor:</strong> <?= htmlspecialchars($session['tutor']) ?></p>
-        <p><strong>Date:</strong> <?= htmlspecialchars($session['date']) ?></p>
-        <p><strong>Time:</strong> <?= htmlspecialchars($session['time']) ?></p>
-        <a class="btn" href="<?= htmlspecialchars($session['link']) ?>">Join Session</a>
-    </div>
-<?php endforeach; ?>
+    <h1>📅 My Schedule</h1>
+
+    <?php foreach ($sessions as $session): ?>
+        <div class="session">
+            <h3><?= htmlspecialchars($session['subject']) ?></h3>
+            <p><strong>Tutor:</strong> <?= htmlspecialchars($session['tutor']) ?></p>
+            <p><strong>Date:</strong> <?= htmlspecialchars($session['date']) ?></p>
+            <p><strong>Time:</strong> <?= htmlspecialchars($session['time']) ?></p>
+            <a class="btn" href="<?= htmlspecialchars($session['link']) ?>">Join Session</a>
+        </div>
+    <?php endforeach; ?>
+
+    <script>
+        fetch('header.html')
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+
+                const script = document.createElement('script');
+                script.src = 'js/header.js';
+                script.onload = () => {
+                    if (typeof initHeaderEvents === 'function') {
+                        initHeaderEvents();
+                    } else {
+                        console.error("initHeaderEvents not found!");
+                    }
+                };
+                document.body.appendChild(script);
+            })
+            .catch(err => console.error("Header load error:", err));
+    </script>
 
 </body>
 </html>
