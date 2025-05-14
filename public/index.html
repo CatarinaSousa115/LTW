@@ -5,21 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EUREKA</title>
-    <link href="../style/mainPage.css" rel="stylesheet">
-    <link href="../style/header.css" rel="stylesheet" />
+    <link href="style/index.css" rel="stylesheet">
+    <link href="style/header.css" rel="stylesheet" />
 </head>
 
 <body>
     <div id="header-placeholder"></div>
 
     <script>
-        fetch('header.html')
+        fetch('pages/header.html')
             .then(res => res.text())
             .then(data => {
                 document.getElementById('header-placeholder').innerHTML = data;
 
                 const script = document.createElement('script');
-                script.src = '../js/header.js';
+                script.src = 'js/header.js';
                 script.onload = () => {
                     if (typeof initHeaderEvents === 'function') {
                         initHeaderEvents();

@@ -102,8 +102,10 @@ if (empty($phone)) {
 </head>
 
 <body>
-    <div id="logo">EUREKA</div>
 
+    <div>
+        <a href="../index.html" id="logo">EUREKA</a>
+    </div>
     <div class="signup-wrapper">
         <div class="signup-container">
             <h2>Create Your Account</h2>
@@ -176,6 +178,23 @@ if (empty($phone)) {
             </form>
         </div>
     </div>
+
+    <script>
+        document.getElementById("signup-btn2").addEventListener("click", function () {
+
+            const checkboxes = document.querySelectorAll('input[name="role"]:checked');
+            const selectedRoles = Array.from(checkboxes).map(checkbox => checkbox.value);
+
+            if (selectedRoles.includes("tutor")) {
+                window.location.href = "tutorApplication.html";
+            } else {
+                // TODO: GO TO WEBSITE WHEN LOGGED IN (WILL HAVE ACCESS TO OTHER THINGS)
+            }
+
+        });
+    </script>
+
+
 </body>
 
 </html>

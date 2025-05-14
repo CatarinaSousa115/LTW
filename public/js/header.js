@@ -17,7 +17,7 @@ function initHeaderEvents() {
     // Login button
     if (loginBtn) {
         loginBtn.addEventListener('click', () => {
-            window.location.href = 'login.html';
+            window.location.href = 'pages/login.php';
         });
     }
 
