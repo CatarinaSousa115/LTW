@@ -1,5 +1,6 @@
 function initHeaderEvents() {
     const loginBtn = document.querySelector('#header-placeholder #login-btn');
+    const logoutBtn = document.querySelector('#header-placeholder #profile-btn'); // <-- adicionado aqui
     const menuBtn = document.querySelector('#header-placeholder #mobile-menu');
     const nav = document.querySelector('#header-placeholder #nav-items');
     const navLinks = document.querySelectorAll('#header-placeholder nav a');
@@ -52,9 +53,6 @@ function initHeaderEvents() {
         const phpLoggedIn = document.getElementById('php-session-check')?.value === 'true';
         const jsLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
         const isLoggedIn = phpLoggedIn || jsLoggedIn;
-
-        const loginBtn = document.getElementById('login-btn');
-        const logoutBtn = document.getElementById('profile-btn');
 
         if (loginBtn && logoutBtn) {
             loginBtn.style.display = isLoggedIn ? 'none' : 'block';
