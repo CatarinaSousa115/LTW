@@ -5,15 +5,6 @@ function initHeaderEvents() {
     const nav = document.querySelector('#header-placeholder #nav-items');
     const navLinks = document.querySelectorAll('#header-placeholder nav a');
 
-    // Highlight active page
-    const currentPage = window.location.pathname.split('/').filter(segment => segment).pop();
-    navLinks.forEach(link => {
-        const href = link.getAttribute('href');
-        if (href === currentPage) {
-            link.classList.add('active');
-        }
-    });
-
     // Login button
     if (loginBtn) {
         loginBtn.addEventListener('click', () => {
@@ -45,6 +36,15 @@ function initHeaderEvents() {
             nav.classList.toggle('show');
         });
     }
+
+    // Highlight active page
+    const currentPage = window.location.pathname.split('/').filter(segment => segment).pop();
+    navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === currentPage) {
+            link.classList.add('active');
+        }
+    });
 
     // Initialize the login/logout button visibility
     initHeader();
