@@ -2,8 +2,9 @@
 session_start();
 
 // Database configuration
-$database_path = __DIR__ . '/../database/database.db';
+$database_path = __DIR__ . '/../../database/database.db';
 $error = '';
+$email = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = trim($_POST['email']);
@@ -19,24 +20,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($user && $password === $user['password']) { // Remove this comparison in production!
+        if ($user && password_verify($password, $user['password'])) {
             $_SESSION['user_id'] = $user['id'];
-            
-            // Successful login with JS redirection
-            echo '
-            <!DOCTYPE html>
-            <html>
-            <head>
-                <script>
-                    sessionStorage.setItem("isLoggedIn", "true");
-                    window.location.href = "mainPage.html";
-                </script>
-            </head>
-            <body>
-                <p>Login successful. Redirecting...</p>
-            </body>
-            </html>
-            ';
+            header("Location: /pages/loader.php");
             exit();
         } else {
             $error = "Invalid email or password";
@@ -46,6 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">

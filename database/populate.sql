@@ -134,3 +134,9 @@ INSERT INTO "Review" ("id", "session_id", "user_id", "rating", "comment") VALUES
 (10, 10, 20, 4, 'Fun and informative.');
 
 -- Transactions (added via triggers)
+
+
+
+-- Sample Messages
+INSERT INTO "Message" ("sender_id", "receiver_id", "message") 
+VALUES (1, 2, 'Hello, I am interested in your session on calculus!');

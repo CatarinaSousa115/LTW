@@ -80,3 +80,14 @@ CREATE TABLE "Transaction" (
     FOREIGN KEY("client_id") REFERENCES "User"("id"),
     FOREIGN KEY("tutor_id") REFERENCES "User"("id")
 );
+
+-- Messaging Table
+CREATE TABLE "Message" (
+    "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+    "sender_id" INTEGER NOT NULL,
+    "receiver_id" INTEGER NOT NULL,
+    "message" TEXT NOT NULL,
+    "timestamp" DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY("sender_id") REFERENCES "User"("id"),
+    FOREIGN KEY("receiver_id") REFERENCES "User"("id")
+);

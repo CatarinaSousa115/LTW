@@ -1,3 +1,3 @@
-php -S localhost:9000 -t private
+php -S localhost:9000 -t public
 
 
