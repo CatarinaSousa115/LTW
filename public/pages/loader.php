@@ -1,9 +1,23 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['user_id'])) {
-    header("Location: /pages/login.php");
+if (!isset($_SESSION['user_id']) || !isset($_SESSION['role'])) {
+    header("Location: login.php");
     exit();
 }
 
-require_once __DIR__ . '/../../private/index.php';
+$allowed_roles = ['tutee', 'tutor', 'both'];
+if (!in_array($_SESSION['role'], $allowed_roles)) {
+    echo "Access denied. Your role: " . htmlspecialchars($_SESSION['role']);
+    exit();
+}
+
+$entryFile = realpath(__DIR__ . '/../../private/index.php');
+
+if ($entryFile && file_exists($entryFile)) {
+    require $entryFile;
+    exit();
+} else {
+    http_response_code(500);
+    echo "500 - Internal Error: private/index.php not found.";
+}

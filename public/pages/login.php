@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $db = new PDO("sqlite:$database_path");
         $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-        $stmt = $db->prepare("SELECT id, email, password FROM User WHERE email = :email");
+        $stmt = $db->prepare("SELECT id, email, password, role FROM User WHERE email = :email");
         $stmt->bindParam(':email', $email);
         $stmt->execute();
         
@@ -22,7 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         if ($user && password_verify($password, $user['password'])) {
             $_SESSION['user_id'] = $user['id'];
-            header("Location: /pages/loader.php");
+            $_SESSION['role'] = $user['role']; 
+            header("Location: loader.php");
             exit();
         } else {
             $error = "Invalid email or password";
@@ -32,6 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 ?>
+
 
 
 <!DOCTYPE html>

@@ -16,7 +16,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $phone = trim($_POST['phone']);
     $password = trim($_POST['password']);
     $confirm_password = trim($_POST['confirm-password']);
-    $is_tutor = isset($_POST['role']) && in_array('tutor', $_POST['role']) ? 1 : 0;
+
+    // Process role selection
+    $role = '';
+    if (isset($_POST['role'])) {
+        $selected_roles = $_POST['role'];
+        if (in_array('tutee', $selected_roles) && in_array('tutor', $selected_roles)) {
+            $role = 'both';
+        } elseif (in_array('tutor', $selected_roles)) {
+            $role = 'tutor';
+        } elseif (in_array('tutee', $selected_roles)) {
+            $role = 'tutee';
+        }
+    } else {
+        $errors['role'] = 'Please select at least one role';
+    }
 
     // Validation
     if (empty($name)) {
@@ -43,11 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $errors['confirm_password'] = 'Passwords do not match';
     }
 
-    if (!isset($_POST['role'])) {
-        $errors['role'] = 'Please select at least one role';
-    }
-
-    // If no errors, proceed with DB operation
+    // If no errors, proceed
     if (empty($errors)) {
         try {
             $db = new PDO("sqlite:$database_path");
@@ -69,12 +79,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $errors['phone'] = 'Phone number already exists';
             }
 
-            // If still no errors, insert user
             if (empty($errors)) {
-                // In production, use password_hash($password, PASSWORD_DEFAULT)
                 $stmt = $db->prepare("
-                    INSERT INTO User (name, email, password, phone_number, is_tutor, hours)
-                    VALUES (:name, :email, :password, :phone, :is_tutor, 0)
+                    INSERT INTO User (name, email, password, phone_number, role, hours)
+                    VALUES (:name, :email, :password, :phone, :role, 0)
                 ");
 
                 $stmt->bindParam(':name', $name);
@@ -82,26 +90,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
                 $stmt->bindParam(':password', $hashedPassword);
                 $stmt->bindParam(':phone', $phone);
-                $stmt->bindParam(':is_tutor', $is_tutor, PDO::PARAM_INT);
+                $stmt->bindParam(':role', $role);
 
                 if ($stmt->execute()) {
-                    $_SESSION['user_id'] = $db->lastInsertId();
-
-                    if ($is_tutor) {
-                        // TODO: if is tutor, redirect to tutor dashboard
-                    } else {
-                        header("Location: /pages/loader.php");
-                    }
+                    session_unset();
+                    session_destroy();
+                    header("Location: login.php?signup=success");
                     exit();
                 }
-            }
 
+            }
         } catch (PDOException $e) {
-            $errors['database'] = 'Database error: ' . $e->getMessage();
+             $errors['database'] = 'Database error: ' . $e->getMessage();
         }
     }
 }
 ?>
+
 
 
 <!DOCTYPE html>
