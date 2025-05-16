@@ -39,24 +39,24 @@
         <h3>Experience</h3>
         <p id="experience"></p>
         <div class="hours-highlight">
-            <div>
-              <span class="hours-number" id="hours">0</span>
-              <span class="hours-label">hours taught</span>
-            </div>
-            <div>
-              <span class="hours-number" id="classes">0</span>
-              <span class="hours-label">classes given</span>
-            </div>
-            <div>
-              <span class="hours-number" id="students">0</span>
-              <span class="hours-label">students</span>
-            </div>
+          <div>
+            <span class="hours-number" id="hours">0</span>
+            <span class="hours-label">hours taught</span>
           </div>
-          
-          
+          <div>
+            <span class="hours-number" id="classes">0</span>
+            <span class="hours-label">classes given</span>
+          </div>
+          <div>
+            <span class="hours-number" id="students">0</span>
+            <span class="hours-label">students</span>
+          </div>
+        </div>
+
+
       </div>
 
-      
+
 
       <button class="book-button">📚 Book a Session</button>
 
@@ -67,34 +67,34 @@
         </div>
 
         <form id="review-form" class="review-form">
-            <textarea id="review-text" placeholder="Write your review..." required></textarea>
-            <div class="form-actions">
-              <div class="stars">
-                <input type="radio" name="rating" value="5" id="star5"><label for="star5">⭐</label>
-                <input type="radio" name="rating" value="4" id="star4"><label for="star4">⭐</label>
-                <input type="radio" name="rating" value="3" id="star3"><label for="star3">⭐</label>
-                <input type="radio" name="rating" value="2" id="star2"><label for="star2">⭐</label>
-                <input type="radio" name="rating" value="1" id="star1"><label for="star1">⭐</label>
-              </div>
-              <button type="submit" class="book-button">Submit Review</button>
+          <textarea id="review-text" placeholder="Write your review..." required></textarea>
+          <div class="form-actions">
+            <div class="stars">
+              <input type="radio" name="rating" value="5" id="star5"><label for="star5">⭐</label>
+              <input type="radio" name="rating" value="4" id="star4"><label for="star4">⭐</label>
+              <input type="radio" name="rating" value="3" id="star3"><label for="star3">⭐</label>
+              <input type="radio" name="rating" value="2" id="star2"><label for="star2">⭐</label>
+              <input type="radio" name="rating" value="1" id="star1"><label for="star1">⭐</label>
             </div>
-          </form>
-          
-          
+            <button type="submit" class="book-button">Submit Review</button>
+          </div>
+        </form>
+
+
       </div>
-      
-      
+
+
 
     </div>
   </section>
 
   <script>
-    fetch('header.html')
+    fetch('header.php')
       .then(res => res.text())
       .then(data => {
         document.getElementById('header-placeholder').innerHTML = data;
         const script = document.createElement('script');
-        script.src = 'js/header.js';
+        script.src = '../js/header.js';
         script.onload = () => {
           if (typeof initHeaderEvents === 'function') initHeaderEvents();
         };
@@ -122,32 +122,32 @@
         document.getElementById("experience").textContent = tutor.experience || "No experience listed.";
 
         function animateCounter(id, endValue, duration = 1500) {
-  const el = document.getElementById(id);
-  const start = performance.now();
+          const el = document.getElementById(id);
+          const start = performance.now();
 
-  function update(timestamp) {
-    const progress = Math.min((timestamp - start) / duration, 1);
-    const eased = easeOutQuad(progress);
-    el.textContent = Math.floor(eased * endValue);
+          function update(timestamp) {
+            const progress = Math.min((timestamp - start) / duration, 1);
+            const eased = easeOutQuad(progress);
+            el.textContent = Math.floor(eased * endValue);
 
-    if (progress < 1) {
-      requestAnimationFrame(update);
-    } else {
-      el.textContent = endValue;
-    }
-  }
+            if (progress < 1) {
+              requestAnimationFrame(update);
+            } else {
+              el.textContent = endValue;
+            }
+          }
 
-  requestAnimationFrame(update);
+          requestAnimationFrame(update);
 
-  function easeOutQuad(t) {
-    return t * (2 - t);
-  }
-}
+          function easeOutQuad(t) {
+            return t * (2 - t);
+          }
+        }
 
-// Animate each field if it exists
-if (tutor.hours) animateCounter("hours", tutor.hours);
-if (tutor.classes) animateCounter("classes", tutor.classes);
-if (tutor.students) animateCounter("students", tutor.students);
+        // Animate each field if it exists
+        if (tutor.hours) animateCounter("hours", tutor.hours);
+        if (tutor.classes) animateCounter("classes", tutor.classes);
+        if (tutor.students) animateCounter("students", tutor.students);
 
 
         const subjectsList = document.getElementById("subjects");
@@ -159,13 +159,13 @@ if (tutor.students) animateCounter("students", tutor.students);
         });
         // Simulated reviews (you can replace with real data or fetch from a server)
         const reviewsContainer = document.getElementById("reviews-container");
-reviewsContainer.innerHTML = ""; // Clear previous content
+        reviewsContainer.innerHTML = ""; // Clear previous content
 
-(tutor.reviews || []).forEach(review => {
-  const div = document.createElement("div");
-  div.className = "review";
+        (tutor.reviews || []).forEach(review => {
+          const div = document.createElement("div");
+          div.className = "review";
 
-  div.innerHTML = `
+          div.innerHTML = `
     <div class="reviewer-info">
       <img src="${review.image}" alt="${review.author}" class="reviewer-pic" />
       <div>
@@ -176,19 +176,19 @@ reviewsContainer.innerHTML = ""; // Clear previous content
     <p class="review-text">${review.content}</p>
   `;
 
-  reviewsContainer.appendChild(div);
+          reviewsContainer.appendChild(div);
 
-  const form = document.getElementById("review-form");
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const text = document.getElementById("review-text").value.trim();
-  const rating = document.querySelector('input[name="rating"]:checked')?.value;
+          const form = document.getElementById("review-form");
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const text = document.getElementById("review-text").value.trim();
+            const rating = document.querySelector('input[name="rating"]:checked')?.value;
 
-  if (!text || !rating) return;
+            if (!text || !rating) return;
 
-  const div = document.createElement("div");
-  div.className = "review";
-  div.innerHTML = `
+            const div = document.createElement("div");
+            div.className = "review";
+            div.innerHTML = `
     <div class="reviewer-info">
       <img src="../images/tutors/default.jpg" alt="Default" class="reviewer-pic" />
       <div>
@@ -198,33 +198,33 @@ form.addEventListener("submit", (e) => {
     </div>
     <p class="review-text">${text}</p>
   `;
-  reviewsContainer.appendChild(div);
+            reviewsContainer.appendChild(div);
 
-  document.getElementById("review-text").value = "";
-  const checkedStar = document.querySelector('input[name="rating"]:checked');
-  if (checkedStar) checkedStar.checked = false;
-});
-});
+            document.getElementById("review-text").value = "";
+            const checkedStar = document.querySelector('input[name="rating"]:checked');
+            if (checkedStar) checkedStar.checked = false;
+          });
+        });
 
 
-// Handle form submission for new review (not saved in JSON, just added visually)
-const form = document.getElementById("review-form");
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const text = document.getElementById("review-text").value.trim();
-  if (!text) return;
+        // Handle form submission for new review (not saved in JSON, just added visually)
+        const form = document.getElementById("review-form");
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const text = document.getElementById("review-text").value.trim();
+          if (!text) return;
 
-  const div = document.createElement("div");
-  div.className = "review";
-  div.textContent = `You: ${text}`;
-  reviewsContainer.appendChild(div);
+          const div = document.createElement("div");
+          div.className = "review";
+          div.textContent = `You: ${text}`;
+          reviewsContainer.appendChild(div);
 
-  document.getElementById("review-text").value = "";
-});
+          document.getElementById("review-text").value = "";
+        });
 
       });
 
-    
+
   </script>
 </body>
 

@@ -1,8 +1,8 @@
 function initHeaderEvents() {
     const loginBtn = document.querySelector('#header-placeholder #login-btn');
-    const logoutBtn = document.querySelector('#header-placeholder #profile-btn'); // <-- adicionado aqui
+    const logoutBtn = document.querySelector('#header-placeholder #profile-btn');
     const menuBtn = document.querySelector('#header-placeholder #mobile-menu');
-    const nav = document.querySelector('#header-placeholder #nav-items');
+    const nav = document.querySelector('#header-placeholder #pages');
     const navLinks = document.querySelectorAll('#header-placeholder nav a');
 
     // Login button
@@ -21,7 +21,7 @@ function initHeaderEvents() {
             sessionStorage.removeItem('isLoggedIn');
 
             // Optional: notify server to destroy session
-            fetch('../pages/logout.php')  // adjust path if needed
+            fetch('../pages/logout.php')
                 .then(() => {
                     // Refresh the header state
                     initHeader();

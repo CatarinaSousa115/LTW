@@ -35,6 +35,7 @@ body {
     opacity: 0;
     transform: translateY(25px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -134,136 +135,136 @@ body {
 }
 
 .hours-highlight {
-    margin-top: 1rem;
-    display: flex;
-    justify-content: space-between;
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
   gap: 1rem;
-    background: #e8f0ff;
-    padding: 1rem;
-    border-radius: 12px;
-    box-shadow: inset 0 1px 4px rgba(23, 97, 255, 0.1);
-    text-align: center;
-  }
+  background: #e8f0ff;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 4px rgba(23, 97, 255, 0.1);
+  text-align: center;
+}
 
-  .hours-highlight > div {
-    flex: 1;
-  }
-  
-  .hours-number {
-    display: block;
-    font-size: 2rem;
-    font-weight: 700;
-    color: #1761FF;
-    line-height: 1;
-  }
-  
-  .hours-label {
-    font-size: 0.95rem;
-    color: #444;
-  }
-  
-  #reviews-container {
-    margin-bottom: 1rem;
-  }
-  
-  .review {
-    background: #f4f4f4;
-    border-left: 4px solid #1761FF;
-    padding: 0.8rem;
-    margin-bottom: 0.8rem;
-    border-radius: 5px;
-  }
-  
-  .review-form {
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .review-form textarea {
-    resize: vertical;
-    padding: 0.5rem;
-    font-size: 1rem;
-    min-height: 80px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    margin-bottom: 0.5rem;
-  }
-  
-  .review-form button {
-    align-self: flex-end;
-    padding: 0.4rem 0.8rem;
-    background-color: #1761FF;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-  }
+.hours-highlight > div {
+  flex: 1;
+}
 
-  .review {
-    border-top: 1px solid #ddd;
-    padding: 1rem 0;
-  }
-  
-  .reviewer-info {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 0.5rem;
-  }
-  
-  .reviewer-pic {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-left: 1rem;
-  }
-  
-  .review-rating {
-    color: #f5c518; /* gold/yellow for stars */
-    font-size: 1rem;
-  }
-  
-  .review-text {
-    margin-left: 1rem;
-    color: #333;
-  }
-  
-  .rating-input {
-    margin-bottom: 0.75rem;
-  }
-  
-  .stars {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: flex-start;
-    gap: 0.2rem;
-  }
-  
-  .stars label {
-    cursor: pointer;
-  }
-  
-  .stars input {
-    display: none;
-  }
-  
-  .stars span {
-    font-size: 1.8rem;
-    color: #ccc;
-    transition: color 0.2s;
-  }
-  
-  /* Highlight selected stars */
-  .stars input:checked ~ label span,
-  .stars input:checked ~ span,
-  .stars input:checked + span {
-    color: #f5c518;
-  }
-  
-  /* Highlight on hover */
-  .stars label:hover ~ label span,
-  .stars label:hover span {
-    color: #f5c518;
-  }
-  
+.hours-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1761FF;
+  line-height: 1;
+}
+
+.hours-label {
+  font-size: 0.95rem;
+  color: #444;
+}
+
+#reviews-container {
+  margin-bottom: 1rem;
+}
+
+.review {
+  background: #f4f4f4;
+  border-left: 4px solid #1761FF;
+  padding: 0.8rem;
+  margin-bottom: 0.8rem;
+  border-radius: 5px;
+}
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.review-form textarea {
+  resize: vertical;
+  padding: 0.5rem;
+  font-size: 1rem;
+  min-height: 80px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.review-form button {
+  align-self: flex-end;
+  padding: 0.4rem 0.8rem;
+  background-color: #1761FF;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.review {
+  border-top: 1px solid #ddd;
+  padding: 1rem 0;
+}
+
+.reviewer-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.reviewer-pic {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-left: 1rem;
+}
+
+.review-rating {
+  color: #f5c518;
+  /* gold/yellow for stars */
+  font-size: 1rem;
+}
+
+.review-text {
+  margin-left: 1rem;
+  color: #333;
+}
+
+.rating-input {
+  margin-bottom: 0.75rem;
+}
+
+.stars {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  gap: 0.2rem;
+}
+
+.stars label {
+  cursor: pointer;
+}
+
+.stars input {
+  display: none;
+}
+
+.stars span {
+  font-size: 1.8rem;
+  color: #ccc;
+  transition: color 0.2s;
+}
+
+/* Highlight selected stars */
+.stars input:checked ~ label span,
+.stars input:checked ~ span,
+.stars input:checked + span {
+  color: #f5c518;
+}
+
+/* Highlight on hover */
+.stars label:hover ~ label span,
+.stars label:hover span {
+  color: #f5c518;
+}

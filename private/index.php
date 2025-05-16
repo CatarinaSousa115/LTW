@@ -1,8 +1,14 @@
 <?php
-// Ativa erros para debug
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+$appEnv = $_SERVER['APP_ENV'] ?? 'production';
+if ($appEnv === 'development') {
+    ini_set('display_errors', 1);
+    ini_set('display_startup_errors', 1);
+    error_reporting(E_ALL);
+} else {
+    ini_set('display_errors', 0);
+    ini_set('display_startup_errors', 0);
+    error_reporting(0);
+}
 
 ob_start();
 
@@ -25,21 +31,20 @@ $userId = $_SESSION['user_id'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EUREKA - Home</title>
-    <link href="/tutee/style/index.css" rel="stylesheet">
-    <link href="/tutee/style/header.css" rel="stylesheet">
+    <link href="/style/index.css" rel="stylesheet">
+    <link href="/style/header.css" rel="stylesheet">
 </head>
 <body>
     <div id="header-placeholder"></div>
 
-    <!--
     <script>
-        fetch('/tutee/pages/header.html') 
+        fetch('/pages/header.php') 
             .then(res => res.text())
             .then(data => {
                 document.getElementById('header-placeholder').innerHTML = data;
 
                 const script = document.createElement('script');
-                script.src = '/tutee/js/header.js'; 
+                script.src = '../js/header.js'; 
                 script.onload = () => {
                     if (typeof initHeaderEvents === 'function') {
                         initHeaderEvents();
@@ -51,7 +56,6 @@ $userId = $_SESSION['user_id'];
             })
             .catch(err => console.error("Header load error:", err));
     </script>
-    -->
 
     <main>
         <h1>Welcome, <?= htmlspecialchars($role) ?>!</h1>

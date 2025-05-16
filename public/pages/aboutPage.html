@@ -13,13 +13,13 @@
     <div id="header-placeholder"></div>
 
     <script>
-        fetch('header.html')
+        fetch('header.php')
             .then(res => res.text())
             .then(data => {
                 document.getElementById('header-placeholder').innerHTML = data;
 
                 const script = document.createElement('script');
-                script.src = 'js/header.js';
+                script.src = '../js/header.js';
                 script.onload = () => {
                     if (typeof initHeaderEvents === 'function') {
                         initHeaderEvents();

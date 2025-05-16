@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 
 <body>
-    <div id="logo">EUREKA</div>
+    <a href="../index.html" id="logo">EUREKA</a>
 
     <div class="login-wrapper">
         <div class="login-container">
