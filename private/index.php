@@ -1,6 +1,15 @@
 <?php
+// Ativa erros para debug
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
 ob_start();
-session_start();
+
+// Inicia a sessão se ainda não estiver iniciada
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: /public/pages/login.php");
@@ -22,6 +31,7 @@ $userId = $_SESSION['user_id'];
 <body>
     <div id="header-placeholder"></div>
 
+    <!--
     <script>
         fetch('/tutee/pages/header.html') 
             .then(res => res.text())
@@ -41,6 +51,7 @@ $userId = $_SESSION['user_id'];
             })
             .catch(err => console.error("Header load error:", err));
     </script>
+    -->
 
     <main>
         <h1>Welcome, <?= htmlspecialchars($role) ?>!</h1>

@@ -88,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $stmt->bindParam(':name', $name);
                 $stmt->bindParam(':email', $email);
                 $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-                $stmt->bindParam(':password', $hashedPassword);
+                $stmt->bindValue(':password', $hashedPassword);
                 $stmt->bindParam(':phone', $phone);
                 $stmt->bindParam(':role', $role);
 
