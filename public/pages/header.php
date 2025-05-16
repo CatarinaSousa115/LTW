@@ -8,7 +8,7 @@
             <!-- Menu para usuários LOGADOS -->
             <nav class="pages" id="menu-logged-in">
                 <a href="/pages/findTutors.html" id="nav-tutors">Tutors</a>
-                <a href="/pages/schedule.php">Schedule</a>
+                <a href="/private/tutee/schedule.php">Schedule</a>
                 <a href="/pages/inbox.php">Inbox</a>
                 <a href="/pages/profile.html" id="profile" class="button-link">Profile</a>
                 <a href="/pages/logout.php" id="logout-btn" class="button-link">Logout</a> <!-- depois mudar de sitio -->

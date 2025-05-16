@@ -21,7 +21,7 @@ $messages = $stmt->fetchAll();
 <html>
 <head>
     <title>Inbox</title>
-    <link rel="stylesheet" href="../style/inbox.css
+    <link rel="stylesheet" href="/public/style/inbox.css">
 </head>
 <body>
 <h2>Your Inbox</h2>

@@ -37,8 +37,8 @@ $sessions = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Schedule</title>
-    <link rel="stylesheet" href="../style/header.css" />
-    <link rel="stylesheet" href="../style/schedule.css" />
+    <link rel="stylesheet" href="/public/style/header.css" />
+    <link rel="stylesheet" href="/public/style/schedule.css" />
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
    
@@ -60,13 +60,13 @@ $sessions = [
     <?php endforeach; ?>
 
     <script>
-        fetch('header.php')
+        fetch('/public/pages/header.php')
             .then(res => res.text())
             .then(data => {
                 document.getElementById('header-placeholder').innerHTML = data;
 
                 const script = document.createElement('script');
-                script.src = '../js/header.js';
+                script.src = '/public/js/header.js';
                 script.onload = () => {
                     if (typeof initHeaderEvents === 'function') {
                         initHeaderEvents();

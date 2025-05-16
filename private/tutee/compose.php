@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html>
 <head>
     <title>Send Message</title>
-    <link rel="stylesheet" href="../style/inbox.css">
+    <link rel="stylesheet" href="/public/style/inbox.css" />
 </head>
 <body>
 <h2>Send a Message</h2>
