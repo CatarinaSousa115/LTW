@@ -1,3 +1,19 @@
+<?php
+session_start();
+$loggedIn = false;
+$role = '';
+
+if (isset($_SESSION['user_id'])) {
+    $db = new SQLite3('../../database/database.db');
+    $stmt = $db->prepare('SELECT role FROM User WHERE id = :id');
+    $stmt->bindValue(':id', $_SESSION['user_id'], SQLITE3_INTEGER);
+    $result = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+    $role = $result ? $result['role'] : 'unknown';
+    $loggedIn = true;
+}
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -23,7 +39,7 @@
                 <p> We're seeking dedicated, experienced, and approachable tutors who are passionate about education and
                     committed to helping students reach their full potential.</p>
                 <p> If this is you, apply now! </p>
-                <a href="/pages/login.html" id="applyBtn"> Apply Now </a>
+                <a href="#" id="applyBtn"> Apply Now </a>
             </div>
 
         </div>
@@ -84,7 +100,7 @@
     <div class="final-cta">
         <h2>Join Our Tutor Community</h2>
         <p>Start earning, sharing your knowledge, and making a difference — on your terms.</p>
-        <a href="/public/pages/tutorApplication.html" id="applyFinalBtn"> Apply Now </a>
+        <a href="/public/pages/login.html" id="applyFinalBtn"> Apply Now </a>
 
     </div>
 
@@ -110,6 +126,36 @@
             })
             .catch(err => console.error("Header load error:", err));
     </script>
+
+<script>
+const user = {
+    loggedIn: <?= $loggedIn ? 'true' : 'false' ?>,
+    role: "<?= $role ?>"
+};
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const applyButtons = [document.getElementById('applyBtn'), document.getElementById('applyFinalBtn')];
+
+    applyButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            if (!user.loggedIn) {
+                window.location.href = '/public/pages/login.php';
+            } else if (user.role === 'tutor') {
+                alert("You're already a tutor.");
+            } else {
+                window.location.href = '/public/pages/tutorApplication.html';
+            }
+        });
+    });
+});
+</script>
+
+
 
 
 </body>
