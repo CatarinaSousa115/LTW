@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (user.role === 'tutor') {
                 alert("You're already a tutor.");
             } else {
-                window.location.href = '/public/pages/tutorApplication.html';
+                window.location.href = '/public/pages/tutorApplication.php';
             }
         });
     });

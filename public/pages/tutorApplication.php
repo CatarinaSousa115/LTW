@@ -1,0 +1,183 @@
+<?php
+session_start();
+
+$db = new SQLite3('../../database/database.db');
+
+// Check if user is logged in
+if (!isset($_SESSION['user_id'])) {
+    die("You must be logged in to apply as a tutor.");
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $user_id = $_SESSION['user_id'];
+
+    $subjects = $_POST['subjects'] ?? '';
+    $bio = $_POST['bio'] ?? '';
+    $experience = $_POST['availability'] ?? '';
+
+    // Update user to tutor and update bio/experience
+    $update = $db->prepare("UPDATE User SET role = 'tutor', bio = :bio, experience = :exp WHERE id = :id");
+    $update->bindValue(':bio', $bio, SQLITE3_TEXT);
+    $update->bindValue(':exp', $experience, SQLITE3_TEXT);
+    $update->bindValue(':id', $user_id, SQLITE3_INTEGER);
+    $update->execute();
+
+    // Process subjects
+    $subjectList = array_map('trim', explode(',', $subjects));
+
+    foreach ($subjectList as $subject) {
+        // Insert category if not exists
+        $insertCategory = $db->prepare("INSERT OR IGNORE INTO Category (name) VALUES (:name)");
+        $insertCategory->bindValue(':name', $subject, SQLITE3_TEXT);
+        $insertCategory->execute();
+
+        // Get category ID
+        $getCategoryId = $db->prepare("SELECT id FROM Category WHERE name = :name");
+        $getCategoryId->bindValue(':name', $subject, SQLITE3_TEXT);
+        $result = $getCategoryId->execute();
+        $category = $result->fetchArray(SQLITE3_ASSOC);
+        $categoryId = $category['id'];
+
+        // Link user to category
+        $linkUserCategory = $db->prepare("INSERT OR IGNORE INTO UserCategory (user_id, category_id) VALUES (:uid, :cid)");
+        $linkUserCategory->bindValue(':uid', $user_id, SQLITE3_INTEGER);
+        $linkUserCategory->bindValue(':cid', $categoryId, SQLITE3_INTEGER);
+        $linkUserCategory->execute();
+    }
+
+    // Redirect or show success message
+    header("Location: /public/index.html");
+    exit;
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply as a Tutor - Eureka</title>
+  <link rel="stylesheet" href="../style/tutorApplication.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div>
+    <a href="../index.html" id="logo">EUREKA</a>
+  </div>
+
+  <div class="application-wrapper">
+    <div class="application-container">
+      <h2>Tutor Application Form</h2>
+
+      <form class="application-form" action="tutorApplication.php" method="post">
+        <div class="input-group">
+  <label for="subjects-input">Subjects You Can Teach</label>
+  <div class="multi-select-container">
+    <ul id="selected-subjects"></ul>
+    <input type="text" id="subjects-input" placeholder="Type to search..." autocomplete="off" />
+    <ul id="suggestions-list" class="suggestions"></ul>
+  </div>
+  <input type="hidden" name="subjects" id="subjects-hidden" required />
+</div>
+
+
+        <div class="input-group">
+          <label for="bio">Tell us about yourself</label>
+          <textarea id="bio" name="bio" rows="5" placeholder="Why do you want to be a tutor?" required></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="availability">Experience</label>
+          <input type="text" id="availability" name="availability" placeholder="e.g. Masters in Computer Science, 5 years of teaching" required />
+        </div>
+
+        <button type="submit">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+<script>
+  const availableSubjects = ["Math", "Physics", "English", "Biology", "Chemistry", "Portuguese", "History", "Geography", "Programming"];
+  const input = document.getElementById("subjects-input");
+  const selectedList = document.getElementById("selected-subjects");
+  const hiddenInput = document.getElementById("subjects-hidden");
+  const suggestionsList = document.getElementById("suggestions-list");
+
+  let selectedSubjects = [];
+
+  function updateHiddenInput() {
+    hiddenInput.value = selectedSubjects.join(", ");
+  }
+
+  function createTag(subject) {
+    const li = document.createElement("li");
+    li.textContent = subject;
+
+    const removeBtn = document.createElement("span");
+    removeBtn.textContent = "×";
+    removeBtn.classList.add("remove-btn");
+
+    removeBtn.onclick = () => {
+      selectedSubjects = selectedSubjects.filter(s => s !== subject);
+      selectedList.removeChild(li);
+      updateHiddenInput();
+    };
+
+    li.appendChild(removeBtn);
+    selectedList.appendChild(li);
+  }
+
+  function showSuggestions(value) {
+    suggestionsList.innerHTML = "";
+    if (!value.trim()) return;
+
+    const filtered = availableSubjects.filter(
+      sub => sub.toLowerCase().includes(value.toLowerCase()) && !selectedSubjects.includes(sub)
+    );
+
+    filtered.forEach(subject => {
+      const item = document.createElement("li");
+      item.textContent = subject;
+      item.onclick = () => {
+        selectedSubjects.push(subject);
+        createTag(subject);
+        updateHiddenInput();
+        suggestionsList.innerHTML = "";
+        input.value = "";
+      };
+      suggestionsList.appendChild(item);
+    });
+  }
+
+  input.addEventListener("input", () => {
+    showSuggestions(input.value);
+  });
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const val = input.value.trim();
+      if (val && !selectedSubjects.includes(val)) {
+        selectedSubjects.push(val);
+        createTag(val);
+        updateHiddenInput();
+      }
+      input.value = "";
+      suggestionsList.innerHTML = "";
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".multi-select-container")) {
+      suggestionsList.innerHTML = "";
+    }
+  });
+</script>
+
+
+</body>
+
+</html>

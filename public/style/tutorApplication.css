@@ -90,3 +90,66 @@ button[type="submit"] {
 button[type="submit"]:hover {
   background-color: #0f4bd4;
 }
+.multi-select-container {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid #ccc;
+  padding: 5px;
+  min-height: 40px;
+  align-items: center;
+  border-radius: 8px;
+}
+
+#selected-subjects {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+}
+
+#selected-subjects li {
+  background-color: #f1f1f1;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  padding: 4px 10px;
+  margin: 4px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.remove-btn {
+  margin-left: 6px;
+  cursor: pointer;
+  color: #c00;
+  font-weight: bold;
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  border: 1px solid #ccc;
+  background-color: white;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 150px;
+  overflow-y: auto;
+  border-radius: 0 0 8px 8px;
+  font-size: 14px;
+
+}
+
+.suggestions li {
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.suggestions li:hover {
+  background-color: #f0f0f0;
+}

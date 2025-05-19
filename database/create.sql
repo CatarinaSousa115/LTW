@@ -10,6 +10,7 @@ DROP TABLE IF EXISTS "SessionCategory";
 DROP TABLE IF EXISTS "Transaction";
 
 -- User Table
+-- Tutoring Session Table
 CREATE TABLE "User" (
     "id" INTEGER NOT NULL PRIMARY KEY,
     "name" TEXT NOT NULL,
@@ -17,7 +18,11 @@ CREATE TABLE "User" (
     "password" TEXT NOT NULL,
     "phone_number" TEXT NOT NULL UNIQUE,
     "role" TEXT NOT NULL,  -- tutor, tutee, both
-    "hours" INTEGER NOT NULL DEFAULT 0
+    "hours" INTEGER NOT NULL DEFAULT 0,
+    "bio" TEXT,
+    "experience" TEXT,
+    "students" INTEGER NOT NULL DEFAULT 0,
+    "classes" INTEGER NOT NULL DEFAULT 0
 );
 
 
@@ -91,4 +96,13 @@ CREATE TABLE "Message" (
     "timestamp" DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY("sender_id") REFERENCES "User"("id"),
     FOREIGN KEY("receiver_id") REFERENCES "User"("id")
+);
+
+-- User/Category table for tutors
+CREATE TABLE "UserCategory" (
+    "user_id" INTEGER NOT NULL,
+    "category_id" INTEGER NOT NULL,
+    PRIMARY KEY("user_id", "category_id"),
+    FOREIGN KEY("user_id") REFERENCES "User"("id"),
+    FOREIGN KEY("category_id") REFERENCES "Category"("id")
 );
