@@ -31,35 +31,24 @@ $userId = $_SESSION['user_id'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EUREKA - Home</title>
-    <link href="/style/index.css" rel="stylesheet">
-    <link href="/style/header.css" rel="stylesheet">
+    <link href="/public/style/index.css" rel="stylesheet">
+    <link href="/public/style/header.css" rel="stylesheet">
 </head>
 <body>
     <div id="header-placeholder"></div>
 
-    <script>
-        fetch('/pages/header.php') 
-            .then(res => res.text())
-            .then(data => {
-                document.getElementById('header-placeholder').innerHTML = data;
-
-                const script = document.createElement('script');
-                script.src = '../js/header.js'; 
-                script.onload = () => {
-                    if (typeof initHeaderEvents === 'function') {
-                        initHeaderEvents();
-                    } else {
-                        console.error("initHeaderEvents not found!");
-                    }
-                };
-                document.body.appendChild(script);
-            })
-            .catch(err => console.error("Header load error:", err));
-    </script>
-
     <main>
-        <h1>Welcome, <?= htmlspecialchars($role) ?>!</h1>
-        <p>This is your dashboard (user ID: <?= htmlspecialchars($userId) ?>).</p>
+        <!--<h1>Welcome, <?= htmlspecialchars($role) ?>!</h1>
+        <p>This is your dashboard (user ID: <?= htmlspecialchars($userId) ?>).</p> -->
+        <?php 
+    $path = $_SERVER['DOCUMENT_ROOT'] . '/public/index.html';
+    if (file_exists($path)) {
+        include($path);
+    } else {
+        echo "<p>Error: File not found at $path</p>";
+        error_log("Failed to load: $path");
+    }
+    ?>
     </main>
 </body>
 </html>

@@ -7,7 +7,7 @@
 
 -- Populate Users
 INSERT INTO "User" ("id", "name", "email", "password", "phone_number", "role", "hours") VALUES
-(1, 'Alice Johnson', 'alice@example.com', 'pass123', '1234567890', 'tutor', 5),
+(1, 'Alice Johnson', 'alice@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '1234567890', 'tutor', 5),
 (2, 'Bob Smith', 'bob@example.com', 'pass123', '2345678901', 'tutee', 60),
 (3, 'Clara Lee', 'clara@example.com', 'pass123', '3456789012', 'tutor', 73),
 (4, 'David Wu', 'david@example.com', 'pass123', '4567890123', 'tutee', 12),
