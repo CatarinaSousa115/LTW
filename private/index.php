@@ -41,7 +41,7 @@ $userId = $_SESSION['user_id'];
         <!--<h1>Welcome, <?= htmlspecialchars($role) ?>!</h1>
         <p>This is your dashboard (user ID: <?= htmlspecialchars($userId) ?>).</p> -->
         <?php 
-    $path = $_SERVER['DOCUMENT_ROOT'] . '/public/index.html';
+    $path = $_SERVER['DOCUMENT_ROOT'] . '/index.html';
     if (file_exists($path)) {
         include($path);
     } else {

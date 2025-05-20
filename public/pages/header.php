@@ -19,7 +19,7 @@ if (isset($_SESSION['user_id'])) {
     <?php if (isset($_SESSION['user_id'])): ?>
         <a href="/private/index.php" id="logo">EUREKA</a>
     <?php else: ?>
-        <a href="/public/index.html" id="logo">EUREKA</a>
+        <a href="/index.html" id="logo">EUREKA</a>
     <?php endif; ?>
 
     <div class="top-right">
