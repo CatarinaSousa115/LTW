@@ -23,7 +23,8 @@ CREATE TABLE "User" (
     "experience" TEXT,
     "students" INTEGER NOT NULL DEFAULT 0,
     "classes" INTEGER NOT NULL DEFAULT 0,
-    "photo" TEXT
+    "photo" TEXT,
+    "rating" FLOAT
 );
 
 

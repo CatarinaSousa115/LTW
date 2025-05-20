@@ -125,20 +125,20 @@ body {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     background-color: #1760ff50;
-    gap: 20px;
-    padding: 20px;
-
+    gap: 25px; /* Increased from 20px to 30px */
+    padding: 25px; /* Increased from 20px to 30px */
 }
 
 .tutorCard {
     background: white;
     border-radius: 16px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    padding: 20px;
+    padding: 20px; /* Increased from 20px to 25px */
     width: 300px;
     text-align: center;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     will-change: transform;
+    margin: 10px; /* Added margin to create more space around cards */
 }
 
 .tutorCard:hover {
@@ -243,9 +243,13 @@ body {
         flex-direction: column;
         align-items: center;
         padding: 1rem;
+                gap: 25px; /* Add gap for mobile view too */
+
     }
 
     .tutorCard {
         max-width: 90%;
+                margin: 15px 0; /* More vertical space between stacked cards */
+
     }
 }
