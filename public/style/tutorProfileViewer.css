@@ -268,3 +268,240 @@ body {
 .stars label:hover span {
   color: #f5c518;
 }
+
+.editable-input {
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  padding: 0.5rem;
+  width: 100%;
+}
+
+.editable-input:focus {
+  outline: none;
+  border-bottom: 1px solid #ccc;
+}
+
+.multi-select-container {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            border: 1px solid #ccc;
+            padding: 5px;
+            min-height: 40px;
+            align-items: center;
+            border-radius: 8px;
+        }
+
+        #selected-subjects {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0;
+            padding: 0;
+        }
+
+        #selected-subjects li {
+            background-color: #f1f1f1;
+            border: 1px solid #ccc;
+            border-radius: 999px;
+            padding: 4px 10px;
+            margin: 4px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .remove-btn {
+            margin-left: 6px;
+            cursor: pointer;
+            color: #c00;
+            font-weight: bold;
+        }
+
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 1000;
+            width: 100%;
+            border: 1px solid #ccc;
+            background-color: white;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            max-height: 150px;
+            overflow-y: auto;
+            border-radius: 0 0 8px 8px;
+            font-size: 14px;
+        }
+
+        .suggestions li {
+            padding: 8px 10px;
+            cursor: pointer;
+        }
+
+        .suggestions li:hover {
+            background-color: #f0f0f0;
+        }
+
+        
+        /* Add these styles to your existing CSS */
+
+/* General input styling */
+.editable-input {
+  border: 1px solid #ccc;
+  background: #fff;
+  font-size: 1rem;
+  padding: 10px;
+  width: 100%;
+  border-radius: 8px;
+  transition: border-color 0.3s;
+  margin-bottom: 0.5rem;
+}
+
+.editable-input:focus {
+  outline: none;
+  border-color: #1761FF;
+  box-shadow: 0 0 0 2px rgba(23, 97, 255, 0.1);
+}
+
+/* Textarea specific styling */
+.editable-input[type="textarea"],
+.editable-input[rows] {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Password fields styling */
+.password-change .editable-input {
+  margin-bottom: 0.8rem;
+}
+
+/* Section styling with better spacing */
+.section {
+  margin-top: 1.8rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e0e6f3;
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+/* Label styling for inputs */
+.section h3 {
+  color: #1761FF;
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+/* Multi-select container styling */
+.multi-select-container {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid #ccc;
+  padding: 8px;
+  min-height: 44px;
+  align-items: center;
+  border-radius: 8px;
+  background: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.multi-select-container:focus-within {
+  border-color: #1761FF;
+  box-shadow: 0 0 0 2px rgba(23, 97, 255, 0.1);
+}
+
+/* Selected subjects styling */
+#selected-subjects {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  gap: 4px;
+}
+
+#selected-subjects li {
+  background-color: #eaf0ff;
+  border: 1px solid #c2d4ff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #1761FF;
+}
+
+/* Input inside multi-select */
+#subjects-input {
+  flex: 1;
+  min-width: 120px;
+  border: none;
+  outline: none;
+  padding: 8px;
+  font-size: 14px;
+  background: transparent;
+}
+
+/* Suggestions dropdown */
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  border: 1px solid #ccc;
+  background-color: white;
+  list-style: none;
+  margin: 4px 0 0 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.suggestions li {
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.suggestions li:hover {
+  background-color: #f5f7fc;
+}
+
+/* Remove button styling */
+.remove-btn {
+  margin-left: 6px;
+  cursor: pointer;
+  color: #ff4d4d;
+  font-weight: bold;
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Small text styling */
+small {
+  display: block;
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: -0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .editable-input {
+    padding: 8px;
+  }
+  
+  .section {
+    margin-top: 1.5rem;
+  }
+}

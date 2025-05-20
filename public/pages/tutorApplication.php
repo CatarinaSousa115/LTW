@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Redirect or show success message
-    header("Location: /public/index.html");
+    header("Location: /index.html");
     exit;
 }
 ?>

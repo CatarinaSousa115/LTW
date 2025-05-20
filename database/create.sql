@@ -22,7 +22,8 @@ CREATE TABLE "User" (
     "bio" TEXT,
     "experience" TEXT,
     "students" INTEGER NOT NULL DEFAULT 0,
-    "classes" INTEGER NOT NULL DEFAULT 0
+    "classes" INTEGER NOT NULL DEFAULT 0,
+    "photo" TEXT
 );
 
 

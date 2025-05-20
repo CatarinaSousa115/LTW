@@ -7,77 +7,77 @@
 
 -- Populate Users
 INSERT INTO "User" 
-("id", "name", "email", "password", "phone_number", "role", "hours", "bio", "experience", "students", "classes") VALUES
+("id", "name", "email", "password", "phone_number", "role", "hours", "bio", "experience", "students", "classes", "photo") VALUES
 (1, 'Alice Johnson', 'alice@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '1234567890', 'tutor', 5,
  'Passionate about helping students unlock their potential.',
- '5+ years teaching high school math and SAT prep.', 12, 30),
+ '5+ years teaching high school math and SAT prep.', 12, 30, '1.jpeg'),
 
 (2, 'Bob Smith', 'bob@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '2345678901', 'tutee', 60,
- 'High school senior preparing for engineering entrance exams.', NULL, 0, 0),
+ 'High school senior preparing for engineering entrance exams.', NULL, 0, 0, '2.jpeg'),
 
 (3, 'Clara Lee', 'clara@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '3456789012', 'tutor', 73,
  'Creative and empathetic tutor with a love for science.',
- 'Experience tutoring Physics and Chemistry at university level.', 20, 50),
+ 'Experience tutoring Physics and Chemistry at university level.', 20, 50, '3.jpeg'),
 
 (4, 'David Wu', 'david@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '4567890123', 'tutee', 12,
- 'Looking for help to improve writing skills for college applications.', NULL, 0, 0),
+ 'Looking for help to improve writing skills for college applications.', NULL, 0, 0, '4.jpeg'),
 
 (5, 'Eva Brown', 'eva@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '5678901234', 'tutor', 16,
  'Enthusiastic about coding and mentoring beginners.',
- 'Worked as a software mentor for 3 years.', 8, 18),
+ 'Worked as a software mentor for 3 years.', 8, 18, '5.jpeg'),
 
 (6, 'Frank Moore', 'frank@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '6789012345', 'tutor', 180,
  'Veteran developer with a knack for breaking down complex topics.',
- '10 years experience in full-stack development and training.', 50, 200),
+ '10 years experience in full-stack development and training.', 50, 200, '6.jpeg'),
 
 (7, 'Grace Kim', 'grace@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '7890123456', 'tutee', 912,
- 'College freshman aiming to strengthen calculus foundation.', NULL, 0, 0),
+ 'College freshman aiming to strengthen calculus foundation.', NULL, 0, 0, '7.jpeg'),
 
 (8, 'Henry Lee', 'henry@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '8901234567', 'tutor', 12,
  'Patient tutor with a background in biology and teaching.',
- 'Assisted over 15 students in high school biology.', 6, 14),
+ 'Assisted over 15 students in high school biology.', 6, 14, '8.jpeg'),
 
 (9, 'Isla Green', 'isla@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '9012345678', 'tutee', 1562,
- 'Biology major needing guidance in statistics and R.', NULL, 0, 0),
+ 'Biology major needing guidance in statistics and R.', NULL, 0, 0, '9.jpeg'),
 
 (10, 'Jack Miller', 'jack@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '0123456789', 'tutor', 13,
  'Young and dynamic tutor who loves helping peers succeed.',
- 'Tutored programming basics to classmates in university.', 5, 11),
+ 'Tutored programming basics to classmates in university.', 5, 11, '10.jpeg'),
 
 (11, 'Kate Evans', 'kate@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '1029384756', 'tutee', 0,
- 'Interested in improving English communication skills.', NULL, 0, 0),
+ 'Interested in improving English communication skills.', NULL, 0, 0, '11.jpeg'),
 
 (12, 'Leo White', 'leo@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '1928374655', 'tutor', 0,
  'Aspiring tutor eager to share knowledge and grow together.',
- 'Recently started tutoring math and English.', 0, 0),
+ 'Recently started tutoring math and English.', 0, 0, '12.jpeg'),
 
 (13, 'Mia Scott', 'mia@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '5647382910', 'tutee', 0,
- 'University sophomore struggling with time management and study habits.', NULL, 0, 0),
+ 'University sophomore struggling with time management and study habits.', NULL, 0, 0, '13.jpeg'),
 
 (14, 'Noah Davis', 'noah@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '9988776655', 'tutor', 7,
  'Public speaking coach focused on confidence building.',
- 'Led workshops for student leaders across universities.', 3, 6),
+ 'Led workshops for student leaders across universities.', 3, 6, '14.jpeg'),
 
 (15, 'Olivia Hill', 'olivia@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '8877665544', 'tutee', 103,
- 'Business student looking to improve presentation skills.', NULL, 0, 0),
+ 'Business student looking to improve presentation skills.', NULL, 0, 0, '15.jpeg'),
 
 (16, 'Paul Young', 'paul@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '7766554433', 'tutor', 421,
  'Data scientist with a strong foundation in mentoring.',
- 'Tutored over 100 students in machine learning and Python.', 60, 150),
+ 'Tutored over 100 students in machine learning and Python.', 60, 150, '16.jpeg'),
 
 (17, 'Quinn Lopez', 'quinn@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '6655443322', 'tutee', 87,
- 'Computer science major looking for help in algorithms.', NULL, 0, 0),
+ 'Computer science major looking for help in algorithms.', NULL, 0, 0, '17.jpeg'),
 
 (18, 'Ruby King', 'ruby@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '5544332211', 'tutor', 6,
  'Creative professional passionate about music education.',
- 'Taught piano and music theory for 2 years.', 4, 9),
+ 'Taught piano and music theory for 2 years.', 4, 9, '18.jpeg'),
 
 (19, 'Sam Turner', 'sam@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '4433221100', 'tutee', 0,
- 'Adult learner returning to education after many years.', NULL, 0, 0),
+ 'Adult learner returning to education after many years.', NULL, 0, 0, '19.jpeg'),
 
 (20, 'Tina Adams', 'tina@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '3322110099', 'tutor', 15,
  'Language lover dedicated to helping students learn Spanish.',
- 'Tutored Spanish at beginner and intermediate levels.', 7, 17);
+ 'Tutored Spanish at beginner and intermediate levels.', 7, 17, '20.jpeg');
 
 -- Populate Categories
 INSERT INTO "Category" ("id", "name") VALUES
