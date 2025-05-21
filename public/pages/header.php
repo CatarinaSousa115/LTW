@@ -27,9 +27,10 @@ if (isset($_SESSION['user_id'])) {
             <?php if ($role === 'tutor'): ?>
                 <!-- Tutor Menu -->
                 <nav class="pages" id="menu-logged-in">
+                    
                     <a href="/public/pages/tutorsPage.php" id="nav-tutors">Tutors</a>
-                    <a href="/public/pages/aboutPage.html">About</a>
                     <a href="/private/tutee/schedule.php">Schedule</a>
+                    <a href="">Payments</a>
                     <a href="/private/tutee/inbox.php">Inbox</a>
                     <a href="/private/tutee/profile.php" class="button-link">Profile</a>
                     <a href="/public/pages/logout.php" id="logout-btn" class="logout-btn">Logout</a>
@@ -37,13 +38,14 @@ if (isset($_SESSION['user_id'])) {
             <?php else: ?>
                 <!-- Tutee or other user roles -->
                 <nav class="pages" id="menu-logged-in">
-                                    <a href="/public/pages/tutorsPage.php" id="nav-tutors">Tutors</a>
-                <a href="/public/pages/aboutPage.html">About</a>
+
+                <a href="/public/pages/tutorsPage.php" id="nav-tutors">Tutors</a>
                 <a href="/public/pages/applyPage.php">Apply</a>
-                    <a href="/private/tutee/schedule.php">Schedule</a>
-                    <a href="/private/tutee/inbox.php">Inbox</a>
-                    <a href="/private/tutee/profile.php" class="button-link">Profile</a>
-                    <a href="/public/pages/logout.php" id="logout-btn" class="logout-btn">Logout</a>
+                <a href="/private/tutee/schedule.php">Schedule</a>
+                <a href="">Payments</a>
+                <a href="/private/tutee/inbox.php">Inbox</a>
+                <a href="/private/tutee/profile.php" class="button-link">Profile</a>
+                <a href="/public/pages/logout.php" id="logout-btn" class="logout-btn">Logout</a>
                 </nav>
             <?php endif; ?>
         <?php else: ?>
