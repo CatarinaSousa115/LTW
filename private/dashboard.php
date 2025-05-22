@@ -5,15 +5,16 @@ require_once __DIR__ . '/auth.php';
 require_login();
 
 $user_id = get_user_id();
-$user_role = get_user_role(); 
+$user_role = get_user_role();
 
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8"> 
-    
+    <meta charset="UTF-8">
+
     <title>Dashboard</title>
 
     <link rel="stylesheet" href="/public/style/header.css" />
@@ -21,21 +22,22 @@ $user_role = get_user_role();
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
 </head>
+
 <body>
     <div id="header-placeholder"></div>
 
     <h1 id="Dashboard">Dashboard</h1>
 
     <div id="clock-box">
-	<div class="container">
-		<div class="clock">
-			<div id="day"></div>
-			<div class="wrapper">
-				<div id="time"></div>
-				<div id="midday"></div>
-			</div>
-		</div>
-	</div>
+        <div class="container">
+            <div class="clock">
+                <div id="day"></div>
+                <div class="wrapper">
+                    <div id="time"></div>
+                    <div id="midday"></div>
+                </div>
+            </div>
+        </div>
     </div>
 
 
@@ -49,28 +51,30 @@ $user_role = get_user_role();
     <?php endif; ?>
 
     <?php if ($user_role == 'tutor'): ?>
-        <div>
-            <h2>Tutor Tools</h2>
+
+        <div class="dashboard-section">
+            <h2 class="dashboard-title">Tools</h2>
+
+            <div class="card-grid">
+                <div class="card-box">
+                    <h2>Upcoming</h2>
+                    <p>11:00 - 12:00</p>
+                    <p>Math Lesson</p>
+                </div>
+                <div class="card-box">
+                    <h2>Profile</h2>
+                    <p>Edit your info</p>
+                </div>
+                <div class="card-box">
+                    <h2>Messages</h2>
+                    <p>Check your inbox</p>
+                </div>
+                <div class="card-box">
+                    <h2>Resources</h2>
+                    <p>View materials</p>
+                </div>
+            </div>
         </div>
-        <div class="card-grid">
-    <div class="card-box">
-        <h2>Upcoming</h2>
-        <p>11:00 - 12:00</p>
-        <p>Math Lesson</p>
-    </div>
-    <div class="card-box">
-        <h2>Profile</h2>
-        <p>Edit your info</p>
-    </div>
-    <div class="card-box">
-        <h2>Messages</h2>
-        <p>Check your inbox</p>
-    </div>
-    <div class="card-box">
-        <h2>Resources</h2>
-        <p>View materials</p>
-    </div>
-</div>
     <?php endif; ?>
 
     <?php if ($user_role == 'tutee'): ?>
@@ -105,4 +109,5 @@ $user_role = get_user_role();
     <script src="/public/js/clock.js"></script>
 
 </body>
+
 </html>

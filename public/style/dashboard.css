@@ -49,10 +49,41 @@ body {
 }
 
 #Dashboard {
-    color: white;
-    text-shadow: 1px 1px 2px rgb(255, 255, 255), 0 0 25px #1761FF, 0 0 5px #092c79;
+    color: #1761FF;
+    text-shadow: 0 2px 16px #e4ecff, 0 0 5px #1761FF33;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 2rem auto 1.5rem auto;
+    text-align: center;
+    letter-spacing: 0.04em;
 }
 
+.dashboard-section {
+    background: rgba(255, 255, 255, 0.45);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(23, 97, 255, 0.08), 0 1.5px 6px rgba(0, 0, 0, 0.06);
+    padding: 3rem 2rem;
+    margin: 3rem auto 0 auto;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    /* Ensure vertical stacking */
+    justify-content: center;
+    align-items: center;
+    transition: box-shadow 0.3s, background 0.3s;
+}
+
+.dashboard-title {
+    text-align: center;
+    color: #1761FF;
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 2.2rem;
+    letter-spacing: 0.04em;
+    text-shadow: 0 2px 16px #e4ecff, 0 0 5px #1761FF33;
+}
 
 #clock-box *:not(i) {
     font-family: "Roboto Mono", monospace;
@@ -71,7 +102,6 @@ body {
 
 #clock-box .clock {
     background: rgba(23, 97, 255, 0.10);
-    /* glassy blue */
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-radius: 14px;
@@ -135,11 +165,11 @@ body {
     /* Makes the card square */
     width: 100%;
     /* Fill grid cell */
-    max-width: 300px;
+    max-width: 260px;
     /* Optional: limit max size */
-    min-width: 180px;
+    min-width: 160px;
     /* Optional: minimum size */
-    min-height: 180px;
+    min-height: 160px;
     /* Ensures square on all browsers */
     display: flex;
     flex-direction: column;
@@ -148,48 +178,59 @@ body {
     background: rgba(23, 97, 255, 0.10);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(23, 97, 255, 0.10), 0 1.5px 6px rgba(0, 0, 0, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(23, 97, 255, 0.10), 0 1.5px 6px rgba(0, 0, 0, 0.06);
     border: 1.5px solid rgba(255, 255, 255, 0.13);
-    padding: 1.5rem;
+    padding: 1.2rem;
     color: #1761FF;
     font-family: 'Inter', 'Roboto Mono', monospace, sans-serif;
-    transition: box-shadow 0.2s, background 0.2s;
+    transition: transform 0.18s cubic-bezier(.4, 2, .6, 1), box-shadow 0.2s, background 0.2s;
     box-sizing: border-box;
+    cursor: pointer;
 }
 
 .card-box h2 {
     color: #1761FF;
-    font-size: 1.3rem;
-    margin-bottom: 0.7rem;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
     text-shadow: 0 1px 8px #e4ecff;
+    font-weight: 600;
+    letter-spacing: 0.03em;
 }
 
 .card-box p {
     color: #222;
-    font-size: 1.05rem;
-    margin-bottom: 0.3rem;
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
     letter-spacing: 0.01em;
     text-align: center;
+    opacity: 0.85;
 }
 
 .card-box:hover {
+    transform: translateY(-6px) scale(1.03);
     box-shadow: 0 12px 32px rgba(23, 97, 255, 0.18), 0 2px 8px rgba(0, 0, 0, 0.10);
-    background: rgba(23, 97, 255, 0.15);
+    background: rgba(23, 97, 255, 0.18);
 }
 
 .card-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
+    gap: 2.5rem;
     justify-content: center;
     align-items: center;
-    margin: 4rem auto 0 auto;
-    max-width: 800px;
-    min-height: 60vh;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
 }
 
+
+
 @media (max-width: 700px) {
+    .dashboard-section {
+        padding: 1.5rem 0.5rem;
+    }
+
     .card-grid {
         grid-template-columns: 1fr;
         gap: 1.5rem;
