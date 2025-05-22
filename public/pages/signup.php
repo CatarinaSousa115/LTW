@@ -93,11 +93,25 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $stmt->bindParam(':role', $role);
 
                 if ($stmt->execute()) {
-                    session_unset();
-                    session_destroy();
-                    header("Location: login.php?signup=success");
-                    exit();
-                }
+    // Get the newly created user ID
+    $user_id = $db->lastInsertId();
+    
+    // Store user info in session
+    $_SESSION['user_id'] = $user_id;
+    $_SESSION['role'] = $role;
+    $_SESSION['email'] = $email;
+    $_SESSION['name'] = $name;
+    
+    // Custom redirects based on role
+    if ($role === 'tutee') {
+        header("Location: ../../private/index.php");  // Changed from loader.php to index.php
+    } elseif ($role === 'tutor') {
+        header("Location: tutorApplication.php");
+    } elseif ($role === 'both') {
+        header("Location: tutorApplication.php");
+    }
+    exit();
+}
 
             }
         } catch (PDOException $e) {
@@ -121,7 +135,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <body>
 
 <div>
-    <a href="../index.html" id="logo">EUREKA</a>
+    <a href="../index.php" id="logo">EUREKA</a>
 </div>
 
 <div class="signup-wrapper">

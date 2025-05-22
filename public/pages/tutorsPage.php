@@ -105,6 +105,7 @@
                     u.id, 
                     u.name, 
                     u.rating,
+                    u.photo,
                     GROUP_CONCAT(c.name) as subjects
                 FROM 
                     User u
@@ -129,7 +130,7 @@
                 $subjects = explode(',', $tutor['subjects']);
                 $subjectList = htmlspecialchars(implode(', ', $subjects));
                 $rating = $tutor['rating'] ? number_format($tutor['rating'], 1) : 'Not rated yet';
-                $imagePath = "../images/tutors/{$tutor['id']}.jpeg";
+                $imagePath = "../images/tutors/{$tutor['photo']}";
                 $defaultImage = "../images/tutors/default.jpg";
                 
                 // Check if image exists (optional - can rely on onerror fallback)
