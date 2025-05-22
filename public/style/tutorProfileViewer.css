@@ -476,6 +476,21 @@ body {
   background-color: #f5f7fc;
 }
 
+.reviewer-info {
+    position: relative; /* Needed for absolute positioning of date */
+    padding-right: 80px; /* Make space for the date */
+}
+
+.review-date {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #666;
+    font-size: 0.85rem;
+    font-weight: normal;
+    padding-right: 8px;
+}
+
 /* Remove button styling */
 .remove-btn {
   margin-left: 6px;

@@ -184,7 +184,7 @@
         }
 
         function viewProfile(id) {
-            window.location.href = `tutorProfileViewer.html?id=${id}`;
+            window.location.href = `tutorProfileViewer.php?id=${id}`;
         }
 
         document.getElementById('searchButton').addEventListener('click', function() {

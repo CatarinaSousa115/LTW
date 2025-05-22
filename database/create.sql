@@ -53,6 +53,7 @@ CREATE TABLE "Review" (
     "user_id" INTEGER NOT NULL,
     "rating" INTEGER NOT NULL CHECK("rating" BETWEEN 1 AND 5),
     "comment" TEXT,
+    "date" DATETIME NOT NULL,
     FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id"),
     FOREIGN KEY("user_id") REFERENCES "User"("id")
 );
