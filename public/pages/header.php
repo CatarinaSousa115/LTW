@@ -27,7 +27,7 @@ if (isset($_SESSION['user_id'])) {
             <?php if ($role === 'tutor'): ?>
                 <!-- Tutor Menu -->
                 <nav class="pages" id="menu-logged-in">
-                    
+                    <a href="/public/pages/sessionsPage.php" id="nav-tutors">Sessions</a>
                     <a href="/public/pages/tutorsPage.php" id="nav-tutors">Tutors</a>
                     <a href="/private/tutee/schedule.php">Schedule</a>
                     <a href="">Payments</a>
@@ -39,6 +39,7 @@ if (isset($_SESSION['user_id'])) {
                 <!-- Tutee or other user roles -->
                 <nav class="pages" id="menu-logged-in">
 
+                <a href="/public/pages/sessionsPage.php" id="nav-tutors">Sessions</a>
                 <a href="/public/pages/tutorsPage.php" id="nav-tutors">Tutors</a>
                 <a href="/public/pages/applyPage.php">Apply</a>
                 <a href="/private/tutee/schedule.php">Schedule</a>
@@ -51,6 +52,7 @@ if (isset($_SESSION['user_id'])) {
         <?php else: ?>
             <!-- Not Logged In -->
             <nav class="pages" id="menu-logged-out">
+                <a href="/public/pages/sessionsPage.php" id="nav-tutors">Sessions</a>
                 <a href="/public/pages/tutorsPage.php" id="nav-tutors">Tutors</a>
                 <a href="/public/pages/aboutPage.html">About</a>
                 <a href="/public/pages/applyPage.php">Apply</a>
