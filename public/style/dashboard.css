@@ -1,0 +1,203 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+li {
+    text-wrap: balance;
+    margin: 1rem;
+}
+
+img,
+picture {
+    max-width: 100%;
+    display: block;
+}
+
+textarea:not([rows]) {
+    min-height: 10em;
+}
+
+:target {
+    scroll-margin-block: 5ex;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+    background: linear-gradient(to bottom right, #e4ecff, #cdddff);
+    color: #333;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#Dashboard {
+    color: white;
+    text-shadow: 1px 1px 2px rgb(255, 255, 255), 0 0 25px #1761FF, 0 0 5px #092c79;
+}
+
+
+#clock-box *:not(i) {
+    font-family: "Roboto Mono", monospace;
+    color: #ffffff;
+}
+
+#clock-box {
+    position: absolute;
+    top: 5rem;
+    right: 3rem;
+    font-family: "Roboto Mono", monospace;
+    position: absolute;
+
+
+}
+
+#clock-box .clock {
+    background: rgba(23, 97, 255, 0.10);
+    /* glassy blue */
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(23, 97, 255, 0.10), 0 1.5px 6px rgba(0, 0, 0, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.13);
+    padding: 1.5rem 2rem;
+    transition: box-shadow 0.2s, background 0.2s;
+}
+
+#clock-box .wrapper {
+    text-align: center;
+}
+
+#time {
+    font-size: 30px;
+    display: inline-block;
+}
+
+#day {
+    position: relative;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #919191;
+    text-align: center;
+}
+
+#midday {
+    display: inline-block;
+    font-size: 30px;
+}
+
+#clock-box a {
+    height: 100px;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #a6b8cd;
+    font-size: 18px;
+    background-color: rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    padding: 10px 0;
+    margin-top: 20px;
+    -webkit-box-shadow: 0 25px 23px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 25px 23px rgba(0, 0, 0, 0.15);
+    border: 1.5px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+}
+
+#clock-box i.fab {
+    color: #ff0000;
+}
+
+#clock-box .container {
+    width: 270px;
+}
+
+.card-box {
+    aspect-ratio: 1 / 1;
+    /* Makes the card square */
+    width: 100%;
+    /* Fill grid cell */
+    max-width: 300px;
+    /* Optional: limit max size */
+    min-width: 180px;
+    /* Optional: minimum size */
+    min-height: 180px;
+    /* Ensures square on all browsers */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(23, 97, 255, 0.10);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(23, 97, 255, 0.10), 0 1.5px 6px rgba(0, 0, 0, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.13);
+    padding: 1.5rem;
+    color: #1761FF;
+    font-family: 'Inter', 'Roboto Mono', monospace, sans-serif;
+    transition: box-shadow 0.2s, background 0.2s;
+    box-sizing: border-box;
+}
+
+.card-box h2 {
+    color: #1761FF;
+    font-size: 1.3rem;
+    margin-bottom: 0.7rem;
+    text-shadow: 0 1px 8px #e4ecff;
+}
+
+.card-box p {
+    color: #222;
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.01em;
+    text-align: center;
+}
+
+.card-box:hover {
+    box-shadow: 0 12px 32px rgba(23, 97, 255, 0.18), 0 2px 8px rgba(0, 0, 0, 0.10);
+    background: rgba(23, 97, 255, 0.15);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    justify-content: center;
+    align-items: center;
+    margin: 4rem auto 0 auto;
+    max-width: 800px;
+    min-height: 60vh;
+}
+
+@media (max-width: 700px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        max-width: 95vw;
+    }
+
+    .card-box {
+        max-width: 95vw;
+        min-width: 0;
+    }
+}

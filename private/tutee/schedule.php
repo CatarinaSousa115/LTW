@@ -1,34 +1,27 @@
 <?php
-// Prototype just for testing
-session_start();
+require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/../auth.php';
 
-// Mock user login (for testing only)
-$_SESSION['user_id'] = 1;
-$_SESSION['role'] = 'tutee';
+require_login();
 
-// Access control
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'tutee') {
-    header("Location: /pages/login.html");
-    exit();
-}
+$user_id = $_SESSION['user_id'];
 
-// Dummy schedule data
-$sessions = [
-    [
-        'subject' => 'Math',
-        'tutor' => 'Jane Doe',
-        'date' => 'May 16, 2025',
-        'time' => '2:00 PM – 3:00 PM',
-        'link' => '#',
-    ],
-    [
-        'subject' => 'History',
-        'tutor' => 'John Smith',
-        'date' => 'May 18, 2025',
-        'time' => '1:00 PM – 2:00 PM',
-        'link' => '#',
-    ]
-];
+$stmt = $pdo->prepare(
+    "SELECT 
+        TutoringSession.id,
+        TutoringSession.title AS subject,
+        TutoringSession.start_time,
+        TutoringSession.end_time,
+        User.name AS tutor
+     FROM Subscription
+     JOIN TutoringSession ON Subscription.session_id = TutoringSession.id
+     JOIN User ON TutoringSession.user_id = User.id
+     WHERE Subscription.user_id = ?
+     ORDER BY TutoringSession.start_time ASC"
+);
+$stmt->execute([$user_id]);
+$sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 
 <!DOCTYPE html>
@@ -37,6 +30,7 @@ $sessions = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Schedule</title>
+    
     <link rel="stylesheet" href="/public/style/header.css" />
     <link rel="stylesheet" href="/public/style/schedule.css" />
 
@@ -49,15 +43,18 @@ $sessions = [
 
     <h1>📅 My Schedule</h1>
 
-    <?php foreach ($sessions as $session): ?>
-        <div class="session">
-            <h3><?= htmlspecialchars($session['subject']) ?></h3>
-            <p><strong>Tutor:</strong> <?= htmlspecialchars($session['tutor']) ?></p>
-            <p><strong>Date:</strong> <?= htmlspecialchars($session['date']) ?></p>
-            <p><strong>Time:</strong> <?= htmlspecialchars($session['time']) ?></p>
-            <a class="btn" href="<?= htmlspecialchars($session['link']) ?>">Join Session</a>
-        </div>
-    <?php endforeach; ?>
+    <?php if (empty($sessions)): ?>
+        <p>You have no upcoming sessions.</p>
+    <?php else: ?>
+        <?php foreach ($sessions as $session): ?>
+            <div class="session">
+                <h3><?= htmlspecialchars($session['subject']) ?></h3>
+                <p><strong>Tutor:</strong> <?= htmlspecialchars($session['tutor']) ?></p>
+                <p><strong>Date:</strong> <?= date('Y-m-d', strtotime($session['start_time'])) ?></p>
+                <p><strong>Time:</strong> <?= date('H:i', strtotime($session['start_time'])) ?> - <?= date('H:i', strtotime($session['end_time'])) ?></p>
+            </div>
+        <?php endforeach; ?>
+    <?php endif; ?>
 
     <script>
         fetch('/public/pages/header.php')
