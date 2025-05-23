@@ -78,33 +78,36 @@
             $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
             // Get tutoring sessions with tutor information
-            $query = "
-                SELECT 
-                    ts.id as session_id,
-                    ts.title,
-                    ts.description,
-                    ts.price,
-                    ts.start_time,
-                    ts.end_time,
-                    u.id as tutor_id,
-                    u.name as tutor_name,
-                    u.photo as tutor_photo,
-                    u.rating as tutor_rating,
-                    GROUP_CONCAT(c.name) as subjects
-                FROM 
-                    TutoringSession ts
-                JOIN 
-                    User u ON ts.user_id = u.id
-                LEFT JOIN 
-                    UserCategory uc ON u.id = uc.user_id
-                LEFT JOIN 
-                    Category c ON uc.category_id = c.id
-                GROUP BY 
-                    ts.id
-                ORDER BY 
-                    ts.start_time ASC
-                LIMIT 20
-            ";
+            // Get tutoring sessions with tutor information and ALL subjects
+$query = "
+    SELECT 
+        ts.id as session_id,
+        ts.title,
+        ts.description,
+        ts.price,
+        ts.start_time,
+        ts.end_time,
+        ts.photo as session_photo,
+        u.id as tutor_id,
+        u.name as tutor_name,
+        u.photo as tutor_photo,
+        u.rating as tutor_rating,
+        (
+            SELECT GROUP_CONCAT(c.name, ', ')
+            FROM SessionCategory sc
+            JOIN Category c ON sc.category_id = c.id
+            WHERE sc.session_id = ts.id
+        ) as subjects
+    FROM 
+        TutoringSession ts
+    JOIN 
+        User u ON ts.user_id = u.id
+    GROUP BY 
+        ts.id
+    ORDER BY 
+        ts.start_time ASC
+    LIMIT 20
+";
             
             $stmt = $db->query($query);
             
@@ -123,8 +126,8 @@
                 $formattedTime = $startTime->format('g:i A') . ' - ' . $endTime->format('g:i A');
                 
                 $rating = $session['tutor_rating'] ? number_format($session['tutor_rating'], 1) : 'Not rated yet';
-                $imagePath = "../images/tutors/{$session['tutor_photo']}";
-                $defaultImage = "../images/tutors/default.jpg";
+                $imagePath = "../images/sessions/{$session['session_photo']}";
+                $defaultImage = "../images/sessions/default.jpg";
                 
                 // Check if image exists
                 $finalImage = file_exists(__DIR__ . '/' . $imagePath) ? $imagePath : $defaultImage;
@@ -149,7 +152,7 @@
                         </div>
                     </div>
                     <div class='sessionPrice'>
-                        $" . number_format($session['price'], 2) . "
+                        " . number_format($session['price'], 2) . "€
                         <button onclick=\"viewSession({$session['session_id']})\">View Details</button>
                     </div>
                 </div>

@@ -43,6 +43,7 @@ CREATE TABLE "TutoringSession" (
     "price" FLOAT NOT NULL CHECK("price" > 0),
     "start_time" DATETIME NOT NULL,
     "end_time" DATETIME NOT NULL,
+    "photo" TEXT,
     FOREIGN KEY("user_id") REFERENCES "User"("id")
 );
 

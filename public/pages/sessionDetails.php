@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_SESSION['user_id'])) {
 $isLoggedIn = isset($_SESSION['user_id']);
 
 // Process review submission
+// Process review submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['review_text']) && isset($_POST['rating'])) {
     try {
         $dbPath = __DIR__ . '/../../database/database.db';
@@ -26,9 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['review_text']) && iss
             throw new Exception("Invalid session ID");
         }
 
-        // Verify user attended this session
+        // Verify user attended this session - FIXED QUERY
         $attendedStmt = $db->prepare("
-            SELECT id FROM Subscription 
+            SELECT 1 FROM Subscription 
             WHERE session_id = :session_id AND user_id = :user_id
             LIMIT 1
         ");
@@ -82,6 +83,7 @@ try {
             ts.price,
             ts.start_time,
             ts.end_time,
+            ts.photo as session_photo,
             u.id as tutor_id,
             u.name as tutor_name,
             u.bio as tutor_bio,
@@ -149,6 +151,7 @@ try {
         'date' => $formattedDate,
         'time' => $formattedTime,
         'duration' => $duration,
+        'photo' => htmlspecialchars($session['session_photo']) ? '/public/images/sessions/' . htmlspecialchars($session['session_photo']) : '/public/images/session/default.jpg',
         'tutor' => [
             'id' => $session['tutor_id'],
             'name' => htmlspecialchars($session['tutor_name']),
@@ -194,17 +197,14 @@ try {
 
 <body>
   <div id="header-placeholder"></div>
-
   <section class="session-details">
     <div class="session-card">
+      <div class="sessionImageContainer">
+    <img id="session_photo" alt="Session" class="sessionImage" />
+  <div class="sessionImageOverlay"></div> <!-- Gradient overlay -->
+</div>
+
       <div class="session-header">
-        <div class="tutor-info">
-          <img id="tutorImage" alt="Tutor" class="tutor-pic" />
-          <div>
-            <h2 id="tutorName"></h2>
-            <p id="tutorRating" class="rating-badge"></p>
-          </div>
-        </div>
         <h1 id="sessionTitle"></h1>
       </div>
 
@@ -222,10 +222,6 @@ try {
             <span class="meta-label">Duration:</span>
             <span id="sessionDuration" class="meta-value"></span>
           </div>
-          <div class="meta-item">
-            <span class="meta-label">Price:</span>
-            <span id="sessionPrice" class="meta-value price-tag"></span>
-          </div>
         </div>
 
         <div class="section">
@@ -234,17 +230,30 @@ try {
         </div>
 
         <div class="section">
-          <h3>Tutor Bio</h3>
-          <p id="tutorBio"></p>
+  <h3>Tutor Bio</h3>
+  <div class="tutor-bio-container">
+    <div class="tutor-bio-header">
+      <a href="tutorProfileViewer.php?id=<?php echo $session['tutor_id'] ?>"> <img id="tutorImage"  alt="Tutor" class="tutor-pic" /> </a>
+      <div class="tutor-details">
+        <div class="name-rating">
+          <h2 id="tutorName"></h2>
+          <div class="star-rating">
+            <span id="tutorRating" class="rating-text"></span>
+          </div>
         </div>
+        <p id="tutorBio"></p>
+        <ul id="tutorSubjects" class="tag-list"></ul>
+        
+      </div>
+    </div>
+  </div>
+</div>
 
-        <div class="section">
-          <h3>Tutor's Subjects</h3>
-          <ul id="tutorSubjects" class="tag-list"></ul>
-        </div>
+
 
         <?php if ($isLoggedIn): ?>
-          <button id="bookButton" class="book-button">Book This Session</button>
+          <button id="bookButton" class="book-button">Book This Session (<span id="sessionPrice" ></span>€)</button>
+
         <?php else: ?>
           <div class="login-prompt">
             <p>You need to <a href="login.php">log in</a> to book this session.</p>
@@ -309,6 +318,13 @@ try {
         this.src = defaultImage;
     };
 
+    // Set session photo 
+const sessionPhoto = document.getElementById("session_photo");
+sessionPhoto.src = session.photo;
+sessionPhoto.onerror = function() {
+    this.src = '/public/images/session/default.jpg'; // Fallback if image fails
+};
+
     // Populate session info
     document.getElementById("sessionTitle").textContent = session.title;
     document.getElementById("sessionDescription").textContent = session.description;
@@ -317,7 +333,7 @@ try {
     document.getElementById("sessionDuration").textContent = session.duration;
     document.getElementById("sessionPrice").textContent = "$" + session.price;
     
-    // Populate tutor info
+    // Populate tutor info in bio section
     document.getElementById("tutorName").textContent = session.tutor.name;
     document.getElementById("tutorRating").textContent = session.tutor.rating;
     document.getElementById("tutorBio").textContent = session.tutor.bio;
@@ -357,13 +373,114 @@ try {
     }
 
     // Handle booking button
-    const bookButton = document.getElementById("bookButton");
-    if (bookButton) {
-      bookButton.addEventListener("click", () => {
-        // Implement booking logic here
-        alert(`Booking session: ${session.title}`);
-      });
-    }
+// Wait for DOM to be fully loaded
+document.addEventListener('DOMContentLoaded', function() {
+  // Get all elements
+  const bookButton = document.getElementById("bookButton");
+  const paymentModal = document.getElementById("paymentModal");
+  const paymentAmount = document.getElementById("paymentAmount");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+  const paymentForm = document.getElementById("paymentForm");
+  const submitPaymentBtn = document.getElementById("submitPaymentBtn");
+  const paymentContent = document.querySelector('.payment-content');
+
+  // Show modal when book button is clicked
+  if (bookButton) {
+    bookButton.addEventListener("click", function() {
+      paymentAmount.textContent = session.price;
+      paymentModal.style.display = "flex";
+    });
+  }
+
+  // Close modal when cancel button is clicked
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener("click", function() {
+      paymentModal.style.display = "none";
+    });
+  }
+
+  // Close modal when clicking outside
+  if (paymentModal) {
+    paymentModal.addEventListener("click", function(e) {
+      if (e.target === paymentModal) {
+        paymentModal.style.display = "none";
+      }
+    });
+  }
+
+  // Prevent modal from closing when clicking inside
+  if (paymentContent) {
+    paymentContent.addEventListener('click', function(e) {
+      e.stopPropagation();
+    });
+  }
+
+  // Handle form submission
+  if (paymentForm) {
+    paymentForm.addEventListener("submit", async function(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const cardNumber = document.getElementById("cardNumber").value.trim();
+      const cardName = document.getElementById("cardName").value.trim();
+      const expiryDate = document.getElementById("expiryDate").value.trim();
+      const cvv = document.getElementById("cvv").value.trim();
+      
+      // Validate inputs
+      if (!cardNumber || !cardName || !expiryDate || !cvv) {
+        alert("Please fill in all payment details");
+        return;
+      }
+
+      // Disable button during processing
+      submitPaymentBtn.disabled = true;
+      submitPaymentBtn.textContent = "Processing...";
+      
+      try {
+        // Simulate payment processing
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        // Call booking endpoint
+        const response = await fetch('book_session.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            session_id: session.id
+          })
+        });
+
+        const result = await response.json();
+        
+        if (result.success) {
+          // Close modal
+          paymentModal.style.display = "none";
+          
+          // Show success message
+          alert('Payment successful! You are now registered for this session.');
+          
+          // Refresh the page to show updated status
+          window.location.reload();
+        } else {
+          alert(result.message || 'Payment succeeded but booking failed');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('An error occurred while processing your payment');
+      } finally {
+        // Re-enable button
+        submitPaymentBtn.disabled = false;
+        submitPaymentBtn.textContent = "Pay Now";
+      }
+    });
+  }
+});
+
+// Prevent form from closing when clicking inside
+document.querySelector('.payment-content').addEventListener('click', function(e) {
+  e.stopPropagation();
+});
 
     // Handle form submission for new review
     const form = document.getElementById("review-form");
@@ -374,5 +491,41 @@ try {
       });
     }
   </script>
+
+  <!-- Payment Modal -->
+<div id="paymentModal" class="payment-modal">
+  <div class="payment-content">
+    <h2>Payment Information</h2>
+    <p>Total Amount: <span id="paymentAmount"></span>€</p>
+    
+    <form id="paymentForm" class="payment-form">
+      <div>
+        <label for="cardNumber">Card Number</label>
+        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+      </div>
+      
+      <div>
+        <label for="cardName">Name on Card</label>
+        <input type="text" id="cardName" placeholder="John Doe" required>
+      </div>
+      
+      <div style="display: flex; gap: 1rem;">
+        <div style="flex: 1;">
+          <label for="expiryDate">Expiry Date</label>
+          <input type="text" id="expiryDate" placeholder="MM/YY" required>
+        </div>
+        <div style="flex: 1;">
+          <label for="cvv">CVV</label>
+          <input type="text" id="cvv" placeholder="123" required>
+        </div>
+      </div>
+      
+      <div class="payment-actions">
+        <button type="button" id="closeModalBtn" class="book-button close-modal">Cancel</button>
+        <button type="submit" id="submitPaymentBtn" class="book-button submit-payment">Pay Now</button>
+      </div>
+    </form>
+  </div>
+</div>
 </body>
 </html>
