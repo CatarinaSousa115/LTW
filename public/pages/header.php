@@ -35,6 +35,12 @@ if (isset($_SESSION['user_id'])) {
                     <a href="/private/tutee/profile.php" class="button-link">Profile</a>
                     <a href="/public/pages/logout.php" id="logout-btn" class="logout-btn">Logout</a>
                 </nav>
+            <?php elseif ($role === 'admin'): ?>
+                <!-- Admin Menu -->
+                <nav class="pages" id="menu-logged-in">
+                  
+                    <a href="/public/pages/logout.php" id="logout-btn" class="logout-btn">Logout</a>
+                </nav>
             <?php else: ?>
                 <!-- Tutee or other user roles -->
                 <nav class="pages" id="menu-logged-in">
