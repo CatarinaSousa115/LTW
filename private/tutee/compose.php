@@ -2,9 +2,8 @@
 session_start();
 require 'db.php';
 
-// Ensure the user is logged in
 if (!isset($_SESSION['user_id'])) {
-    die("You must be logged in to send messages.");
+    die("Not logged in.");
 }
 
 $errors = [];
@@ -17,7 +16,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$receiver_name || !$message) {
         $errors[] = "All fields are required.";
-        // Check if receiver exists
     } else {
         $stmt = $pdo->prepare("SELECT id FROM User WHERE name = ?");
         $stmt->execute([$receiver_name]);
@@ -27,9 +25,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = "Receiver not found.";
         } else {
             $receiver_id = $receiver['id'];
-            $stmt = $pdo->prepare("INSERT INTO Message (sender_id, receiver_id, message) VALUES (?, ?, ?)");
+            $stmt = $pdo->prepare("INSERT INTO Message (sender_id, receiver_id, message, timestamp)
+                                   VALUES (?, ?, ?, DATETIME('now'))");
             $stmt->execute([$sender_id, $receiver_id, $message]);
-            $success = "Message sent!";
+
+            header("Location: chat.php?with=" . $receiver_id);
+            exit;
         }
     }
 }
@@ -39,32 +40,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html>
 <head>
     <title>Send Message</title>
-    <link rel="stylesheet" href="/public/style/inbox.css" />
+    <link rel="stylesheet" href="/public/style/compose.css">
+    <link rel="stylesheet" href="../../public/style/header.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<h2>Send a Message</h2>
+    <header id="header-placeholder"></header>
 
-<?php if ($success): ?>
-    <p class="success"><?= htmlspecialchars($success) ?></p>
-<?php endif; ?>
+    <main class="compose-box">
+        <h2>Send a New Message</h2>
+        
+        <?php foreach ($errors as $error): ?>
+            <p class="error"><?= htmlspecialchars($error) ?></p>
+        <?php endforeach; ?>
+        
+        <form method="POST">
+            <label>Send to:</label>
+            <input type="text" name="receiver_name" id="receiver_name" autocomplete="off">
+            <ul id="suggestions" class="autocomplete-list"></ul>
+            <label>Message:</label>
+            <textarea name="message" rows="6" cols="40" required></textarea><br><br>
+            
+            <button type="submit">Send</button>
+            <a href="inbox.php" class="inbox-button">Inbox</a>
+        </form>
+        
+    </main>
 
-<?php foreach ($errors as $error): ?>
-    <p class="error"><?= htmlspecialchars($error) ?></p>
-<?php endforeach; ?>
-
-<form method="POST">
-<label>Send to:</label>
-<input type="text" name="receiver_name" id="receiver_name" autocomplete="off">
-<ul id="suggestions" class="autocomplete-list"></ul>
-
-    <label>Message:</label><br>
-    <textarea name="message" rows="6" cols="40" required></textarea><br><br>
-
-    <button type="submit">Send</button>
-</form>
-
-<p><a href="inbox.php">Go to Inbox</a></p>
-
-<script src="/public/js/autocomplete.js" type="module"></script>
+    <script type="module" src="/public/js/autocomplete.js"></script>
+    <script type="module" src="/public/js/header.js"></script>
 </body>
 </html>

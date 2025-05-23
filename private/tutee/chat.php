@@ -4,7 +4,7 @@ require 'db.php';
 require_once __DIR__ . '/photo_path.php';
 
 if (!isset($_SESSION['user_id'])) {
-    die("Not authenticated.");
+    die("Not logged in.");
 }
 
 $user_id = $_SESSION['user_id'];

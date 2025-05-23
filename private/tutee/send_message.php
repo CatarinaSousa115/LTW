@@ -3,7 +3,7 @@ session_start();
 require 'db.php';
 
 if (!isset($_SESSION['user_id'])) {
-    die("Not authenticated.");
+    die("Not logged in.");
 }
 
 $sender_id = $_SESSION['user_id'];

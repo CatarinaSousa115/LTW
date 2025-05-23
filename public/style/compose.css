@@ -1,0 +1,152 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+:target {
+    scroll-margin-block: 5ex;
+}
+
+body {
+    background: #f5f7fc;
+    color: #222;
+}
+
+.compose-box {
+    animation: fadeInUp 0.6s ease both;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    margin: 4rem auto;
+    max-width: 750px;
+    padding: 2rem;
+    width: 90%;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+    color: #1761FF;
+    font-weight: 600;
+}
+
+label {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    resize: none;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    border-color: #1761FF;
+    outline: none;
+}
+
+button[type="submit"] {
+    background-color: #1761FF;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #0f4c8a;
+}
+
+
+.inbox-button {
+    display: inline-block;
+    background-color: white;
+    color: #1761FF;
+    border: 1px solid #1761FF;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    margin-left: 0.5rem;
+}
+
+.inbox-button:hover {
+    background-color: #0f4c8a;
+    color: white;
+}
+
+
+
+p.success {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    border: 1px solid #c3e6cb;
+}
+
+p.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    border: 1px solid #f5c6cb;
+}
+
+.autocomplete-list {
+    background-color: #a7c0fd;
+    border-radius: 8px;
+    list-style: none;
+    margin: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    padding-left: 0;
+    position: absolute;
+    width: 25%;
+    z-index: 10;
+}
+
+.autocomplete-list li {
+    margin: 0;
+    padding: 0.5rem;
+    cursor: pointer;
+    border: 1px solid #f0f0f0;
+}
+
+.autocomplete-list li:hover {
+    background-color: #f0f0f0;
+}
