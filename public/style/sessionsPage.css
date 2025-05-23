@@ -1,0 +1,362 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    text-wrap: balance;
+}
+
+img,
+picture {
+    max-width: 100%;
+    display: block;
+}
+
+textarea:not([rows]) {
+    min-height: 10em;
+}
+
+:target {
+    scroll-margin-block: 5ex;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+    background: linear-gradient(to bottom right, #e4ecff, #cdddff);
+    color: #333;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#sessionSearch {
+    padding: 20px;
+    background-color: #1760ff50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#sessionSearch h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #222;
+}
+
+#sessionSearch::after {
+    content: "";
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(to right, transparent, #1761FF, transparent);
+    margin-top: 2rem;
+}
+
+#sessionSearch>div {
+    margin-bottom: 10px;
+}
+
+.selectors {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.selectors>div {
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+    flex: 1;
+}
+
+.selectors label {
+    font-size: 0.75rem;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.selectors select,
+.selectors input[type="date"] {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: white;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.selectors select:focus,
+.selectors input[type="date"]:focus {
+    border-color: #1761FF;
+    box-shadow: 0 0 0 3px rgba(23, 97, 255, 0.2);
+    outline: none;
+}
+
+#sessionSearch button {
+    background-color: #1761FF;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#sessionSearch button:hover {
+    background-color: #1352d6;
+}
+
+#sessionList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    background-color: #1760ff50;
+    gap: 25px;
+    padding: 25px;
+}
+
+.sessionCard {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform;
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sessionCard:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(23, 97, 255, 0.15);
+}
+
+.tutorImageContainer {
+    position: relative;
+    width: 100%;
+    height: 180px; /* Fixed height for consistency */
+    margin-bottom: 15px;
+    border-radius: 12px; /* Slightly rounded corners */
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.tutorImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Gradient fade overlay */
+.tutorImageOverlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.5));
+    border-radius: 0 0 12px 12px;
+}
+
+/* Hover effects */
+.sessionCard:hover .tutorImage {
+    transform: scale(1.05);
+}
+
+.sessionCard:hover .tutorImageOverlay {
+    background: linear-gradient(to bottom, transparent, rgba(23,97,255,0.3));
+}
+
+/* Truncated description with fade effect */
+.sessionInfo p:nth-of-type(1) { /* Target the description paragraph */
+    position: relative;
+    max-height: 6em; /* Show about 5 lines of text (1.2em line-height × 5) */
+    overflow: hidden;
+    margin-bottom: 1em;
+    line-height: 1.3em;
+}
+
+.sessionInfo p:nth-of-type(1)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2em;
+    background: linear-gradient(to bottom, transparent, white);
+    pointer-events: none;
+}
+
+/* Add a "Read more" button that can expand the text */
+.sessionInfo .read-more-toggle {
+    display: inline-block;
+    color: #1761FF;
+    font-size: 0.8em;
+    cursor: pointer;
+    margin-top: -0.5em;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.read-more-toggle:hover {
+    text-decoration: underline;
+}
+
+/* Expanded state when JavaScript adds .expanded class */
+.sessionInfo p.expanded {
+    max-height: none;
+}
+
+.sessionInfo p.expanded::after {
+    display: none;
+}
+
+/* ... (keep all your existing styles below) ... */
+.sessionInfo {
+    flex-grow: 1;
+    margin-bottom: 15px;
+}
+
+.sessionInfo h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0 0 10px;
+    color: #222;
+}
+
+.sessionInfo p {
+    font-size: 0.95rem;
+    margin: 6px 0;
+    color: #555;
+}
+
+.sessionTime {
+    display: flex;
+    flex-direction: column;
+    margin: 10px 0;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.sessionTime span {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.sessionPrice {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #1761FF;
+    margin: 10px 0;
+    text-align: center;
+}
+
+.sessionPrice button {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    background-color: #1761FF;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.sessionPrice button:hover {
+    background-color: #1352d6;
+}
+
+.pagination-container {
+    text-align: center;
+    font-family: sans-serif;
+    background-color: #1760ff50;
+    padding: 10px;
+}
+
+.pagination-container p {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.pagination {
+    display: inline-flex;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 13px;
+}
+
+.pagination a,
+.pagination span {
+    padding: 6px 10px;
+    text-decoration: none;
+    color: #1761FF;
+    border-right: 1px solid #ddd;
+    background-color: white;
+}
+
+.pagination a:last-child,
+.pagination span:last-child {
+    border-right: none;
+}
+
+.pagination a.active {
+    background-color: #1761FF;
+    color: white;
+    font-weight: bold;
+}
+
+.pagination a.disabled {
+    color: grey;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    #sessionList {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem;
+        gap: 25px;
+    }
+
+    .sessionCard {
+        max-width: 90%;
+        margin: 15px 0;
+    }
+
+    .selectors {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .selectors>div {
+        width: 100%;
+        max-width: 250px;
+    }
+}
