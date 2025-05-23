@@ -1,6 +1,7 @@
 <?php
 session_start();
 require 'db.php';
+require_once __DIR__ . '/photo_path.php';
 
 if (!isset($_SESSION['user_id'])) {
     die("You must be logged in to view messages.");
@@ -22,51 +23,29 @@ $conversations = $stmt->fetchAll();;
 
 <!DOCTYPE html>
 <html>
-<head>
-    <meta charset="UTF-8">
-    <title>Inbox</title>
-    <link rel="stylesheet" href="/public/style/inbox.css">
-    <link rel="stylesheet" href="../../public/style/header.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-</head>
-
-
-<body>
-    <header id="header-placeholder"></header>
+    <head>
+        <meta charset="UTF-8">
+        <title>Inbox</title>
+        <link rel="stylesheet" href="/public/style/inbox.css">
+        <link rel="stylesheet" href="../../public/style/header.css">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    </head>
     
-    <main class="Inbox">
+    
+    <body>
+        <header id="header-placeholder"></header>
         
-        <h2>Your Inbox</h2>
-        
-        
-        <ul>
-        <?php foreach ($conversations as $conv): ?>
-            <li>
-                <a href="chat.php?with=<?= $conv['user_id'] ?>">
-                    <?php
+        <main class="Inbox">
+            
+            <h2>Your Inbox</h2>
+            
+            <ul>
+                <?php foreach ($conversations as $conv): ?>
+                    <li>
+                        <a href="chat.php?with=<?= $conv['user_id'] ?>">
+                            <?php
+                $photo_path = getUserPhotoPath($conv['user_id'], $conv['photo']);                    
                 
-                $photo_path = 'images/tutors/default.jpg';
-                
-                if (!empty($conv['photo'])) {
-                    if (file_exists(__DIR__ . '/../../public/' . $conv['photo'])) {
-                        $photo_path = $conv['photo'];
-                    }
-                    
-                    elseif (file_exists(__DIR__ . '/../../public/images/tutors/' . basename($conv['photo']))) {
-                        $photo_path = 'images/tutors/' . basename($conv['photo']);
-                    }
-                    
-                    else {
-                        $possible_extensions = ['jpg', 'jpeg', 'png', 'gif'];
-                        foreach ($possible_extensions as $ext) {
-                            $test_path = 'images/tutors/' . $conv['user_id'] . '.' . $ext;
-                            if (file_exists(__DIR__ . '/../../public/' . $test_path)) {
-                                $photo_path = $test_path;
-                                break;
-                            }
-                        }
-                    }
-                }
                 ?>
 
 <img src="../../public/<?= htmlspecialchars($photo_path) ?>" alt="Profile Picture" class="profile-pic" />

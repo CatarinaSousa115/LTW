@@ -17,13 +17,16 @@ body {
 }
 
 .Inbox {
+    animation: fadeInUp 0.6s ease both;     
     background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px #1760ff;
-    padding: 20px;
-    margin: 20px auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    margin: 4rem auto;
+    padding: 2rem;
     width: 90%;
+    max-width: 750px;
 }
+
 
 ul {
     align-items: center;
@@ -52,7 +55,7 @@ li a {
     padding-right: 0.5rem;
     text-decoration: none;
 }
-    
+
 li a::after {
     content: '→';
     font-size: 1.2rem;
@@ -66,7 +69,7 @@ li a::after {
         opacity: 0;
         transform: translateY(25px);
     }
-
+    
     to {
         opacity: 1;
         transform: translateY(0);
@@ -74,15 +77,15 @@ li a::after {
 }
 
 h2 {
-  margin: 1.5rem;
-  text-align: center;
-  font-size: 1.5rem;
-  color: #1761FF;
-  font-weight: 500;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+    color: #1761FF;
+    font-weight: 500;
 }
 
 .profile-pic {
-    border: 1px solid #ccc;
+    border: 2px solid #1761FF;
     border-radius: 50%;
     height: 40px;
     margin-right: 10px;
