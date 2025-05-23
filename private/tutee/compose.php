@@ -12,18 +12,21 @@ $success = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sender_id = $_SESSION['user_id'];
-    $receiver_id = $_POST['receiver_id'] ?? null;
+    $receiver_name = trim($_POST['receiver_name'] ?? '');
     $message = trim($_POST['message']);
 
-    if (!$receiver_id || !$message) {
+    if (!$receiver_name || !$message) {
         $errors[] = "All fields are required.";
-    } else {
         // Check if receiver exists
-        $stmt = $pdo->prepare("SELECT id FROM User WHERE id = ?");
-        $stmt->execute([$receiver_id]);
-        if (!$stmt->fetch()) {
+    } else {
+        $stmt = $pdo->prepare("SELECT id FROM User WHERE name = ?");
+        $stmt->execute([$receiver_name]);
+        $receiver = $stmt->fetch();
+        
+        if (!$receiver) {
             $errors[] = "Receiver not found.";
         } else {
+            $receiver_id = $receiver['id'];
             $stmt = $pdo->prepare("INSERT INTO Message (sender_id, receiver_id, message) VALUES (?, ?, ?)");
             $stmt->execute([$sender_id, $receiver_id, $message]);
             $success = "Message sent!";
@@ -50,8 +53,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php endforeach; ?>
 
 <form method="POST">
-    <label>Send to (User ID):</label>
-    <input type="number" name="receiver_id" required><br><br>
+<label>Send to:</label>
+<input type="text" name="receiver_name" id="receiver_name" autocomplete="off">
+<ul id="suggestions" class="autocomplete-list"></ul>
 
     <label>Message:</label><br>
     <textarea name="message" rows="6" cols="40" required></textarea><br><br>
@@ -60,5 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </form>
 
 <p><a href="inbox.php">Go to Inbox</a></p>
+
+<script src="/public/js/autocomplete.js" type="module"></script>
 </body>
 </html>

@@ -52,7 +52,7 @@ if (isset($_SESSION['user_id'])) {
             <!-- Not Logged In -->
             <nav class="pages" id="menu-logged-out">
                 <a href="/public/pages/tutorsPage.php" id="nav-tutors">Tutors</a>
-                <a href="/public/pages/aboutPage.html">About</a>
+                <a href="/public/pages/aboutPage.php">About</a>
                 <a href="/public/pages/applyPage.php">Apply</a>
                 <a href="/public/pages/login.php" id="login-btn" class="button-link">Login</a>
             </nav>
