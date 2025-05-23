@@ -230,17 +230,6 @@ try {
     <link rel="stylesheet" href="../../public/style/header.css">
     <link rel="stylesheet" href="../../public/style/tutorProfileViewer.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        .photo-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        .photo-actions button {
-            padding: 5px 10px;
-            font-size: 14px;
-        }
-    </style>
 </head>
 
 <body>

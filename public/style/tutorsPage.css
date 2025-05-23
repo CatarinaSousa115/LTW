@@ -125,32 +125,35 @@ body {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     background-color: #1760ff50;
-    gap: 25px; /* Increased from 20px to 30px */
-    padding: 25px; /* Increased from 20px to 30px */
+    gap: 25px; 
+    padding: 25px; 
 }
 
 .tutorCard {
     background: white;
-    border-radius: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    padding: 20px; /* Increased from 20px to 25px */
-    width: 300px;
+    display: flex;
+    margin: 10px;
+    margin-bottom: 20px;
+    padding: 20px; 
     text-align: center;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 300px;
     will-change: transform;
-    margin: 10px; /* Added margin to create more space around cards */
 }
 
 .tutorCard:hover {
     transform: scale(1.02);
     box-shadow: 0 8px 20px rgba(23, 97, 255, 0.15);
-}
+}    
 
 .tutorImage {
     width: 100px;
     height: 100px;
     border-radius: 50%;
-    margin: 0 auto 10px;
+    margin-right: 20px;
     object-fit: cover;
     border: 2px solid #1761FF;
     padding: 2px;
