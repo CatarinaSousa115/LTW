@@ -1,2 +1,2 @@
-DROP TABLE IF EXISTS User;
-ALTER TABLE NewUser RENAME TO User;
+UPDATE User SET role = 'admin' WHERE id = 21;
+

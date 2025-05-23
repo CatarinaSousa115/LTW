@@ -42,11 +42,25 @@ $user_role = get_user_role();
 
 
     <?php if ($user_role == 'admin'): ?>
-        <h2>Admin Panel</h2>
         <ul>
-            <li><a href="/private/admin/manage-users.php">Manage Users</a></li>
-            <li><a href="/private/admin/manage-categories.php">Manage Categories</a></li>
-            <li><a href="/private/admin/stats.php">View System Stats</a></li>
+            <div class="dashboard-section">
+                <h2 class="dashboard-title">Panel</h2>
+
+                <div class="card-grid">
+                    <div class="card-box">
+                        <h2>Manage Users</h2>
+                    </div>
+                    <div class="card-box">
+                        <h2>Manage Categories</h2>
+                    </div>
+                    <div class="card-box">
+                        <h2>Review Applications</h2>
+                    </div>
+                    <div class="card-box">
+                        <h2>Manage Reviews</h2>
+                    </div>
+                </div>
+            </div>
         </ul>
     <?php endif; ?>
 
