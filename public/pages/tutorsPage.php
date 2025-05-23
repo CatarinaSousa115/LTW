@@ -8,29 +8,7 @@
     <link rel="stylesheet" href="../style/tutorsPage.css">
     <link rel="stylesheet" href="../style/header.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        .tutorCard {
-            display: flex;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 20px;
-            background: white;
-        }
-        .tutorImage {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-right: 20px;
-        }
-        .error {
-            color: red;
-            padding: 20px;
-            border: 1px solid red;
-            margin: 20px;
-        }
-    </style>
+
 </head>
 
 <body>
@@ -94,7 +72,7 @@
         <?php
         try {
             if (!isset($db)) {
-                $dbPath = __DIR__ . '/../../database/project.db';
+                $dbPath = __DIR__ . '/../../database/database.db';
                 $db = new PDO("sqlite:$dbPath");
                 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             }
