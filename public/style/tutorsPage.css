@@ -134,10 +134,11 @@ body {
     border: 1px solid #ddd;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     display: flex;
     margin: 10px;
     margin-bottom: 20px;
-    padding: 20px; 
+    padding: 20px;
     text-align: center;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     width: 300px;
@@ -246,13 +247,11 @@ body {
         flex-direction: column;
         align-items: center;
         padding: 1rem;
-                gap: 25px; /* Add gap for mobile view too */
-
+        gap: 25px;
     }
 
     .tutorCard {
         max-width: 90%;
-                margin: 15px 0; /* More vertical space between stacked cards */
-
+        margin: 15px 0;
     }
 }

@@ -1,0 +1,244 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+li {
+    text-wrap: balance;
+    margin: 1rem;
+}
+
+img,
+picture {
+    max-width: 100%;
+    display: block;
+}
+
+textarea:not([rows]) {
+    min-height: 10em;
+}
+
+:target {
+    scroll-margin-block: 5ex;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+    background: linear-gradient(to bottom right, #e4ecff, #cdddff);
+    color: #333;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#Dashboard {
+    color: #1761FF;
+    text-shadow: 0 2px 16px #e4ecff, 0 0 5px #1761FF33;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 2rem auto 1.5rem auto;
+    text-align: center;
+    letter-spacing: 0.04em;
+}
+
+.dashboard-section {
+    background: rgba(255, 255, 255, 0.45);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(23, 97, 255, 0.08), 0 1.5px 6px rgba(0, 0, 0, 0.06);
+    padding: 3rem 2rem;
+    margin: 3rem auto 0 auto;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    /* Ensure vertical stacking */
+    justify-content: center;
+    align-items: center;
+    transition: box-shadow 0.3s, background 0.3s;
+}
+
+.dashboard-title {
+    text-align: center;
+    color: #1761FF;
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 2.2rem;
+    letter-spacing: 0.04em;
+    text-shadow: 0 2px 16px #e4ecff, 0 0 5px #1761FF33;
+}
+
+#clock-box *:not(i) {
+    font-family: "Roboto Mono", monospace;
+    color: #ffffff;
+}
+
+#clock-box {
+    position: absolute;
+    top: 5rem;
+    right: 3rem;
+    font-family: "Roboto Mono", monospace;
+    position: absolute;
+
+
+}
+
+#clock-box .clock {
+    background: rgba(23, 97, 255, 0.10);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(23, 97, 255, 0.10), 0 1.5px 6px rgba(0, 0, 0, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.13);
+    padding: 1.5rem 2rem;
+    transition: box-shadow 0.2s, background 0.2s;
+}
+
+#clock-box .wrapper {
+    text-align: center;
+}
+
+#time {
+    font-size: 30px;
+    display: inline-block;
+}
+
+#day {
+    position: relative;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #919191;
+    text-align: center;
+}
+
+#midday {
+    display: inline-block;
+    font-size: 30px;
+}
+
+#clock-box a {
+    height: 100px;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #a6b8cd;
+    font-size: 18px;
+    background-color: rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    padding: 10px 0;
+    margin-top: 20px;
+    -webkit-box-shadow: 0 25px 23px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 25px 23px rgba(0, 0, 0, 0.15);
+    border: 1.5px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+}
+
+#clock-box i.fab {
+    color: #ff0000;
+}
+
+#clock-box .container {
+    width: 270px;
+}
+
+.card-box {
+    aspect-ratio: 1 / 1;
+    /* Makes the card square */
+    width: 100%;
+    /* Fill grid cell */
+    max-width: 260px;
+    /* Optional: limit max size */
+    min-width: 160px;
+    /* Optional: minimum size */
+    min-height: 160px;
+    /* Ensures square on all browsers */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(23, 97, 255, 0.10);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(23, 97, 255, 0.10), 0 1.5px 6px rgba(0, 0, 0, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.13);
+    padding: 1.2rem;
+    color: #1761FF;
+    font-family: 'Inter', 'Roboto Mono', monospace, sans-serif;
+    transition: transform 0.18s cubic-bezier(.4, 2, .6, 1), box-shadow 0.2s, background 0.2s;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.card-box h2 {
+    color: #1761FF;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 1px 8px #e4ecff;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.card-box p {
+    color: #222;
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+    letter-spacing: 0.01em;
+    text-align: center;
+    opacity: 0.85;
+}
+
+.card-box:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 12px 32px rgba(23, 97, 255, 0.18), 0 2px 8px rgba(0, 0, 0, 0.10);
+    background: rgba(23, 97, 255, 0.18);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+
+
+@media (max-width: 700px) {
+    .dashboard-section {
+        padding: 1.5rem 0.5rem;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        max-width: 95vw;
+    }
+
+    .card-box {
+        max-width: 95vw;
+        min-width: 0;
+    }
+}

@@ -1,0 +1,127 @@
+<?php
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/auth.php';
+
+require_login();
+
+$user_id = get_user_id();
+$user_role = get_user_role();
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="/public/style/header.css" />
+    <link rel="stylesheet" href="/public/style/dashboard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <h1 id="Dashboard">Dashboard</h1>
+
+    <div id="clock-box">
+        <div class="container">
+            <div class="clock">
+                <div id="day"></div>
+                <div class="wrapper">
+                    <div id="time"></div>
+                    <div id="midday"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <?php if ($user_role == 'admin'): ?>
+        <ul>
+            <div class="dashboard-section">
+                <h2 class="dashboard-title">Panel</h2>
+
+                <div class="card-grid">
+                    <div class="card-box">
+                        <h2>Manage Users</h2>
+                    </div>
+                    <div class="card-box">
+                        <h2>Manage Categories</h2>
+                    </div>
+                    <div class="card-box">
+                        <h2>Review Applications</h2>
+                    </div>
+                    <div class="card-box">
+                        <h2>Manage Reviews</h2>
+                    </div>
+                </div>
+            </div>
+        </ul>
+    <?php endif; ?>
+
+    <?php if ($user_role == 'tutor'): ?>
+
+        <div class="dashboard-section">
+            <h2 class="dashboard-title">Tools</h2>
+
+            <div class="card-grid">
+                <div class="card-box">
+                    <h2>Upcoming</h2>
+                    <p>11:00 - 12:00</p>
+                    <p>Math Lesson</p>
+                </div>
+                <div class="card-box">
+                    <h2>Profile</h2>
+                    <p>Edit your info</p>
+                </div>
+                <div class="card-box">
+                    <h2>Messages</h2>
+                    <p>Check your inbox</p>
+                </div>
+                <div class="card-box">
+                    <h2>Resources</h2>
+                    <p>View materials</p>
+                </div>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($user_role == 'tutee'): ?>
+        <h2>Your Learning</h2>
+        <ul>
+            <li><a href="/private/tutee/schedule.php">Upcoming Sessions</a></li>
+            <li><a href="/public/pages/tutorsPage.php">Book a Tutor</a></li>
+            <li><a href="/private/tutee/inbox.php">Inbox</a></li>
+            <li><a href="/private/tutee/profile.php">Profile</a></li>
+        </ul>
+    <?php endif; ?>
+
+    <script>
+        fetch('/public/pages/header.php')
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+
+                const script = document.createElement('script');
+                script.src = '/public/js/header.js';
+                script.onload = () => {
+                    if (typeof initHeaderEvents === 'function') {
+                        initHeaderEvents();
+                    } else {
+                        console.error("initHeaderEvents not found!");
+                    }
+                };
+                document.body.appendChild(script);
+            })
+            .catch(err => console.error("Header load error:", err));
+    </script>
+    <script src="/public/js/clock.js"></script>
+
+</body>
+
+</html>

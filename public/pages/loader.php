@@ -21,7 +21,7 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['role'])) {
     redirectToLogin();
 }
 
-$allowed_roles = ['tutee', 'tutor', 'both'];
+$allowed_roles = ['tutee', 'tutor', 'admin'];
 if (!in_array($_SESSION['role'], $allowed_roles)) {
     error_log("Access denied for user ID {$_SESSION['user_id']} with role {$_SESSION['role']}");
     http_response_code(403);
