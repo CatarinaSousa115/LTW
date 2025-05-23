@@ -8,7 +8,7 @@ if (get_user_role() !== 'admin') {
     exit();
 }
 
-$loggedInUserId = get_user_id(); 
+$loggedInUserId = get_user_id();
 
 $stmt = $pdo->prepare("SELECT id, name, email, role FROM User WHERE role != 'admin' AND id != ?");
 $stmt->execute([$loggedInUserId]);
@@ -87,57 +87,66 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <div class="table-container" id="users-table" style="<?= $stayOnAdmins ? 'display: none;' : 'display: block;' ?>">
-            <table id="user-table">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>ID</th>
-                        <th>Email</th>
-                        <th>Role</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($users as $user): ?>
+            <?php if (empty($users)): ?>
+                <p class="no-data-message">No users available to elevate.</p>
+            <?php else: ?>
+                <table id="user-table">
+                    <thead>
                         <tr>
-                            <td><?= htmlspecialchars($user['name']) ?></td>
-                            <td><?= htmlspecialchars($user['id']) ?></td>
-                            <td><?= htmlspecialchars($user['email']) ?></td>
-                            <td><?= htmlspecialchars($user['role']) ?></td>
-                            <td>
-                                <button class="elevate-button" data-id="<?= $user['id'] ?>" data-name="<?= htmlspecialchars($user['name']) ?>">Elevate</button>
-                            </td>
+                            <th>Name</th>
+                            <th>ID</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Action</th>
                         </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($users as $user): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($user['name']) ?></td>
+                                <td><?= htmlspecialchars($user['id']) ?></td>
+                                <td><?= htmlspecialchars($user['email']) ?></td>
+                                <td><?= htmlspecialchars($user['role']) ?></td>
+                                <td>
+                                    <button class="elevate-button" data-id="<?= $user['id'] ?>" data-name="<?= htmlspecialchars($user['name']) ?>">Elevate</button>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+                <p id="no-users-message" style="display: none; margin-top: 1em;">No users match your search.</p> 
+            <?php endif; ?>
         </div>
 
         <div class="table-container" id="admins-table" style="<?= $stayOnAdmins ? 'display: block;' : 'display: none;' ?>">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>ID</th>
-                        <th>Email</th>
-                        <th>Role</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($admins as $admin): ?>
+            <?php if (empty($admins)): ?>
+                <p class="no-data-message">No admins available to remove.</p>
+            <?php else: ?>
+                <table>
+                    <thead>
                         <tr>
-                            <td><?= htmlspecialchars($admin['name']) ?></td>
-                            <td><?= htmlspecialchars($admin['id']) ?></td>
-                            <td><?= htmlspecialchars($admin['email']) ?></td>
-                            <td><?= htmlspecialchars($admin['role']) ?></td>
-                            <td>
-                                <button class="remove-admin-button" data-id="<?= $admin['id'] ?>" data-name="<?= htmlspecialchars($admin['name']) ?>">Remove</button>
-                            </td>
+                            <th>Name</th>
+                            <th>ID</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Action</th>
                         </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($admins as $admin): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($admin['name']) ?></td>
+                                <td><?= htmlspecialchars($admin['id']) ?></td>
+                                <td><?= htmlspecialchars($admin['email']) ?></td>
+                                <td><?= htmlspecialchars($admin['role']) ?></td>
+                                <td>
+                                    <button class="remove-admin-button" data-id="<?= $admin['id'] ?>" data-name="<?= htmlspecialchars($admin['name']) ?>">Remove</button>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php endif; ?>
         </div>
     </main>
 
@@ -153,17 +162,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         const searchBar = document.getElementById('search-bar');
         const tableRows = document.querySelectorAll('#user-table tbody tr');
+        const noUsersMessage = document.getElementById('no-users-message');
+        const userTableHead = document.querySelector('#user-table thead');
 
         searchBar.addEventListener('input', () => {
             const searchValue = searchBar.value.toLowerCase();
+            let anyVisible = false;
+
             tableRows.forEach(row => {
                 const nameCell = row.querySelector('td:first-child').textContent.toLowerCase();
                 if (nameCell.includes(searchValue)) {
                     row.style.display = '';
+                    anyVisible = true;
                 } else {
                     row.style.display = 'none';
                 }
             });
+
+            if (!anyVisible) {
+                noUsersMessage.style.display = 'block';
+                userTableHead.style.display = 'none';
+            } else {
+                noUsersMessage.style.display = 'none';
+                userTableHead.style.display = '';
+            }
         });
 
         document.querySelectorAll('.elevate-button').forEach(button => {
