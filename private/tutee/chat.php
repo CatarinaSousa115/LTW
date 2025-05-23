@@ -23,9 +23,7 @@ $stmt = $pdo->prepare("SELECT * FROM Message
                        ORDER BY timestamp ASC");
 $stmt->execute([$user_id, $other_id, $other_id, $user_id]);
 $messages = $stmt->fetchAll();
-?>
 
-        <?php
 $photo_path = 'images/tutors/default.jpg';
     
     if (!empty($user['photo'])) {

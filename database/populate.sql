@@ -77,8 +77,31 @@ INSERT INTO "User"
 
 (20, 'Tina Adams', 'tina@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '3322110099', 'tutor', 15,
  'Language lover dedicated to helping students learn Spanish.',
- 'Tutored Spanish at beginner and intermediate levels.', 7, 17, '20.jpeg', 4.3);
- 
+ 'Tutored Spanish at beginner and intermediate levels.', 7, 17, '20.jpeg', 4.3),
+
+(23, 'Beatriz Silva', 'beatriz.silva@example.com', 'pass123', '915678901', 'student', 0, 'High school student interested in biology.', 'None', 0, 0, 'beatriz.jpg', 0),
+(24, 'Miguel Sousa', 'miguel.sousa@example.com', 'pass123', '916789012', 'tutor', 20, 'Chemistry tutor passionate about teaching.', '8 years', 0, 0, 'miguel.jpg', 4.9),
+(25, 'Leonor Faria', 'leonor.faria@example.com', 'pass123', '917890123', 'student', 0, '12th grade student looking for math help.', 'None', 0, 0, 'leonor.jpg', 0),
+(26, 'André Pinto', 'andre.pinto@example.com', 'pass123', '918901234', 'tutor', 12, 'Electrical engineering graduate tutor.', '4 years', 0, 0, 'andre.jpg', 4.6),
+(27, 'Mariana Rocha', 'mariana.rocha@example.com', 'pass123', '919012345', 'student', 0, '10th grade student.', 'None', 0, 0, 'mariana.jpg', 0),
+(28, 'Tomás Oliveira', 'tomas.oliveira@example.com', 'pass123', '910123456', 'tutor', 18, 'Experienced tutor in programming and algorithms.', '6 years', 0, 0, 'tomas.jpg', 4.8),
+(29, 'Sílvia Teixeira', 'silvia.teixeira@example.com', 'pass123', '911234567', 'student', 0, 'Science student with an interest in physics.', 'None', 0, 0, 'silvia.jpg', 0),
+(30, 'Gonçalo Ribeiro', 'goncalo.ribeiro@example.com', 'pass123', '912345679', 'tutor', 14, 'History and philosophy tutor.', '7 years', 0, 0, 'goncalo.jpg', 4.4),
+(31, 'Cláudia Nunes', 'claudia.nunes@example.com', 'pass123', '913456780', 'student', 0, 'Humanities student preparing for national exams.', 'None', 0, 0, 'claudia.jpg', 0),
+(32, 'Diogo Ferreira', 'diogo.ferreira@example.com', 'pass123', '914567891', 'tutor', 22, 'University professor in mathematics.', '10 years', 0, 0, 'diogo.jpg', 4.9),
+(33, 'Matilde Costa', 'matilde.costa@example.com', 'pass123', '915678902', 'student', 0, '12th grade student struggling with chemistry.', 'None', 0, 0, 'matilde.jpg', 0),
+(34, 'Bruno Martins', 'bruno.martins@example.com', 'pass123', '916789013', 'tutor', 9, 'Helps students with English difficulties.', '3 years', 0, 0, 'bruno.jpg', 4.2),
+(35, 'Inês Duarte', 'ines.duarte@example.com', 'pass123', '917890124', 'student', 0, 'Interested in physics and chemistry tutoring.', 'None', 0, 0, 'ines.jpg', 0),
+(36, 'Rui Barbosa', 'rui.barbosa@example.com', 'pass123', '912345678', 'student', 0, 'Computer engineering student.', 'None', 0, 0, 'rui.jpg', 0),
+(37, 'Catarina Lopes', 'catarina.lopes@example.com', 'pass123', '913456789', 'tutor', 15, 'Specialist in applied mathematics.', '5 years', 0, 0, 'catarina.jpg', 4.7),
+(38, 'João Marques', 'joao.marques@example.com', 'pass123', '914567890', 'tutor', 10, 'Focused on physics and exam preparation.', '3 years', 0, 0, 'joao.jpg', 4.5)
+(39, 'João Silva', 'joao.silva@example.com', 'pass123', '914569891', 'student', 0, 'Student interested in computer science.', 'None', 0, 0, 'joao_silva.jpg', 0),
+(40, 'João Pereira', 'joao.pereira@example.com', 'pass123', '914567892', 'tutor', 20, 'Experienced tutor in math and physics.', '7 years', 0, 0, 'joao_pereira.jpg', 4.8),
+(41, 'Catarina Silva', 'catarina.silva@example.com', 'pass123', '913456781', 'student', 0, 'High school student passionate about chemistry.', 'None', 0, 0, 'catarina_silva.jpg', 0),
+(42, 'Catarina Martins', 'catarina.martins@example.com', 'pass123', '913456782', 'tutor', 18, 'Tutor specialized in biology and physics.', '5 years', 0, 0, 'catarina_martins.jpg', 4.6),
+(43, 'Miguel Silva', 'miguel.silva@example.com', 'pass123', '916789113', 'student', 0, 'Student preparing for national exams.', 'None', 0, 0, 'miguel_silva.jpg', 0),
+(44, 'Miguel Costa', 'miguel.costa@example.com', 'pass123', '916789014', 'tutor', 22, 'Math tutor with over 10 years experience.', '10 years', 0, 0, 'miguel_costa.jpg', 4.9);
+
 -- Populate Categories
 INSERT INTO "Category" ("id", "name") VALUES
 (1, 'Math'),
