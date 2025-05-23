@@ -42,16 +42,19 @@ $messages = $stmt->fetchAll();
         <header id="header-placeholder"></header>
         <main class="chat-box">
             
-            <img src="../../public/<?= htmlspecialchars($photo_path) ?>" alt="Profile Picture" class="profile-pic" />
-            
-            <h2 class='chat-username'> <?= htmlspecialchars($other_user['name']) ?></h2>
-            
+            <section class="user">
+                <img src="../../public/<?= htmlspecialchars($photo_path) ?>" alt="Profile Picture" class="profile-pic" />
+                <h2 class='chat-username'> <?= htmlspecialchars($other_user['name']) ?></h2>
+            </section>
             
             <section class="messages">
-            <?php foreach ($messages as $msg): ?>
+                    <?php foreach ($messages as $msg): ?>
                 <div class="<?= $msg['sender_id'] == $user_id ? 'sent' : 'received' ?>">
                     <p><?= nl2br(htmlspecialchars($msg['message'])) ?></p>
-                    <small><?= htmlspecialchars($msg['timestamp']) ?></small>
+                    <small><?php
+                    $date = new DateTime($msg['timestamp']);
+                    echo '<small>' . $date->format('d/m/Y H:i') . '</small>';
+                    ?></small>
                 </div>
                 <?php endforeach; ?>
                 <form action="send_message.php" method="post">

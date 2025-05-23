@@ -29,6 +29,11 @@ p {
     padding: 2rem;
     width: 90%;
 }
+  
+.user {
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 1rem;
+}
 
 .profile-pic {
     border-radius: 50%;
@@ -50,7 +55,7 @@ p {
 
 .sent{
     align-self: flex-end;
-    background-color: #eaf0ff;
+    background-color: #a7c0fd;
     border:1px solid #1761FF;
     border-radius: 12px;
     margin: 0.5rem 0;
@@ -58,6 +63,20 @@ p {
     max-width: 56%;
     padding: 0.5rem;
     text-align: right;
+    width: fit-content;
+}
+
+.received {
+    align-self: flex-end;
+    background-color: #eaf0ff;
+    border: 1px solid #1761FF;
+    border-radius: 12px;
+    margin: 0.5rem 0;
+    margin-right: auto;
+    max-width: 56%;
+    padding: 0.5rem;
+    text-align: left;
+    width: fit-content;
 }
 
 .messages {
@@ -67,4 +86,50 @@ p {
 .messages p {
     word-break: break-word;
     white-space: pre-wrap;
+}
+
+small {
+    color: #6e6e6e;
+    font-size: 0.8rem;
+}
+
+.send_messages {
+    align-items: center;
+    display: flex;
+    margin-top: 1rem;
+    background-color: pink;
+}
+
+form{
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    flex-direction: row;
+    width: 100%;
+    border-radius: 90%;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+textarea {
+    flex-grow: 1;
+    resize: none;
+    padding: 0.5rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+button[type="submit"] {
+    background-color: #1761FF;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button[type="submit"]:hover {
+    background-color: #0f4cd1;
 }
