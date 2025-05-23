@@ -1,6 +1,6 @@
 <?php
 session_start();
-require 'db.php';
+require __DIR__ . '/../db.php';
 require_once __DIR__ . '/photo_path.php';
 
 if (!isset($_SESSION['user_id'])) {
