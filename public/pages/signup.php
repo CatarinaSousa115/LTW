@@ -17,14 +17,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $password = trim($_POST['password']);
     $confirm_password = trim($_POST['confirm-password']);
 
-    // Process role selection
     $role = '';
+    $application_status = 'none';
+
+    // Process role selection
     if (isset($_POST['role'])) {
         $selected_roles = $_POST['role'];
         if (in_array('tutee', $selected_roles) && in_array('tutor', $selected_roles)) {
-            $role = 'both';
+            $role = 'tutee';
+            $application_status = 'pending';
         } elseif (in_array('tutor', $selected_roles)) {
-            $role = 'tutor';
+            $role = 'probation';
+            $application_status = 'pending';
         } elseif (in_array('tutee', $selected_roles)) {
             $role = 'tutee';
         }
@@ -36,23 +40,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (empty($name)) {
         $errors['name'] = 'Full name is required';
     }
-
     if (empty($email)) {
         $errors['email'] = 'Email is required';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors['email'] = 'Invalid email format';
     }
-
     if (empty($phone)) {
         $errors['phone'] = 'Phone number is required';
     }
-
     if (empty($password)) {
         $errors['password'] = 'Password is required';
     } elseif (strlen($password) < 8) {
         $errors['password'] = 'Password must be at least 8 characters';
     }
-
     if ($password !== $confirm_password) {
         $errors['confirm_password'] = 'Passwords do not match';
     }
@@ -81,8 +81,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             if (empty($errors)) {
                 $stmt = $db->prepare("
-                    INSERT INTO User (name, email, password, phone_number, role, hours)
-                    VALUES (:name, :email, :password, :phone, :role, 0)
+                    INSERT INTO User (name, email, password, phone_number, role, application_status)
+                    VALUES (:name, :email, :password, :phone, :role, :status)
                 ");
 
                 $stmt->bindParam(':name', $name);
@@ -91,31 +91,29 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $stmt->bindValue(':password', $hashedPassword);
                 $stmt->bindParam(':phone', $phone);
                 $stmt->bindParam(':role', $role);
+                $stmt->bindParam(':status', $application_status);
 
                 if ($stmt->execute()) {
-    // Get the newly created user ID
-    $user_id = $db->lastInsertId();
-    
-    // Store user info in session
-    $_SESSION['user_id'] = $user_id;
-    $_SESSION['role'] = $role;
-    $_SESSION['email'] = $email;
-    $_SESSION['name'] = $name;
-    
-    // Custom redirects based on role
-    if ($role === 'tutee') {
-        header("Location: ../../private/index.php");  // Changed from loader.php to index.php
-    } elseif ($role === 'tutor') {
-        header("Location: tutorApplication.php");
-    } elseif ($role === 'both') {
-        header("Location: tutorApplication.php");
-    }
-    exit();
-}
+                    // Get the newly created user ID
+                    $user_id = $db->lastInsertId();
 
+                    // Store user info in session
+                    $_SESSION['user_id'] = $user_id;
+                    $_SESSION['role'] = $role;
+                    $_SESSION['email'] = $email;
+                    $_SESSION['name'] = $name;
+
+                    // Redirect based on role
+                    if ($role === 'probation' || $application_status === 'pending') {
+                        header("Location: tutorApplication.php");
+                    } else {
+                        header("Location: ../../private/index.php");
+                    }
+                    exit();
+                }
             }
         } catch (PDOException $e) {
-             $errors['database'] = 'Database error: ' . $e->getMessage();
+            $errors['database'] = 'Database error: ' . $e->getMessage();
         }
     }
 }
@@ -125,6 +123,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -132,82 +131,84 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link rel="stylesheet" href="../style/signup.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-<div>
-    <a href="../index.php" id="logo">EUREKA</a>
-</div>
-
-<div class="signup-wrapper">
-    <div class="signup-container">
-        <h2>Create Your Account</h2>
-
-        <?php if (!empty($errors['database'])): ?>
-            <div class="error-message" style="color: red; margin-bottom: 15px;">
-                <?php echo htmlspecialchars($errors['database']); ?>
-            </div>
-        <?php endif; ?>
-
-        <form class="signup-form" action="signup.php" method="post">
-            <div class="input-group">
-                <label for="name">Full Name</label>
-                <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($name); ?>" required />
-                <?php if (!empty($errors['name'])): ?>
-                    <div style="color: red;"><?php echo htmlspecialchars($errors['name']); ?></div>
-                <?php endif; ?>
-            </div>
-
-            <div class="input-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email); ?>" required />
-                <?php if (!empty($errors['email'])): ?>
-                    <div style="color: red;"><?php echo htmlspecialchars($errors['email']); ?></div>
-                <?php endif; ?>
-            </div>
-
-            <div class="input-group">
-                <label for="phone">Phone Number</label>
-                <input type="tel" id="phone" name="phone" value="<?php echo htmlspecialchars($phone); ?>" required />
-                <?php if (!empty($errors['phone'])): ?>
-                    <div style="color: red;"><?php echo htmlspecialchars($errors['phone']); ?></div>
-                <?php endif; ?>
-            </div>
-
-            <div class="input-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required />
-                <?php if (!empty($errors['password'])): ?>
-                    <div style="color: red;"><?php echo htmlspecialchars($errors['password']); ?></div>
-                <?php endif; ?>
-            </div>
-
-            <div class="input-group">
-                <label for="confirm-password">Confirm Password</label>
-                <input type="password" id="confirm-password" name="confirm-password" required />
-                <?php if (!empty($errors['confirm_password'])): ?>
-                    <div style="color: red;"><?php echo htmlspecialchars($errors['confirm_password']); ?></div>
-                <?php endif; ?>
-            </div>
-
-            <div class="input-group">
-                <label>I want to...</label>
-                <div class="role-options">
-                    <label><input type="checkbox" name="role[]" value="tutee" id="tutee" <?php echo (isset($_POST['role']) && in_array('tutee', $_POST['role'])) ? 'checked' : ''; ?> /> Learn (Tutee)</label>
-                    <label><input type="checkbox" name="role[]" value="tutor" id="tutor" <?php echo (isset($_POST['role']) && in_array('tutor', $_POST['role'])) ? 'checked' : ''; ?> /> Teach (Tutor)</label>
-                </div>
-                <?php if (!empty($errors['role'])): ?>
-                    <div style="color: red;"><?php echo htmlspecialchars($errors['role']); ?></div>
-                <?php endif; ?>
-            </div>
-
-            <button type="submit" id="signup-btn2">Sign Up</button>
-
-            <div class="switch">
-                Already have an account? <a href="login.php">Log in</a>
-            </div>
-        </form>
+    <div>
+        <a href="/index.html" id="logo">EUREKA</a>
     </div>
-</div>
+
+    <div class="signup-wrapper">
+        <div class="signup-container">
+            <h2>Create Your Account</h2>
+
+            <?php if (!empty($errors['database'])): ?>
+                <div class="error-message" style="color: red; margin-bottom: 15px;">
+                    <?php echo htmlspecialchars($errors['database']); ?>
+                </div>
+            <?php endif; ?>
+
+            <form class="signup-form" action="signup.php" method="post">
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($name); ?>" required />
+                    <?php if (!empty($errors['name'])): ?>
+                        <div style="color: red;"><?php echo htmlspecialchars($errors['name']); ?></div>
+                    <?php endif; ?>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email); ?>" required />
+                    <?php if (!empty($errors['email'])): ?>
+                        <div style="color: red;"><?php echo htmlspecialchars($errors['email']); ?></div>
+                    <?php endif; ?>
+                </div>
+
+                <div class="input-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" value="<?php echo htmlspecialchars($phone); ?>" required />
+                    <?php if (!empty($errors['phone'])): ?>
+                        <div style="color: red;"><?php echo htmlspecialchars($errors['phone']); ?></div>
+                    <?php endif; ?>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required />
+                    <?php if (!empty($errors['password'])): ?>
+                        <div style="color: red;"><?php echo htmlspecialchars($errors['password']); ?></div>
+                    <?php endif; ?>
+                </div>
+
+                <div class="input-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required />
+                    <?php if (!empty($errors['confirm_password'])): ?>
+                        <div style="color: red;"><?php echo htmlspecialchars($errors['confirm_password']); ?></div>
+                    <?php endif; ?>
+                </div>
+
+                <div class="input-group">
+                    <label>I want to...</label>
+                    <div class="role-options">
+                        <label><input type="checkbox" name="role[]" value="tutee" id="tutee" <?php echo (isset($_POST['role']) && in_array('tutee', $_POST['role'])) ? 'checked' : ''; ?> /> Learn (Tutee)</label>
+                        <label><input type="checkbox" name="role[]" value="tutor" id="tutor" <?php echo (isset($_POST['role']) && in_array('tutor', $_POST['role'])) ? 'checked' : ''; ?> /> Teach (Tutor)</label>
+                    </div>
+                    <?php if (!empty($errors['role'])): ?>
+                        <div style="color: red;"><?php echo htmlspecialchars($errors['role']); ?></div>
+                    <?php endif; ?>
+                </div>
+
+                <button type="submit" id="signup-btn2">Sign Up</button>
+
+                <div class="switch">
+                    Already have an account? <a href="login.php">Log in</a>
+                </div>
+            </form>
+        </div>
+    </div>
 
 </body>
+
 </html>

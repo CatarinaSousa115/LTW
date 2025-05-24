@@ -1,19 +1,20 @@
 <?php
 session_start();
 
-$db = new SQLite3('../../database/database.db');
+require_once __DIR__ . '/../../private/auth.php';
+require_once __DIR__ . '/../../private/db.php'; // Use centralized database connection
 
 // Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
-    die("You must be logged in to apply as a tutor.");
+  die("You must be logged in to apply as a tutor.");
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $user_id = $_SESSION['user_id'];
+  $user_id = $_SESSION['user_id'];
 
-    $subjects = $_POST['subjects'] ?? '';
-    $bio = $_POST['bio'] ?? '';
-    $experience = $_POST['availability'] ?? '';
+  $subjects = $_POST['subjects'] ?? '';
+  $bio = $_POST['bio'] ?? '';
+  $experience = $_POST['availability'] ?? '';
 
     $currentRoleStmt = $db->prepare("SELECT role FROM User WHERE id = :id");
     $currentRoleStmt->bindValue(':id', $user_id, SQLITE3_INTEGER);
@@ -26,6 +27,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $newRole = 'tutor';
     }
 
+  // Update application_status to 'pending'
+  $updateStatus = $pdo->prepare("UPDATE User SET application_status = 'pending' WHERE id = :id");
+  $updateStatus->bindValue(':id', $user_id, PDO::PARAM_INT);
+  $updateStatus->execute();
+
+  // Insert application data into TutorApplication table
+  $insertApplication = $pdo->prepare("INSERT INTO TutorApplication (user_id, bio, experience, status) VALUES (:id, :bio, :exp, 'Pending')");
+  $insertApplication->bindValue(':id', $user_id, PDO::PARAM_INT);
+  $insertApplication->bindValue(':bio', $bio, PDO::PARAM_STR);
+  $insertApplication->bindValue(':exp', $experience, PDO::PARAM_STR);
+  $insertApplication->execute();
     // Update user to tutor and update bio/experience
     $update = $db->prepare("UPDATE User SET role = :role, bio = :bio, experience = :exp WHERE id = :id");
     $update->bindValue(':role', $newRole, SQLITE3_TEXT);
@@ -34,32 +46,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $update->bindValue(':id', $user_id, SQLITE3_INTEGER);
     $update->execute();
 
-    // Process subjects
-    $subjectList = array_map('trim', explode(',', $subjects));
+  // Process subjects
+  $subjectList = array_map('trim', explode(',', $subjects));
 
-    foreach ($subjectList as $subject) {
-        // Insert category if not exists
-        $insertCategory = $db->prepare("INSERT OR IGNORE INTO Category (name) VALUES (:name)");
-        $insertCategory->bindValue(':name', $subject, SQLITE3_TEXT);
-        $insertCategory->execute();
+  foreach ($subjectList as $subject) {
+    // Insert category if not exists
+    $insertCategory = $pdo->prepare("INSERT OR IGNORE INTO Category (name) VALUES (:name)");
+    $insertCategory->bindValue(':name', $subject, PDO::PARAM_STR);
+    $insertCategory->execute();
 
-        // Get category ID
-        $getCategoryId = $db->prepare("SELECT id FROM Category WHERE name = :name");
-        $getCategoryId->bindValue(':name', $subject, SQLITE3_TEXT);
-        $result = $getCategoryId->execute();
-        $category = $result->fetchArray(SQLITE3_ASSOC);
-        $categoryId = $category['id'];
+    // Get category ID
+    $getCategoryId = $pdo->prepare("SELECT id FROM Category WHERE name = :name");
+    $getCategoryId->bindValue(':name', $subject, PDO::PARAM_STR);
+    $getCategoryId->execute();
+    $category = $getCategoryId->fetch(PDO::FETCH_ASSOC);
+    $categoryId = $category['id'];
 
-        // Link user to category
-        $linkUserCategory = $db->prepare("INSERT OR IGNORE INTO UserCategory (user_id, category_id) VALUES (:uid, :cid)");
-        $linkUserCategory->bindValue(':uid', $user_id, SQLITE3_INTEGER);
-        $linkUserCategory->bindValue(':cid', $categoryId, SQLITE3_INTEGER);
-        $linkUserCategory->execute();
-    }
+    // Link user to category
+    $linkUserCategory = $pdo->prepare("INSERT OR IGNORE INTO UserCategory (user_id, category_id) VALUES (:uid, :cid)");
+    $linkUserCategory->bindValue(':uid', $user_id, PDO::PARAM_INT);
+    $linkUserCategory->bindValue(':cid', $categoryId, PDO::PARAM_INT);
+    $linkUserCategory->execute();
+  }
 
-    // Redirect or show success message
-    header("Location: /index.html");
-    exit;
+  // Redirect to application pending page
+  header("Location: /public/pages/application_pending.php");
+  exit();
 }
 ?>
 
@@ -77,7 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 
   <div>
-    <a href="../index.html" id="logo">EUREKA</a>
+    <a href="/index.html" id="logo">EUREKA</a>
   </div>
 
   <div class="application-wrapper">
@@ -86,15 +98,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       <form class="application-form" action="tutorApplication.php" method="post">
         <div class="input-group">
-  <label for="subjects-input">Subjects You Can Teach</label>
-  <div class="multi-select-container">
-    <ul id="selected-subjects"></ul>
-    <input type="text" id="subjects-input" placeholder="Type to search..." autocomplete="off" />
-    <ul id="suggestions-list" class="suggestions"></ul>
-  </div>
-  <input type="hidden" name="subjects" id="subjects-hidden" required />
-</div>
-
+          <label for="subjects-input">Subjects You Can Teach</label>
+          <div class="multi-select-container">
+            <ul id="selected-subjects"></ul>
+            <input type="text" id="subjects-input" placeholder="Type to search..." autocomplete="off" />
+            <ul id="suggestions-list" class="suggestions"></ul>
+          </div>
+          <input type="hidden" name="subjects" id="subjects-hidden" required />
+        </div>
 
         <div class="input-group">
           <label for="bio">Tell us about yourself</label>
@@ -111,84 +122,83 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
   </div>
 
-<script>
-  const availableSubjects = ["Math", "Physics", "English", "Biology", "Chemistry", "Portuguese", "History", "Geography", "Programming"];
-  const input = document.getElementById("subjects-input");
-  const selectedList = document.getElementById("selected-subjects");
-  const hiddenInput = document.getElementById("subjects-hidden");
-  const suggestionsList = document.getElementById("suggestions-list");
+  <script>
+    const availableSubjects = ["Math", "Physics", "English", "Biology", "Chemistry", "Portuguese", "History", "Geography", "Programming"];
+    const input = document.getElementById("subjects-input");
+    const selectedList = document.getElementById("selected-subjects");
+    const hiddenInput = document.getElementById("subjects-hidden");
+    const suggestionsList = document.getElementById("suggestions-list");
 
-  let selectedSubjects = [];
+    let selectedSubjects = [];
 
-  function updateHiddenInput() {
-    hiddenInput.value = selectedSubjects.join(", ");
-  }
+    function updateHiddenInput() {
+      hiddenInput.value = selectedSubjects.join(", ");
+    }
 
-  function createTag(subject) {
-    const li = document.createElement("li");
-    li.textContent = subject;
+    function createTag(subject) {
+      const li = document.createElement("li");
+      li.textContent = subject;
 
-    const removeBtn = document.createElement("span");
-    removeBtn.textContent = "×";
-    removeBtn.classList.add("remove-btn");
+      const removeBtn = document.createElement("span");
+      removeBtn.textContent = "×";
+      removeBtn.classList.add("remove-btn");
 
-    removeBtn.onclick = () => {
-      selectedSubjects = selectedSubjects.filter(s => s !== subject);
-      selectedList.removeChild(li);
-      updateHiddenInput();
-    };
-
-    li.appendChild(removeBtn);
-    selectedList.appendChild(li);
-  }
-
-  function showSuggestions(value) {
-    suggestionsList.innerHTML = "";
-    if (!value.trim()) return;
-
-    const filtered = availableSubjects.filter(
-      sub => sub.toLowerCase().includes(value.toLowerCase()) && !selectedSubjects.includes(sub)
-    );
-
-    filtered.forEach(subject => {
-      const item = document.createElement("li");
-      item.textContent = subject;
-      item.onclick = () => {
-        selectedSubjects.push(subject);
-        createTag(subject);
+      removeBtn.onclick = () => {
+        selectedSubjects = selectedSubjects.filter(s => s !== subject);
+        selectedList.removeChild(li);
         updateHiddenInput();
-        suggestionsList.innerHTML = "";
-        input.value = "";
       };
-      suggestionsList.appendChild(item);
+
+      li.appendChild(removeBtn);
+      selectedList.appendChild(li);
+    }
+
+    function showSuggestions(value) {
+      suggestionsList.innerHTML = "";
+      if (!value.trim()) return;
+
+      const filtered = availableSubjects.filter(
+        sub => sub.toLowerCase().includes(value.toLowerCase()) && !selectedSubjects.includes(sub)
+      );
+
+      filtered.forEach(subject => {
+        const item = document.createElement("li");
+        item.textContent = subject;
+        item.onclick = () => {
+          selectedSubjects.push(subject);
+          createTag(subject);
+          updateHiddenInput();
+          suggestionsList.innerHTML = "";
+          input.value = "";
+        };
+        suggestionsList.appendChild(item);
+      });
+    }
+
+    input.addEventListener("input", () => {
+      showSuggestions(input.value);
     });
-  }
 
-  input.addEventListener("input", () => {
-    showSuggestions(input.value);
-  });
-
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      const val = input.value.trim();
-      if (val && !selectedSubjects.includes(val)) {
-        selectedSubjects.push(val);
-        createTag(val);
-        updateHiddenInput();
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (val && !selectedSubjects.includes(val)) {
+          selectedSubjects.push(val);
+          createTag(val);
+          updateHiddenInput();
+        }
+        input.value = "";
+        suggestionsList.innerHTML = "";
       }
-      input.value = "";
-      suggestionsList.innerHTML = "";
-    }
-  });
+    });
 
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest(".multi-select-container")) {
-      suggestionsList.innerHTML = "";
-    }
-  });
-</script>
-
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".multi-select-container")) {
+        suggestionsList.innerHTML = "";
+      }
+    });
+  </script>
 
 </body>
 

@@ -44,18 +44,18 @@ $user_role = get_user_role();
     <?php if ($user_role == 'admin'): ?>
         <ul>
             <div class="dashboard-section">
-                <h2 class="dashboard-title">Panel</h2>
+                <h2 class="dashboard-title">Control Panel</h2>
 
                 <div class="card-grid">
-                    <div class="card-box">
+                    <a href="/private/admin/role_elevator.php" class="card-box">
                         <h2>Manage Users</h2>
-                    </div>
+                    </a>
                     <div class="card-box">
                         <h2>Manage Categories</h2>
                     </div>
-                    <div class="card-box">
+                    <a href="/private/admin/application_reviewer.php" class="card-box">
                         <h2>Review Applications</h2>
-                    </div>
+                    </a>
                     <div class="card-box">
                         <h2>Manage Reviews</h2>
                     </div>

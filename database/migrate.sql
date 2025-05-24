@@ -1,2 +1,1 @@
-UPDATE User SET role = 'admin' WHERE id = 21;
-
+ALTER TABLE User DROP COLUMN previous_role;
