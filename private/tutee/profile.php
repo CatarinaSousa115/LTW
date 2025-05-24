@@ -113,7 +113,6 @@ try {
         // Update DB to default photo
         $stmt = $pdo->prepare("UPDATE User SET photo = 'images/tutors/default.jpg' WHERE id = ?");
         $stmt->execute([$user_id]);
-
         return ['success' => true, 'message' => 'Photo reset to default'];
     }
 
@@ -175,7 +174,7 @@ try {
             if (($user['role'] === 'tutor' || $user['role'] === 'both') && isset($_POST['subjects'])) {
                 // Strip tags, limit length
                 $subjects_raw = trim($_POST['subjects']);
-                $subjects = filter_var($subjects_raw, FILTER_UNSAFE_RAW, FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH);
+                $subjects = htmlspecialchars($subjects_raw, ENT_QUOTES, 'UTF-8');
             }
 
             // Password change handling
@@ -288,14 +287,15 @@ try {
 <section class="profile">
     <div class="profile-card">
         <form method="POST" enctype="multipart/form-data">
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>" />
+            <!-- Token CSRF para proteção contra CSRF -->
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>" />
             <div class="profile-top">
-                <img src="../../public/<?= htmlspecialchars($photo_path) ?>" alt="Profile Picture" class="profile-pic" />
+                <img src="../../public/<?= htmlspecialchars($photo_path, ENT_QUOTES, 'UTF-8') ?>" alt="Profile Picture" class="profile-pic" />
                 <div class="profile-info">
-                    <input type="text" name="name" class="editable-input" value="<?= htmlspecialchars($name) ?>" required maxlength="100" />
+                    <input type="text" name="name" class="editable-input" value="<?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?>" required maxlength="100" />
                     <?php if ($user['role'] === 'tutor' || $user['role'] === 'both'): ?>
                         <div class="selected-subjects-display">
-                            <?= !empty($userSubjects) ? htmlspecialchars(implode(', ', $userSubjects)) : 'No subjects selected' ?>
+                            <?= !empty($userSubjects) ? htmlspecialchars(implode(', ', $userSubjects), ENT_QUOTES, 'UTF-8') : 'No subjects selected' ?>
                         </div>
                     <?php endif; ?>
                 </div>
@@ -316,23 +316,23 @@ try {
             <!-- About Section -->
             <div class="section">
                 <h3>About</h3>
-                <textarea name="bio" rows="4" class="editable-input"><?= htmlspecialchars($bio) ?></textarea>
+                <textarea name="bio" rows="4" class="editable-input"><?= htmlspecialchars($bio, ENT_QUOTES, 'UTF-8') ?></textarea>
             </div>
 
             <!-- Experience Section -->
             <div class="section">
                 <h3>Teaching Experience</h3>
-                <textarea name="experience" rows="4" class="editable-input"><?= htmlspecialchars($experience) ?></textarea>
+                <textarea name="experience" rows="4" class="editable-input"><?= htmlspecialchars($experience, ENT_QUOTES, 'UTF-8') ?></textarea>
             </div>
 
             <div class="section">
                 <h3>Email</h3>
-                <input type="email" name="email" class="editable-input" value="<?= htmlspecialchars($email) ?>" required />
+                <input type="email" name="email" class="editable-input" value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>" required />
             </div>
 
             <div class="section">
                 <h3>Phone Number</h3>
-                <input type="tel" name="phone_number" class="editable-input" value="<?= htmlspecialchars($phone_number) ?>" required />
+                <input type="tel" name="phone_number" class="editable-input" value="<?= htmlspecialchars($phone_number, ENT_QUOTES, 'UTF-8') ?>" required />
             </div>
 
             <?php if ($user['role'] === 'tutor' || $user['role'] === 'both'): ?>
@@ -343,7 +343,7 @@ try {
                         <input type="text" id="subjects-input" placeholder="Type to search..." autocomplete="off" />
                         <ul id="suggestions-list" class="suggestions"></ul>
                     </div>
-                    <input type="hidden" name="subjects" id="subjects-hidden" value="<?= htmlspecialchars(implode(', ', $userSubjects)) ?>" />
+                    <input type="hidden" name="subjects" id="subjects-hidden" value="<?= htmlspecialchars(implode(', ', $userSubjects), ENT_QUOTES, 'UTF-8') ?>" />
                 </div>
             <?php endif; ?>
 
@@ -369,7 +369,7 @@ try {
         <?php if (!empty($errors)): ?>
             <div style="color: red; padding: 1rem;">
                 <?php foreach ($errors as $error): ?>
-                    <p><?= htmlspecialchars($error) ?></p>
+                    <p><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
