@@ -160,19 +160,26 @@ table tr:nth-child(odd) {
     background: #143B6D;
 }
 
-/* Remove button styling (same as other buttons) */
-.remove-admin-button {
+.remove-admin-button, .kick-out-button {
     background: #FF4D4D;
-    /* Red background for remove button */
     color: #fff;
     border: none;
     padding: 0.5rem 1rem;
     border-radius: 6px;
     cursor: pointer;
     transition: background 0.3s;
+    white-space: nowrap; 
+    text-align: center;
 }
 
-.remove-admin-button:hover {
+.remove-admin-button:hover, .kick-out-button:hover {
     background: #CC0000;
-    /* Darker red on hover */
+}
+
+
+.button-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
 }

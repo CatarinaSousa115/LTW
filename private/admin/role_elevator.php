@@ -40,8 +40,51 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$adminId]);
 
         $success = "Admin account has been deleted.";
+    } elseif (isset($_POST['kick_out_id'])) {
+        $userId = $_POST['kick_out_id'];
+        error_log("Kick Out request received for user ID: $userId"); // Debugging log
+
+        try {
+            // Begin a transaction to ensure all deletions are atomic
+            $pdo->beginTransaction();
+
+            // Delete related data from other tables
+            $stmt = $pdo->prepare("DELETE FROM TutoringSession WHERE user_id = :id");
+            $stmt->execute([':id' => $userId]);
+
+            $stmt = $pdo->prepare("DELETE FROM Review WHERE user_id = :id");
+            $stmt->execute([':id' => $userId]);
+
+            $stmt = $pdo->prepare("DELETE FROM Message WHERE sender_id = :id OR receiver_id = :id");
+            $stmt->execute([':id' => $userId]);
+
+            $stmt = $pdo->prepare("DELETE FROM Subscription WHERE user_id = :id");
+            $stmt->execute([':id' => $userId]);
+
+            $stmt = $pdo->prepare("DELETE FROM UserCategory WHERE user_id = :id");
+            $stmt->execute([':id' => $userId]);
+
+            $stmt = $pdo->prepare("DELETE FROM TutorApplication WHERE user_id = :id");
+            $stmt->execute([':id' => $userId]);
+
+            // Finally, delete the user
+            $stmt = $pdo->prepare("DELETE FROM User WHERE id = :id");
+            $stmt->execute([':id' => $userId]);
+
+            // Commit the transaction
+            $pdo->commit();
+
+            error_log("User $userId and all related data have been successfully deleted."); // Debugging log
+            $success = "User and all related data have been successfully deleted.";
+        } catch (PDOException $e) {
+            // Roll back the transaction in case of an error
+            $pdo->rollBack();
+            error_log("Failed to delete user $userId: " . $e->getMessage()); // Debugging log
+            $errors[] = "Failed to delete user: " . $e->getMessage();
+        }
     }
 
+    // Refresh the user and admin lists
     $stmt = $pdo->prepare("SELECT id, name, email, role FROM User WHERE role != 'admin' AND id != ?");
     $stmt->execute([$loggedInUserId]);
     $users = $stmt->fetchAll();
@@ -108,7 +151,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <td><?= htmlspecialchars($user['email']) ?></td>
                                 <td><?= htmlspecialchars($user['role']) ?></td>
                                 <td>
-                                    <button class="elevate-button" data-id="<?= $user['id'] ?>" data-name="<?= htmlspecialchars($user['name']) ?>">Elevate</button>
+                                    <div class="button-row">
+                                        <button class="elevate-button" data-id="<?= $user['id'] ?>" data-name="<?= htmlspecialchars($user['name']) ?>">Elevate</button>
+                                        <button class="kick-out-button" data-id="<?= $user['id'] ?>" data-name="<?= htmlspecialchars($user['name']) ?>">Kick Out</button>
+                                    </div>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -241,6 +287,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     stayOnAdminsInput.name = 'stay_on_admins';
                     stayOnAdminsInput.value = 'true';
                     form.appendChild(stayOnAdminsInput);
+
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            });
+        });
+
+        document.querySelectorAll('.kick-out-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const userId = button.getAttribute('data-id');
+                const userName = button.getAttribute('data-name');
+                console.log(`Kick Out button clicked for user: ${userName} (ID: ${userId})`);
+                if (confirm(`Are you sure you want to kick out ${userName}? This will delete their account and all related data.`)) {
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = '';
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = 'kick_out_id';
+                    input.value = userId;
+                    form.appendChild(input);
 
                     document.body.appendChild(form);
                     form.submit();

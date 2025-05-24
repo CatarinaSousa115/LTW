@@ -1,4 +1,4 @@
---UML Diagram: https://www.figma.com/board/RsK2rLz4OSzpTExc1YQxea/LTW-Database?node-id=105-941&t=im9N3WMjePzROZt1-1 
+-- UML Diagram: https://www.figma.com/board/RsK2rLz4OSzpTExc1YQxea/LTW-Database?node-id=105-941&t=im9N3WMjePzROZt1-1 
 
 -- Drop existing tables if they exist
 DROP TABLE IF EXISTS "User";
@@ -13,7 +13,6 @@ DROP TABLE IF EXISTS "UserCategory";
 DROP TABLE IF EXISTS "TutorApplication";
 
 -- User Table
--- Tutoring Session Table
 CREATE TABLE "User" (
     "id" INTEGER PRIMARY KEY AUTOINCREMENT,
     "name" TEXT NOT NULL,
@@ -27,7 +26,6 @@ CREATE TABLE "User" (
     "photo" TEXT,
     "rating" FLOAT
 );
-
 
 -- Category Table
 CREATE TABLE "Category" (
@@ -45,7 +43,7 @@ CREATE TABLE "TutoringSession" (
     "start_time" DATETIME NOT NULL,
     "end_time" DATETIME NOT NULL,
     "photo" TEXT,
-    FOREIGN KEY("user_id") REFERENCES "User"("id")
+    FOREIGN KEY("user_id") REFERENCES "User"("id") ON DELETE CASCADE
 );
 
 -- Review Table
@@ -56,8 +54,8 @@ CREATE TABLE "Review" (
     "rating" INTEGER NOT NULL CHECK("rating" BETWEEN 1 AND 5),
     "comment" TEXT,
     "date" DATETIME NOT NULL,
-    FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id"),
-    FOREIGN KEY("user_id") REFERENCES "User"("id")
+    FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id") ON DELETE CASCADE,
+    FOREIGN KEY("user_id") REFERENCES "User"("id") ON DELETE CASCADE
 );
 
 -- Subscription Table (Users subscribing to sessions)
@@ -65,8 +63,8 @@ CREATE TABLE "Subscription" (
     "user_id" INTEGER NOT NULL,
     "session_id" INTEGER NOT NULL,
     PRIMARY KEY("user_id", "session_id"),
-    FOREIGN KEY("user_id") REFERENCES "User"("id"),
-    FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id")
+    FOREIGN KEY("user_id") REFERENCES "User"("id") ON DELETE CASCADE,
+    FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id") ON DELETE CASCADE
 );
 
 -- Many-to-Many Relationship: Sessions and Categories
@@ -74,7 +72,7 @@ CREATE TABLE "SessionCategory" (
     "session_id" INTEGER NOT NULL,
     "category_id" INTEGER NOT NULL,
     PRIMARY KEY("session_id", "category_id"),
-    FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id"),
+    FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id") ON DELETE CASCADE,
     FOREIGN KEY("category_id") REFERENCES "Category"("id")
 );
 
@@ -87,9 +85,9 @@ CREATE TABLE "Transaction" (
     "amount" FLOAT NOT NULL CHECK("amount" > 0),
     "status" TEXT NOT NULL CHECK("status" IN ('Pending', 'Completed', 'Cancelled')),
     "timestamp" DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id"),
-    FOREIGN KEY("client_id") REFERENCES "User"("id"),
-    FOREIGN KEY("tutor_id") REFERENCES "User"("id")
+    FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id") ON DELETE CASCADE,
+    FOREIGN KEY("client_id") REFERENCES "User"("id") ON DELETE CASCADE,
+    FOREIGN KEY("tutor_id") REFERENCES "User"("id") ON DELETE CASCADE
 );
 
 -- Messaging Table
@@ -99,8 +97,8 @@ CREATE TABLE "Message" (
     "receiver_id" INTEGER NOT NULL,
     "message" TEXT NOT NULL,
     "timestamp" DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY("sender_id") REFERENCES "User"("id"),
-    FOREIGN KEY("receiver_id") REFERENCES "User"("id")
+    FOREIGN KEY("sender_id") REFERENCES "User"("id") ON DELETE CASCADE,
+    FOREIGN KEY("receiver_id") REFERENCES "User"("id") ON DELETE CASCADE
 );
 
 -- User/Category table for tutors
@@ -108,7 +106,7 @@ CREATE TABLE "UserCategory" (
     "user_id" INTEGER NOT NULL,
     "category_id" INTEGER NOT NULL,
     PRIMARY KEY("user_id", "category_id"),
-    FOREIGN KEY("user_id") REFERENCES "User"("id"),
+    FOREIGN KEY("user_id") REFERENCES "User"("id") ON DELETE CASCADE,
     FOREIGN KEY("category_id") REFERENCES "Category"("id")
 );
 
@@ -120,5 +118,5 @@ CREATE TABLE "TutorApplication" (
     "experience" TEXT NOT NULL,
     "status" TEXT NOT NULL CHECK("status" IN ('Pending', 'Accepted', 'Rejected')),
     "submitted_at" DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY("user_id") REFERENCES "User"("id")
+    FOREIGN KEY("user_id") REFERENCES "User"("id") ON DELETE CASCADE
 );

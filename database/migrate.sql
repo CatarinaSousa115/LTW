@@ -1,6 +1,1 @@
-DELETE FROM User
-WHERE id IN (
-    SELECT id FROM User
-    ORDER BY id DESC
-    LIMIT 1
-);
+ALTER TABLE User DROP COLUMN previous_role;
