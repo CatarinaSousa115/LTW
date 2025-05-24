@@ -3,11 +3,11 @@ session_start();
 require '../db.php';
 require_once __DIR__ . '/photo_path.php';
 
-if (!isset($_SESSION['user_id'])) {
-    die("Not logged in.");
+if (!isset($_SESSION['user_id']) || !is_numeric($_SESSION['user_id'])) {
+    header("Location: /login.php");
+    exit;
 }
-
-$user_id = $_SESSION['user_id'];
+$user_id = (int) $_SESSION['user_id'];
 
 $stmt = $pdo->prepare("
     SELECT u.id AS user_id, u.name AS sender_name, u.photo, MAX(m.timestamp) AS last_message_time
@@ -18,7 +18,7 @@ $stmt = $pdo->prepare("
     ORDER BY last_message_time DESC
 ");
 $stmt->execute([$user_id, $user_id, $user_id]);
-$conversations = $stmt->fetchAll();;
+$conversations = $stmt->fetchAll();
 ?>
 
 <!DOCTYPE html>
@@ -42,19 +42,15 @@ $conversations = $stmt->fetchAll();;
             <ul>
                 <?php foreach ($conversations as $conv): ?>
                     <li>
-                        <a href="chat.php?with=<?= $conv['user_id'] ?>">
+                        <a href="chat.php?with=<?= htmlspecialchars($conv['user_id'], ENT_QUOTES, 'UTF-8') ?>">
                             <?php
                 $photo_path = getUserPhotoPath($conv['user_id'], $conv['photo']);                    
-                
-                ?>
-
-<img src="../../public/<?= htmlspecialchars($photo_path) ?>" alt="Profile Picture" class="profile-pic" />
-
-<?= htmlspecialchars($conv['sender_name']) ?>
-
-</a>
-</li>
-<?php endforeach; ?>
+                            ?>
+                            <img src="../../public/<?= htmlspecialchars($photo_path, ENT_QUOTES, 'UTF-8') ?>" alt="Profile Picture" class="profile-pic" />
+                            <?= htmlspecialchars($conv['sender_name'], ENT_QUOTES, 'UTF-8') ?>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
 </ul>
 
 <p ><a class="newMessage" href="compose.php">Send a new message</a></p>
