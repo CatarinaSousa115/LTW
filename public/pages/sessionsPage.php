@@ -178,63 +178,6 @@ $query = "
         </div>
     </div>
 
-    <script>
-        function loadHeader() {
-            fetch('header.php')
-                .then(res => res.text())
-                .then(data => {
-                    document.getElementById('header-placeholder').innerHTML = data;
-                    const script = document.createElement('script');
-                    script.src = '../js/header.js';
-                    document.body.appendChild(script);
-                })
-                .catch(err => console.error("Header load error:", err));
-        }
-
-        function viewSession(id) {
-            window.location.href = `sessionDetails.php?id=${id}`;
-        }
-
-        document.getElementById('searchButton').addEventListener('click', function() {
-            const subject = document.getElementById('subject').value;
-            const startDate = document.getElementById('startDate').value;
-            const endDate = document.getElementById('endDate').value;
-            const sort = document.getElementById('sort').value;
-            
-            let queryParams = [];
-            if (subject !== 'clear') queryParams.push(`subject=${subject}`);
-            if (startDate) queryParams.push(`startDate=${startDate}`);
-            if (endDate) queryParams.push(`endDate=${endDate}`);
-            if (sort !== 'clear') queryParams.push(`sort=${sort}`);
-            
-            window.location.search = queryParams.length ? `?${queryParams.join('&')}` : '';
-        });
-
-        // Set default date range (next 30 days) and initialize read more functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            loadHeader();
-            
-            const today = new Date();
-            const nextMonth = new Date();
-            nextMonth.setDate(today.getDate() + 30);
-            
-            document.getElementById('startDate').valueAsDate = today;
-            document.getElementById('endDate').valueAsDate = nextMonth;
-            
-            // Add "Read more" functionality
-            document.querySelectorAll('.sessionDescription').forEach(desc => {
-                if (desc.scrollHeight > desc.clientHeight) {
-                    const toggle = document.createElement('button');
-                    toggle.className = 'read-more-toggle';
-                    toggle.textContent = 'Read more';
-                    toggle.onclick = () => {
-                        desc.classList.toggle('expanded');
-                        toggle.textContent = desc.classList.contains('expanded') ? 'Read less' : 'Read more';
-                    };
-                    desc.parentNode.insertBefore(toggle, desc.nextSibling);
-                }
-            });
-        });
-    </script>
+    <script type="module" src="/public/js/header.js"></script>
 </body>
 </html>

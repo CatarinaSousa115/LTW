@@ -149,31 +149,8 @@
         </div>
     </div>
 
-    <script>
-        function loadHeader() {
-            fetch('header.php')
-                .then(res => res.text())
-                .then(data => {
-                    document.getElementById('header-placeholder').innerHTML = data;
-                    const script = document.createElement('script');
-                    script.src = '../js/header.js';
-                    document.body.appendChild(script);
-                })
-                .catch(err => console.error("Header load error:", err));
-        }
+    <script type="module" src="/public/js/header.js"></script>
 
-        function viewProfile(id) {
-            window.location.href = `tutorProfileViewer.php?id=${id}`;
-        }
 
-        document.getElementById('searchButton').addEventListener('click', function() {
-            const level = document.getElementById('level').value;
-            const subject = document.getElementById('subject').value;
-            const sort = document.getElementById('sort').value;
-            window.location.search = `?level=${level}&subject=${subject}&sort=${sort}`;
-        });
-
-        document.addEventListener('DOMContentLoaded', loadHeader);
-    </script>
 </body>
 </html>
