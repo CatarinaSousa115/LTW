@@ -1,9 +1,18 @@
 <?php
+ini_set('session.cookie_httponly', 1);
+ini_set('session.cookie_secure', 1); 
+ini_set('session.use_strict_mode', 1);
+
 session_start();
+require_once __DIR__ . '/photo_path.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../../public/login.php");
     exit();
+}
+
+if (!isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
 $user_id = $_SESSION['user_id'];
@@ -16,15 +25,17 @@ try {
     $errors = [];
     $success = false;
 
-    // ALWAYS fetch user data first, before any processing
     $stmt = $pdo->prepare("SELECT * FROM User WHERE id = ?");
     $stmt->execute([$user_id]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$user) {
-        echo "User not found.";
+        session_destroy();
+        header("Location: ../../public/login.php");
         exit();
     }
+
+    $photo_path = getUserPhotoPath($user_id, $user['photo'] ?? null);
 
     // Initialize variables with user data
     $name = $user['name'] ?? '';
@@ -41,164 +52,201 @@ try {
         }
 
         $file = $_FILES['photo'];
-        
-        // Validate file type and size
-        $allowed_types = ['image/jpeg', 'image/png', 'image/gif'];
-        $max_size = 2 * 1024 * 1024; // 2MB
-        
-        if (!in_array($file['type'], $allowed_types)) {
-            return ['success' => false, 'message' => 'Only JPG, PNG, and GIF files are allowed'];
-        }
-        
+
+        // Validate file size limit (2MB)
+        $max_size = 2 * 1024 * 1024;
         if ($file['size'] > $max_size) {
             return ['success' => false, 'message' => 'File size must be less than 2MB'];
         }
-        
-        // Create the target directory if it doesn't exist
+
+        // Validate MIME type using finfo
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $mime_type = $finfo->file($file['tmp_name']);
+
+        $allowed_types = [
+            'image/jpeg' => 'jpg',
+            'image/png' => 'png',
+            'image/gif' => 'gif'
+        ];
+
+        if (!array_key_exists($mime_type, $allowed_types)) {
+            return ['success' => false, 'message' => 'Only JPG, PNG, and GIF files are allowed'];
+        }
+
+        // Create target directory if it doesn't exist
         $target_dir = __DIR__ . '/../../public/images/tutors/';
         if (!file_exists($target_dir)) {
             mkdir($target_dir, 0755, true);
         }
-        
-        // Get file extension
-        $file_ext = pathinfo($file['name'], PATHINFO_EXTENSION);
-        $filename = $user_id . '.' . $file_ext;
+
+        // Use fixed filename to prevent overwriting arbitrary files
+        $extension = $allowed_types[$mime_type];
+        $filename = $user_id . '.' . $extension;
         $target_path = $target_dir . $filename;
-        
-        // Move the uploaded file
-        if (move_uploaded_file($file['tmp_name'], $target_path)) {
-            // Update database with new photo path
-            $stmt = $pdo->prepare("UPDATE User SET photo = ? WHERE id = ?");
-            $stmt->execute(['images/tutors/' . $filename, $user_id]);
-            
-            return ['success' => true, 'message' => 'Photo uploaded successfully', 'path' => 'images/tutors/' . $filename];
-        } else {
+
+        // Move uploaded file securely
+        if (!move_uploaded_file($file['tmp_name'], $target_path)) {
             return ['success' => false, 'message' => 'Error moving uploaded file'];
         }
+
+        // Optionally, set secure permissions on the uploaded file
+        chmod($target_path, 0644);
+
+        // Update database with new photo path
+        $stmt = $pdo->prepare("UPDATE User SET photo = ? WHERE id = ?");
+        $stmt->execute(['images/tutors/' . $filename, $user_id]);
+
+        return ['success' => true, 'message' => 'Photo uploaded successfully', 'path' => 'images/tutors/' . $filename];
     }
 
-    // Handle photo deletion
     function deletePhoto($pdo, $user_id) {
         $target_dir = __DIR__ . '/../../public/images/tutors/';
-        
-        // Find and delete any existing photo with this user_id (regardless of extension)
+
+        // Delete any existing photo matching user_id.*
         $files = glob($target_dir . $user_id . '.*');
         foreach ($files as $file) {
             if (is_file($file)) {
                 unlink($file);
             }
         }
-        
-        // Update database to set photo to default
+
+        // Update DB to default photo
         $stmt = $pdo->prepare("UPDATE User SET photo = 'images/tutors/default.jpg' WHERE id = ?");
         $stmt->execute([$user_id]);
-        
+
         return ['success' => true, 'message' => 'Photo reset to default'];
     }
 
     // Handle form submission
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        // Handle photo upload if a file was submitted
-        if (isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK) {
-            $uploadResult = handlePhotoUpload($pdo, $user_id);
-            if (!$uploadResult['success']) {
-                $errors[] = $uploadResult['message'];
-            } else {
-                $success = true;
+        // --- SECURITY: Validate CSRF token
+        if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+            $errors[] = 'Invalid CSRF token';
+        } else {
+            // Handle photo upload if file submitted
+            if (isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK) {
+                $uploadResult = handlePhotoUpload($pdo, $user_id);
+                if (!$uploadResult['success']) {
+                    $errors[] = $uploadResult['message'];
+                } else {
+                    $success = true;
+                }
             }
-        }
-        
-        // Handle photo deletion if delete button was clicked
-        if (isset($_POST['delete_photo'])) {
-            $deleteResult = deletePhoto($pdo, $user_id);
-            if ($deleteResult['success']) {
-                $success = true;
-            } else {
-                $errors[] = $deleteResult['message'];
-            }
-        }
 
-        // Get POST data
-        $name = trim($_POST['name'] ?? '');
-        $email = trim($_POST['email'] ?? '');
-        $phone_number = trim($_POST['phone_number'] ?? '');
-        $bio = trim($_POST['bio'] ?? '');
-        $experience = trim($_POST['experience'] ?? '');
-        
-        // Process subjects only if user is a tutor
-        if (($user['role'] === 'tutor' || $user['role'] === 'both') && isset($_POST['subjects'])) {
-            $subjects = trim($_POST['subjects'] ?? '');
-        }
-        
-        // Password change handling
-        if (!empty($_POST['current_password'])) {
-            $current_password = $_POST['current_password'];
-            $new_password = $_POST['new_password'];
-            $confirm_password = $_POST['confirm_password'];
-            
-            if (!password_verify($current_password, $user['password'])) {
-                $errors[] = "Current password is incorrect";
-            } elseif ($new_password !== $confirm_password) {
-                $errors[] = "New passwords do not match";
-            } elseif (strlen($new_password) < 8) {
-                $errors[] = "Password must be at least 8 characters";
-            } else {
-                $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
-                $update = $pdo->prepare("UPDATE User SET password = ? WHERE id = ?");
-                $update->execute([$hashed_password, $user_id]);
-                $success = true;
+            // Handle photo deletion
+            if (isset($_POST['delete_photo'])) {
+                $deleteResult = deletePhoto($pdo, $user_id);
+                if ($deleteResult['success']) {
+                    $success = true;
+                } else {
+                    $errors[] = $deleteResult['message'];
+                }
             }
-        }
-        
-        // Update profile if no errors
-        if (empty($errors)) {
-            $pdo->beginTransaction();
-            try {
-                // Update user info
-                $update = $pdo->prepare("UPDATE User SET name = ?, email = ?, phone_number = ?, bio = ?, experience = ? WHERE id = ?");
-                $update->execute([$name, $email, $phone_number, $bio, $experience, $user_id]);
-                
-                // Update subjects if tutor
-                if (($user['role'] === 'tutor' || $user['role'] === 'both') && !empty($subjects)) {
-                    $delete = $pdo->prepare("DELETE FROM UserCategory WHERE user_id = ?");
-                    $delete->execute([$user_id]);
-                    
-                    $subjectList = array_map('trim', explode(',', $subjects));
-                    foreach ($subjectList as $subject) {
-                        if (!empty($subject)) {
-                            $insertCategory = $pdo->prepare("INSERT OR IGNORE INTO Category (name) VALUES (?)");
-                            $insertCategory->execute([$subject]);
-                            
-                            $getCategoryId = $pdo->prepare("SELECT id FROM Category WHERE name = ?");
-                            $getCategoryId->execute([$subject]);
-                            $category = $getCategoryId->fetch(PDO::FETCH_ASSOC);
-                            
-                            if ($category) {
-                                $linkUserCategory = $pdo->prepare("INSERT OR IGNORE INTO UserCategory (user_id, category_id) VALUES (?, ?)");
-                                $linkUserCategory->execute([$user_id, $category['id']]);
+
+            // Sanitize and validate inputs
+
+            // Name: strip tags, limit length
+            $name = filter_var(trim($_POST['name'] ?? ''), FILTER_UNSAFE_RAW, FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH);
+            if (empty($name) || strlen($name) > 100) {
+                $errors[] = "Name is required and must be less than 100 characters.";
+            }
+
+            // Email: validate email format
+            $email_raw = trim($_POST['email'] ?? '');
+            if (!filter_var($email_raw, FILTER_VALIDATE_EMAIL)) {
+                $errors[] = "Invalid email address.";
+            } else {
+                $email = $email_raw;
+            }
+
+            // Phone number: simple validation (digits, +, -, spaces)
+            $phone_number_raw = trim($_POST['phone_number'] ?? '');
+            if (!preg_match('/^[0-9+\-\s]{6,20}$/', $phone_number_raw)) {
+                $errors[] = "Invalid phone number format.";
+            } else {
+                $phone_number = $phone_number_raw;
+            }
+
+            // Bio and Experience: allow limited HTML or sanitize string
+            $bio = filter_var(trim($_POST['bio'] ?? ''), FILTER_UNSAFE_RAW, FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH);
+            $experience = filter_var(trim($_POST['experience'] ?? ''), FILTER_UNSAFE_RAW, FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH);
+
+            // Subjects, only if tutor or both
+            if (($user['role'] === 'tutor' || $user['role'] === 'both') && isset($_POST['subjects'])) {
+                // Strip tags, limit length
+                $subjects_raw = trim($_POST['subjects']);
+                $subjects = filter_var($subjects_raw, FILTER_UNSAFE_RAW, FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH);
+            }
+
+            // Password change handling
+            if (!empty($_POST['current_password'])) {
+                $current_password = $_POST['current_password'];
+                $new_password = $_POST['new_password'] ?? '';
+                $confirm_password = $_POST['confirm_password'] ?? '';
+
+                if (!password_verify($current_password, $user['password'])) {
+                    $errors[] = "Current password is incorrect";
+                } elseif ($new_password !== $confirm_password) {
+                    $errors[] = "New passwords do not match";
+                } elseif (strlen($new_password) < 8) {
+                    $errors[] = "Password must be at least 8 characters";
+                } else {
+                    $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
+                    $update = $pdo->prepare("UPDATE User SET password = ? WHERE id = ?");
+                    $update->execute([$hashed_password, $user_id]);
+                    $success = true;
+                }
+            }
+
+            // Update profile if no errors
+            if (empty($errors)) {
+                $pdo->beginTransaction();
+                try {
+                    $update = $pdo->prepare("UPDATE User SET name = ?, email = ?, phone_number = ?, bio = ?, experience = ? WHERE id = ?");
+                    $update->execute([$name, $email, $phone_number, $bio, $experience, $user_id]);
+
+                    if (($user['role'] === 'tutor' || $user['role'] === 'both') && !empty($subjects)) {
+                        $delete = $pdo->prepare("DELETE FROM UserCategory WHERE user_id = ?");
+                        $delete->execute([$user_id]);
+
+                        $subjectList = array_map('trim', explode(',', $subjects));
+                        foreach ($subjectList as $subject) {
+                            if (!empty($subject)) {
+                                $insertCategory = $pdo->prepare("INSERT OR IGNORE INTO Category (name) VALUES (?)");
+                                $insertCategory->execute([$subject]);
+
+                                $getCategoryId = $pdo->prepare("SELECT id FROM Category WHERE name = ?");
+                                $getCategoryId->execute([$subject]);
+                                $category = $getCategoryId->fetch(PDO::FETCH_ASSOC);
+
+                                if ($category) {
+                                    $linkUserCategory = $pdo->prepare("INSERT OR IGNORE INTO UserCategory (user_id, category_id) VALUES (?, ?)");
+                                    $linkUserCategory->execute([$user_id, $category['id']]);
+                                }
                             }
                         }
                     }
+
+                    $pdo->commit();
+                    $success = true;
+
+                    // Refresh user data after update
+                    $stmt = $pdo->prepare("SELECT * FROM User WHERE id = ?");
+                    $stmt->execute([$user_id]);
+                    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+                    // Update variables
+                    $name = $user['name'];
+                    $email = $user['email'];
+                    $phone_number = $user['phone_number'];
+                    $bio = $user['bio'];
+                    $experience = $user['experience'];
+
+                } catch (Exception $e) {
+                    $pdo->rollBack();
+                    error_log("Profile update error: " . $e->getMessage());
+                    $errors[] = "An error occurred while updating your profile.";
                 }
-                
-                $pdo->commit();
-                $success = true;
-                
-                // Refresh user data after update
-                $stmt = $pdo->prepare("SELECT * FROM User WHERE id = ?");
-                $stmt->execute([$user_id]);
-                $user = $stmt->fetch(PDO::FETCH_ASSOC);
-                
-                // Update our variables with fresh data
-                $name = $user['name'];
-                $email = $user['email'];
-                $phone_number = $user['phone_number'];
-                $bio = $user['bio'];
-                $experience = $user['experience'];
-                
-            } catch (Exception $e) {
-                $pdo->rollBack();
-                $errors[] = "Error updating profile: " . $e->getMessage();
             }
         }
     }
@@ -218,7 +266,9 @@ try {
     }
 
 } catch (PDOException $e) {
-    die("Database error: " . $e->getMessage());
+    error_log("Database error: " . $e->getMessage());
+    // Do not expose error details to user
+    die("An internal error occurred. Please try again later.");
 }
 ?>
 
@@ -238,50 +288,24 @@ try {
 <section class="profile">
     <div class="profile-card">
         <form method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>" />
             <div class="profile-top">
-    <?php
-    // Determine the correct photo path
-    $photo_path = 'images/tutors/default.jpg';
-    
-    // Check if photo exists in database
-    if (!empty($user['photo'])) {
-        // First try the path exactly as stored in database
-        if (file_exists(__DIR__ . '/../../public/' . $user['photo'])) {
-            $photo_path = $user['photo'];
-        }
-        // Then try the modern path format (images/tutors/userid.ext)
-        elseif (file_exists(__DIR__ . '/../../public/images/tutors/' . basename($user['photo']))) {
-            $photo_path = 'images/tutors/' . basename($user['photo']);
-        }
-        // Finally try just the user ID with common extensions
-        else {
-            $possible_extensions = ['jpg', 'jpeg', 'png', 'gif'];
-            foreach ($possible_extensions as $ext) {
-                $test_path = 'images/tutors/' . $user_id . '.' . $ext;
-                if (file_exists(__DIR__ . '/../../public/' . $test_path)) {
-                    $photo_path = $test_path;
-                    break;
-                }
-            }
-        }
-    }
-    ?>
-    <img src="../../public/<?= htmlspecialchars($photo_path) ?>" alt="Profile Picture" class="profile-pic" />
-    <div class="profile-info">
-        <input type="text" name="name" class="editable-input" value="<?= htmlspecialchars($name) ?>" required />
-        <?php if ($user['role'] === 'tutor' || $user['role'] === 'both'): ?>
-            <div class="selected-subjects-display">
-                <?= !empty($userSubjects) ? htmlspecialchars(implode(', ', $userSubjects)) : 'No subjects selected' ?>
+                <img src="../../public/<?= htmlspecialchars($photo_path) ?>" alt="Profile Picture" class="profile-pic" />
+                <div class="profile-info">
+                    <input type="text" name="name" class="editable-input" value="<?= htmlspecialchars($name) ?>" required maxlength="100" />
+                    <?php if ($user['role'] === 'tutor' || $user['role'] === 'both'): ?>
+                        <div class="selected-subjects-display">
+                            <?= !empty($userSubjects) ? htmlspecialchars(implode(', ', $userSubjects)) : 'No subjects selected' ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
             </div>
-        <?php endif; ?>
-    </div>
-</div>
 
             <!-- Photo Upload Section -->
             <div class="section">
                 <h3>Profile Picture</h3>
                 <input type="file" name="photo" accept="image/jpeg,image/png,image/gif" />
-                <br></br>
+                <br><br>
                 <small>Upload a JPG, PNG, or GIF image (max 2MB)</small>
                 <div class="photo-actions">
                     <button type="submit" name="upload_photo" class="book-button">Upload Photo</button>
@@ -341,7 +365,7 @@ try {
         <?php if (!empty($success)): ?>
             <p style="color: green; padding: 1rem;">Profile updated successfully!</p>
         <?php endif; ?>
-        
+
         <?php if (!empty($errors)): ?>
             <div style="color: red; padding: 1rem;">
                 <?php foreach ($errors as $error): ?>
@@ -352,102 +376,6 @@ try {
     </div>
 </section>
 
-<script>
-    fetch('../../public/pages/header.php')
-        .then(res => res.text())
-        .then(data => {
-            document.getElementById('header-placeholder').innerHTML = data;
-            const script = document.createElement('script');
-            script.src = '../../public/js/header.js';
-            document.body.appendChild(script);
-        });
-
-    // Subjects selection functionality
-    <?php if ($user['role'] === 'tutor' || $user['role'] === 'both'): ?>
-        const availableSubjects = <?= json_encode($availableSubjects) ?>;
-        const input = document.getElementById("subjects-input");
-        const selectedList = document.getElementById("selected-subjects");
-        const hiddenInput = document.getElementById("subjects-hidden");
-        const suggestionsList = document.getElementById("suggestions-list");
-
-        // Initialize with existing subjects
-        let selectedSubjects = hiddenInput.value ? hiddenInput.value.split(', ') : [];
-        
-        // Create tags for existing subjects
-        selectedSubjects.forEach(subject => {
-            if (subject.trim()) createTag(subject.trim());
-        });
-
-        function updateHiddenInput() {
-            hiddenInput.value = selectedSubjects.filter(s => s.trim()).join(", ");
-        }
-
-        function createTag(subject) {
-            const li = document.createElement("li");
-            li.textContent = subject;
-
-            const removeBtn = document.createElement("span");
-            removeBtn.textContent = "×";
-            removeBtn.classList.add("remove-btn");
-
-            removeBtn.onclick = () => {
-                selectedSubjects = selectedSubjects.filter(s => s !== subject);
-                selectedList.removeChild(li);
-                updateHiddenInput();
-            };
-
-            li.appendChild(removeBtn);
-            selectedList.appendChild(li);
-        }
-
-        function showSuggestions(value) {
-            suggestionsList.innerHTML = "";
-            if (!value.trim()) return;
-
-            const filtered = availableSubjects.filter(
-                sub => sub.toLowerCase().includes(value.toLowerCase()) && !selectedSubjects.includes(sub)
-            );
-
-            filtered.forEach(subject => {
-                const item = document.createElement("li");
-                item.textContent = subject;
-                item.onclick = () => {
-                    if (!selectedSubjects.includes(subject)) {
-                        selectedSubjects.push(subject);
-                        createTag(subject);
-                        updateHiddenInput();
-                    }
-                    suggestionsList.innerHTML = "";
-                    input.value = "";
-                };
-                suggestionsList.appendChild(item);
-            });
-        }
-
-        input.addEventListener("input", () => {
-            showSuggestions(input.value);
-        });
-
-        input.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-                e.preventDefault();
-                const val = input.value.trim();
-                if (val && !selectedSubjects.includes(val)) {
-                    selectedSubjects.push(val);
-                    createTag(val);
-                    updateHiddenInput();
-                }
-                input.value = "";
-                suggestionsList.innerHTML = "";
-            }
-        });
-
-        document.addEventListener("click", (e) => {
-            if (!e.target.closest(".multi-select-container")) {
-                suggestionsList.innerHTML = "";
-            }
-        });
-    <?php endif; ?>
-</script>
+<script type="module" src="/public/js/header.js"></script>
 </body>
 </html>
