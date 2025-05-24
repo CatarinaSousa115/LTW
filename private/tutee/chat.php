@@ -7,16 +7,24 @@ if (!isset($_SESSION['user_id'])) {
     die("Not logged in.");
 }
 
+if (!isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 $user_id = $_SESSION['user_id'];
 $other_id = $_GET['with'] ?? null;
 
-if (!$other_id) die("No user selected.");
+if (!$other_id) {
+    die("No user specified.");
+}
 
 $stmt = $pdo->prepare("SELECT name, photo FROM User WHERE id = ?");
 $stmt->execute([$other_id]);
 $other_user = $stmt->fetch();
 
-if (!$other_user) die("User not found.");
+if (!$other_user) {
+    die("User not found.");
+}
 
 $photo_path = getUserPhotoPath($other_id, $other_user['photo']);    
 
@@ -59,6 +67,7 @@ $messages = $stmt->fetchAll();
                 <?php endforeach; ?>
                 <form action="send_message.php" method="post">
                     <input type="hidden" name="receiver_id" value="<?= $other_id ?>">
+                    <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
                     <textarea name="message" required></textarea>
                     <button type="submit">Send</button>
                 </form>
