@@ -49,7 +49,6 @@
 
 .pages {
     display: flex;
-    gap: 1rem;
     align-items: center;
 }
 
@@ -72,7 +71,7 @@
     cursor: pointer;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 800px) {
 
     .pages {
         display: none;
