@@ -8,7 +8,11 @@ if (isset($_SESSION['user_id'])) {
     if ($stmt) {
         $stmt->bindValue(':id', $_SESSION['user_id'], SQLITE3_INTEGER);
         $result = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
-        $role = $result ? $result['role'] : '';
+        $roles = $result ? explode(',', $result['role']) : [];
+        $isTutor = in_array('tutor', $roles);
+        $isTutee = in_array('tutee', $roles);
+        $isAdmin = in_array('admin', $roles);
+        $isBoth = in_array('both', $roles);
     }
 }
 ?>
@@ -24,33 +28,32 @@ if (isset($_SESSION['user_id'])) {
 
     <div class="top-right">
         <?php if (isset($_SESSION['user_id'])): ?>
-            <?php if ($role === 'tutor'): ?>
-                <!-- Tutor Menu -->
-                <nav class="pages" id="menu-logged-in">
-                    <a href="/public/pages/sessionsPage.php" id="nav-tutors">Sessions</a>
-                    <a href="/public/pages/tutorsPage.php" id="nav-tutors">Tutors</a>
-                    <a href="/private/tutee/schedule.php">Schedule</a>
-                    <a href="">Payments</a>
-                    <a href="/private/tutee/inbox.php">Inbox</a>
-                    <a href="/private/tutee/profile.php" class="button-link">Profile</a>
-                    <a href="/public/pages/logout.php" id="logout-btn" class="logout-btn">Logout</a>
-                </nav>
-            <?php else: ?>
-                <!-- Tutee or other user roles -->
-                <nav class="pages" id="menu-logged-in">
+            <nav class="pages" id="menu-logged-in">
+            <a href="/public/pages/sessionsPage.php">Sessions</a>
+            <a href="/public/pages/tutorsPage.php">Tutors</a>
+            <a href="/private/tutee/schedule.php">Schedule</a>
 
-                <a href="/public/pages/sessionsPage.php" id="nav-tutors">Sessions</a>
-                <a href="/public/pages/tutorsPage.php" id="nav-tutors">Tutors</a>
-                <a href="/public/pages/applyPage.php">Apply</a>
-                <a href="/private/tutee/schedule.php">Schedule</a>
-                <a href="">Payments</a>
+                <?php if ($isTutee): ?>
+                    <a href="">Payments</a>
+                    <a href="/public/pages/applyPage.php">Apply</a>
+                <?php endif; ?>
+                
+                <?php if ($isBoth): ?>
+                    <a href="">Payments</a>
+                <?php endif; ?>
+                        
+                <?php if($isAdmin): ?>
+                    <a href="/public/pages/applyPage.php">Apply</a>
+                    <a href="">Payments</a>
+                    <a href="/public/pages/aboutPage.php">About</a>
+                <?php endif; ?>
+                        
+                <a href="/private/dashboard.php">Dashboard</a>
                 <a href="/private/tutee/inbox.php">Inbox</a>
                 <a href="/private/tutee/profile.php" class="button-link">Profile</a>
                 <a href="/public/pages/logout.php" id="logout-btn" class="logout-btn">Logout</a>
-                </nav>
-            <?php endif; ?>
+            </nav>
         <?php else: ?>
-            <!-- Not Logged In -->
             <nav class="pages" id="menu-logged-out">
                 <a href="/public/pages/sessionsPage.php" id="nav-tutors">Sessions</a>
                 <a href="/public/pages/tutorsPage.php" id="nav-tutors">Tutors</a>
