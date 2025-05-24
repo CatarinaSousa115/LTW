@@ -15,8 +15,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $bio = $_POST['bio'] ?? '';
     $experience = $_POST['availability'] ?? '';
 
+    $currentRoleStmt = $db->prepare("SELECT role FROM User WHERE id = :id");
+    $currentRoleStmt->bindValue(':id', $user_id, SQLITE3_INTEGER);
+    $result = $currentRoleStmt->execute()->fetchArray(SQLITE3_ASSOC);
+    $currentRole = $result ? $result['role'] : '';
+
+    if ($currentRole === 'tutee') {
+        $newRole = 'both';
+    } else {
+        $newRole = 'tutor';
+    }
+
     // Update user to tutor and update bio/experience
-    $update = $db->prepare("UPDATE User SET role = 'tutor', bio = :bio, experience = :exp WHERE id = :id");
+    $update = $db->prepare("UPDATE User SET role = :role, bio = :bio, experience = :exp WHERE id = :id");
+    $update->bindValue(':role', $newRole, SQLITE3_TEXT);
     $update->bindValue(':bio', $bio, SQLITE3_TEXT);
     $update->bindValue(':exp', $experience, SQLITE3_TEXT);
     $update->bindValue(':id', $user_id, SQLITE3_INTEGER);

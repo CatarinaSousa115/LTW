@@ -1,19 +1,19 @@
 document.addEventListener('DOMContentLoaded', () => {
-  initHeaderEvents();
-  loadHeader(initHeaderEvents);
-  setupLogin(loginBtn);
-  setupLogout(logoutBtn, initHeader);
-  setupMobileMenu(menuBtn, nav);
-  initSessionButtons(loginBtn, logoutBtn);
-  highlightCurrentPage(navLinks);
-});
+    loadHeader(initHeaderEvents);
+  });
 
 function initHeaderEvents() {
     const loginBtn = document.querySelector('#header-placeholder #login-btn');
     const logoutBtn = document.querySelector('#header-placeholder #profile-btn');
     const menuBtn = document.querySelector('#header-placeholder #mobile-menu');
-    const nav = document.querySelector('#header-placeholder #pages');
+    const nav = document.querySelector('#header-placeholder nav.pages');
     const navLinks = document.querySelectorAll('#header-placeholder nav a');
+
+    setupLogin(loginBtn);
+    setupLogout(logoutBtn, initHeaderEvents);
+    setupMobileMenu(menuBtn, nav);
+    initSessionButtons(loginBtn, logoutBtn);
+    highlightCurrentPage(navLinks);
 }
 
 function setupLogin(loginBtn) {

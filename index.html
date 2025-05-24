@@ -12,26 +12,6 @@
 <body>
     <div id="header-placeholder"></div>
 
-    <script>
-        fetch('/public/pages/header.php')
-            .then(res => res.text())
-            .then(data => {
-                document.getElementById('header-placeholder').innerHTML = data;
-
-                const script = document.createElement('script');
-                script.src = '../js/header.js';
-                script.onload = () => {
-                    if (typeof initHeaderEvents === 'function') {
-                        initHeaderEvents();
-                    } else {
-                        console.error("initHeaderEvents not found!");
-                    }
-                };
-                document.body.appendChild(script);
-            })
-            .catch(err => console.error("Header load error:", err));
-    </script>
-
     <nav id="navbar">
         <header>
             <div id="header">
@@ -43,7 +23,8 @@
                     <h1>EUREKA Online Tutors</h1>
                     <p>Find expert tutors tailored to your goals, learn at your own pace with full flexibility, and
                         transform your time into lasting knowledge — all online, all in one convenient platform. </p>
-                    <button onclick="window.location.href='/public/pages/tutorsPage.html'" id="FindTutor">Find a Tutor</button>
+                    <button onclick="window.location.href='/public/pages/tutorsPage.html'" id="FindTutor">Find a
+                        Tutor</button>
                 </div>
 
             </div>
@@ -91,6 +72,7 @@
             </div>
         </header>
 
+<script type="module" src="/public/js/header.js"></script>
 
 </body>
 

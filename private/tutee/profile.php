@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/photo_path.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../../public/login.php");
@@ -25,6 +26,8 @@ try {
         echo "User not found.";
         exit();
     }
+
+    $photo_path = getUserPhotoPath($user_id, $user['photo'] ?? null);
 
     // Initialize variables with user data
     $name = $user['name'] ?? '';
@@ -239,33 +242,6 @@ try {
     <div class="profile-card">
         <form method="POST" enctype="multipart/form-data">
             <div class="profile-top">
-    <?php
-    // Determine the correct photo path
-    $photo_path = 'images/tutors/default.jpg';
-    
-    // Check if photo exists in database
-    if (!empty($user['photo'])) {
-        // First try the path exactly as stored in database
-        if (file_exists(__DIR__ . '/../../public/' . $user['photo'])) {
-            $photo_path = $user['photo'];
-        }
-        // Then try the modern path format (images/tutors/userid.ext)
-        elseif (file_exists(__DIR__ . '/../../public/images/tutors/' . basename($user['photo']))) {
-            $photo_path = 'images/tutors/' . basename($user['photo']);
-        }
-        // Finally try just the user ID with common extensions
-        else {
-            $possible_extensions = ['jpg', 'jpeg', 'png', 'gif'];
-            foreach ($possible_extensions as $ext) {
-                $test_path = 'images/tutors/' . $user_id . '.' . $ext;
-                if (file_exists(__DIR__ . '/../../public/' . $test_path)) {
-                    $photo_path = $test_path;
-                    break;
-                }
-            }
-        }
-    }
-    ?>
     <img src="../../public/<?= htmlspecialchars($photo_path) ?>" alt="Profile Picture" class="profile-pic" />
     <div class="profile-info">
         <input type="text" name="name" class="editable-input" value="<?= htmlspecialchars($name) ?>" required />
@@ -352,102 +328,6 @@ try {
     </div>
 </section>
 
-<script>
-    fetch('../../public/pages/header.php')
-        .then(res => res.text())
-        .then(data => {
-            document.getElementById('header-placeholder').innerHTML = data;
-            const script = document.createElement('script');
-            script.src = '../../public/js/header.js';
-            document.body.appendChild(script);
-        });
-
-    // Subjects selection functionality
-    <?php if ($user['role'] === 'tutor' || $user['role'] === 'both'): ?>
-        const availableSubjects = <?= json_encode($availableSubjects) ?>;
-        const input = document.getElementById("subjects-input");
-        const selectedList = document.getElementById("selected-subjects");
-        const hiddenInput = document.getElementById("subjects-hidden");
-        const suggestionsList = document.getElementById("suggestions-list");
-
-        // Initialize with existing subjects
-        let selectedSubjects = hiddenInput.value ? hiddenInput.value.split(', ') : [];
-        
-        // Create tags for existing subjects
-        selectedSubjects.forEach(subject => {
-            if (subject.trim()) createTag(subject.trim());
-        });
-
-        function updateHiddenInput() {
-            hiddenInput.value = selectedSubjects.filter(s => s.trim()).join(", ");
-        }
-
-        function createTag(subject) {
-            const li = document.createElement("li");
-            li.textContent = subject;
-
-            const removeBtn = document.createElement("span");
-            removeBtn.textContent = "×";
-            removeBtn.classList.add("remove-btn");
-
-            removeBtn.onclick = () => {
-                selectedSubjects = selectedSubjects.filter(s => s !== subject);
-                selectedList.removeChild(li);
-                updateHiddenInput();
-            };
-
-            li.appendChild(removeBtn);
-            selectedList.appendChild(li);
-        }
-
-        function showSuggestions(value) {
-            suggestionsList.innerHTML = "";
-            if (!value.trim()) return;
-
-            const filtered = availableSubjects.filter(
-                sub => sub.toLowerCase().includes(value.toLowerCase()) && !selectedSubjects.includes(sub)
-            );
-
-            filtered.forEach(subject => {
-                const item = document.createElement("li");
-                item.textContent = subject;
-                item.onclick = () => {
-                    if (!selectedSubjects.includes(subject)) {
-                        selectedSubjects.push(subject);
-                        createTag(subject);
-                        updateHiddenInput();
-                    }
-                    suggestionsList.innerHTML = "";
-                    input.value = "";
-                };
-                suggestionsList.appendChild(item);
-            });
-        }
-
-        input.addEventListener("input", () => {
-            showSuggestions(input.value);
-        });
-
-        input.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-                e.preventDefault();
-                const val = input.value.trim();
-                if (val && !selectedSubjects.includes(val)) {
-                    selectedSubjects.push(val);
-                    createTag(val);
-                    updateHiddenInput();
-                }
-                input.value = "";
-                suggestionsList.innerHTML = "";
-            }
-        });
-
-        document.addEventListener("click", (e) => {
-            if (!e.target.closest(".multi-select-container")) {
-                suggestionsList.innerHTML = "";
-            }
-        });
-    <?php endif; ?>
-</script>
+<script type="module" src="/public/js/header.js"></script>
 </body>
 </html>
