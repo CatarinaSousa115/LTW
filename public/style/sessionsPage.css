@@ -144,6 +144,7 @@ body {
     margin: 10px;
     display: flex;
     flex-direction: column;
+    max-width: 390px;
 }
 
 .sessionCard:hover {

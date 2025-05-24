@@ -523,7 +523,7 @@ document.querySelector('.payment-content').addEventListener('click', function(e)
       
       <div class="payment-actions">
     <button type="button" class="close-modal" id="closeModalBtn">Cancel</button>
-    <button type="submit" class="book-button submit-payment" id="submitPaymentBtn">Pay Now</button>
+    <button type="submit" class="submit-payment" id="submitPaymentBtn">Pay Now</button>
 </div>
     </form>
   </div>

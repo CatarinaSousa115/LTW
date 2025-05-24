@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,9 +14,41 @@
             border: 1px solid red;
             margin: 20px;
         }
+        .sessionDescription {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .sessionDescription.expanded {
+            display: block;
+        }
+        .read-more-toggle {
+            background: none;
+            border: none;
+            color: #0066cc;
+            cursor: pointer;
+            padding: 0;
+            margin-top: 5px;
+        }
+        .price-range {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .price-range input {
+            width: 80px;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .price-range input:focus {
+            border-color: #1761FF;
+            box-shadow: 0 0 0 3px rgba(23, 97, 255, 0.2);
+            outline: none;
+        }
     </style>
 </head>
-
 <body>
     <div id="header-placeholder"></div>
     <nav id="sessionSearch">
@@ -30,38 +61,46 @@
                 <select name="Subject" id="subject">
                     <option value="clear">All Subjects</option>
                     <?php
-                    // Database connection
                     try {
                         $dbPath = __DIR__ . '/../../database/database.db'; 
                         $db = new PDO("sqlite:$dbPath");
                         $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                         
-                        // Get categories
                         $stmt = $db->query("SELECT id, name FROM Category");
                         while ($category = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                            echo "<option value='{$category['id']}'>{$category['name']}</option>";
+                            $selected = isset($_GET['subject']) && $_GET['subject'] == $category['id'] ? 'selected' : '';
+                            echo "<option value='{$category['id']}' $selected>{$category['name']}</option>";
                         }
                     } catch (PDOException $e) {
                         echo "<option value='error'>Error loading subjects</option>";
-                        error_log("Database error: " . $e->getMessage());
                     }
                     ?>
                 </select>
             </div>
+            <div id="choosePrice">
+                <label for="Price">Price Range (€)</label>
+                <div class="price-range">
+                    <input type="number" id="minPrice" name="minPrice" placeholder="Min" 
+                           value="<?php echo isset($_GET['minPrice']) ? htmlspecialchars($_GET['minPrice']) : '' ?>">
+                    <span>to</span>
+                    <input type="number" id="maxPrice" name="maxPrice" placeholder="Max" 
+                           value="<?php echo isset($_GET['maxPrice']) ? htmlspecialchars($_GET['maxPrice']) : '' ?>">
+                </div>
+            </div>
             <div id="chooseDate">
                 <label for="Date">Date Range</label>
-                <input type="date" id="startDate" name="startDate">
+                <input type="date" id="startDate" name="startDate" value="<?php echo isset($_GET['startDate']) ? htmlspecialchars($_GET['startDate']) : '' ?>">
                 <span>to</span>
-                <input type="date" id="endDate" name="endDate">
+                <input type="date" id="endDate" name="endDate" value="<?php echo isset($_GET['endDate']) ? htmlspecialchars($_GET['endDate']) : '' ?>">
             </div>
             <div id="chooseSort">
                 <label for="Sort">Sort By</label>
                 <select name="Sort" id="sort">
                     <option value="clear">...</option>
-                    <option value="dateEarliest">Date (Earliest First)</option>
-                    <option value="dateLatest">Date (Latest First)</option>
-                    <option value="priceL2H">Price (Low to High)</option>
-                    <option value="priceH2L">Price (High to Low)</option>
+                    <option value="dateEarliest" <?php echo isset($_GET['sort']) && $_GET['sort'] == 'dateEarliest' ? 'selected' : '' ?>>Date (Earliest First)</option>
+                    <option value="dateLatest" <?php echo isset($_GET['sort']) && $_GET['sort'] == 'dateLatest' ? 'selected' : '' ?>>Date (Latest First)</option>
+                    <option value="priceL2H" <?php echo isset($_GET['sort']) && $_GET['sort'] == 'priceL2H' ? 'selected' : '' ?>>Price (Low to High)</option>
+                    <option value="priceH2L" <?php echo isset($_GET['sort']) && $_GET['sort'] == 'priceH2L' ? 'selected' : '' ?>>Price (High to Low)</option>
                 </select>
             </div>
         </div>
@@ -77,45 +116,103 @@
             $db = new PDO("sqlite:$dbPath");
             $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-            // Get tutoring sessions with tutor information
-            // Get tutoring sessions with tutor information and ALL subjects
-$query = "
-    SELECT 
-        ts.id as session_id,
-        ts.title,
-        ts.description,
-        ts.price,
-        ts.start_time,
-        ts.end_time,
-        ts.photo as session_photo,
-        u.id as tutor_id,
-        u.name as tutor_name,
-        u.photo as tutor_photo,
-        u.rating as tutor_rating,
-        (
-            SELECT GROUP_CONCAT(c.name, ', ')
-            FROM SessionCategory sc
-            JOIN Category c ON sc.category_id = c.id
-            WHERE sc.session_id = ts.id
-        ) as subjects
-    FROM 
-        TutoringSession ts
-    JOIN 
-        User u ON ts.user_id = u.id
-    GROUP BY 
-        ts.id
-    ORDER BY 
-        ts.start_time ASC
-    LIMIT 20
-";
-            
-            $stmt = $db->query($query);
-            
-            if ($stmt === false) {
-                throw new PDOException("Failed to execute query");
+            // Initialize filter variables
+            $subjectFilter = isset($_GET['subject']) && $_GET['subject'] !== 'clear' ? $_GET['subject'] : null;
+            $startDateFilter = isset($_GET['startDate']) ? $_GET['startDate'] : null;
+            $endDateFilter = isset($_GET['endDate']) ? $_GET['endDate'] : null;
+            $minPriceFilter = isset($_GET['minPrice']) ? $_GET['minPrice'] : null;
+            $maxPriceFilter = isset($_GET['maxPrice']) ? $_GET['maxPrice'] : null;
+            $sortFilter = isset($_GET['sort']) ? $_GET['sort'] : null;
+
+            // Base query
+            $query = "
+                SELECT 
+                    ts.id as session_id,
+                    ts.title,
+                    ts.description,
+                    ts.price,
+                    ts.start_time,
+                    ts.end_time,
+                    ts.photo as session_photo,
+                    u.id as tutor_id,
+                    u.name as tutor_name,
+                    u.photo as tutor_photo,
+                    u.rating as tutor_rating,
+                    (
+                        SELECT GROUP_CONCAT(c.name, ', ')
+                        FROM SessionCategory sc
+                        JOIN Category c ON sc.category_id = c.id
+                        WHERE sc.session_id = ts.id
+                    ) as subjects
+                FROM 
+                    TutoringSession ts
+                JOIN 
+                    User u ON ts.user_id = u.id
+            ";
+
+            // Add WHERE clauses
+            $whereClauses = [];
+            $params = [];
+
+            if ($subjectFilter) {
+                $whereClauses[] = "ts.id IN (SELECT session_id FROM SessionCategory WHERE category_id = :subject)";
+                $params[':subject'] = $subjectFilter;
             }
+
+            if ($startDateFilter) {
+                $whereClauses[] = "DATE(ts.start_time) >= :startDate";
+                $params[':startDate'] = $startDateFilter;
+            }
+            if ($endDateFilter) {
+                $whereClauses[] = "DATE(ts.start_time) <= :endDate";
+                $params[':endDate'] = $endDateFilter;
+            }
+
+            if ($minPriceFilter) {
+                $whereClauses[] = "ts.price >= :minPrice";
+                $params[':minPrice'] = $minPriceFilter;
+            }
+            if ($maxPriceFilter) {
+                $whereClauses[] = "ts.price <= :maxPrice";
+                $params[':maxPrice'] = $maxPriceFilter;
+            }
+
+            if (!empty($whereClauses)) {
+                $query .= " WHERE " . implode(" AND ", $whereClauses);
+            }
+
+            $query .= " GROUP BY ts.id";
+
+            switch ($sortFilter) {
+                case 'dateEarliest':
+                    $query .= " ORDER BY ts.start_time ASC";
+                    break;
+                case 'dateLatest':
+                    $query .= " ORDER BY ts.start_time DESC";
+                    break;
+                case 'priceL2H':
+                    $query .= " ORDER BY ts.price ASC";
+                    break;
+                case 'priceH2L':
+                    $query .= " ORDER BY ts.price DESC";
+                    break;
+                default:
+                    $query .= " ORDER BY ts.start_time ASC";
+                    break;
+            }
+
+            $query .= " LIMIT 20";
+
+            $stmt = $db->prepare($query);
+            foreach ($params as $key => $value) {
+                $stmt->bindValue($key, $value);
+            }
+            $stmt->execute();
+            
+            $sessionsFound = false;
             
             while ($session = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $sessionsFound = true;
                 $subjects = $session['subjects'] ? explode(',', $session['subjects']) : [];
                 $subjectList = $subjects ? htmlspecialchars(implode(', ', $subjects)) : 'General Tutoring';
                 
@@ -129,7 +226,6 @@ $query = "
                 $imagePath = "../images/sessions/{$session['session_photo']}";
                 $defaultImage = "../images/sessions/default.jpg";
                 
-                // Check if image exists
                 $finalImage = file_exists(__DIR__ . '/' . $imagePath) ? $imagePath : $defaultImage;
                 
                 echo "
@@ -159,9 +255,12 @@ $query = "
                 ";
             }
             
+            if (!$sessionsFound) {
+                echo "<div class='error'>No sessions found matching your criteria.</div>";
+            }
+            
         } catch (PDOException $e) {
             echo "<div class='error'>Error loading sessions: " . htmlspecialchars($e->getMessage()) . "</div>";
-            error_log("Database error: " . $e->getMessage());
         }
         ?>
     </div>
@@ -199,29 +298,34 @@ $query = "
             const subject = document.getElementById('subject').value;
             const startDate = document.getElementById('startDate').value;
             const endDate = document.getElementById('endDate').value;
+            const minPrice = document.getElementById('minPrice').value;
+            const maxPrice = document.getElementById('maxPrice').value;
             const sort = document.getElementById('sort').value;
             
             let queryParams = [];
             if (subject !== 'clear') queryParams.push(`subject=${subject}`);
             if (startDate) queryParams.push(`startDate=${startDate}`);
             if (endDate) queryParams.push(`endDate=${endDate}`);
+            if (minPrice) queryParams.push(`minPrice=${minPrice}`);
+            if (maxPrice) queryParams.push(`maxPrice=${maxPrice}`);
             if (sort !== 'clear') queryParams.push(`sort=${sort}`);
             
             window.location.search = queryParams.length ? `?${queryParams.join('&')}` : '';
         });
 
-        // Set default date range (next 30 days) and initialize read more functionality
         document.addEventListener('DOMContentLoaded', function() {
             loadHeader();
             
-            const today = new Date();
-            const nextMonth = new Date();
-            nextMonth.setDate(today.getDate() + 30);
+            if (!document.getElementById('startDate').value) {
+                const today = new Date();
+                document.getElementById('startDate').valueAsDate = today;
+            }
+            if (!document.getElementById('endDate').value) {
+                const nextMonth = new Date();
+                nextMonth.setDate(new Date(document.getElementById('startDate').valueAsDate).getDate() + 30);
+                document.getElementById('endDate').valueAsDate = nextMonth;
+            }
             
-            document.getElementById('startDate').valueAsDate = today;
-            document.getElementById('endDate').valueAsDate = nextMonth;
-            
-            // Add "Read more" functionality
             document.querySelectorAll('.sessionDescription').forEach(desc => {
                 if (desc.scrollHeight > desc.clientHeight) {
                     const toggle = document.createElement('button');
