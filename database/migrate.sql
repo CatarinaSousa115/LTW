@@ -1,2 +1,6 @@
-UPDATE User SET role = 'admin' WHERE id = 21;
-
+DELETE FROM User
+WHERE id IN (
+    SELECT id FROM User
+    ORDER BY id DESC
+    LIMIT 1
+);

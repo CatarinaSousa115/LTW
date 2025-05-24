@@ -31,8 +31,8 @@
                 </div>
                 
             </div>
-        </nav>
-    </header>
+        </header>
+    </nav>
     
     <script type="module" src="/public/js/header.js"></script>
 </body>

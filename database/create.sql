@@ -8,21 +8,22 @@ DROP TABLE IF EXISTS "Review";
 DROP TABLE IF EXISTS "Subscription";
 DROP TABLE IF EXISTS "SessionCategory";
 DROP TABLE IF EXISTS "Transaction";
+DROP TABLE IF EXISTS "Message";
+DROP TABLE IF EXISTS "UserCategory";
+DROP TABLE IF EXISTS "TutorApplication";
 
 -- User Table
 -- Tutoring Session Table
 CREATE TABLE "User" (
-    "id" INTEGER NOT NULL PRIMARY KEY,
+    "id" INTEGER PRIMARY KEY AUTOINCREMENT,
     "name" TEXT NOT NULL,
     "email" TEXT NOT NULL UNIQUE,
     "password" TEXT NOT NULL,
     "phone_number" TEXT NOT NULL UNIQUE,
-    "role" TEXT NOT NULL,  -- tutor, tutee, both
-    "hours" INTEGER NOT NULL DEFAULT 0,
+    "role" TEXT NOT NULL,  -- probation, tutor, tutee, both
+    "application_status" TEXT DEFAULT 'none',  -- none, pending, accepted, rejected
     "bio" TEXT,
     "experience" TEXT,
-    "students" INTEGER NOT NULL DEFAULT 0,
-    "classes" INTEGER NOT NULL DEFAULT 0,
     "photo" TEXT,
     "rating" FLOAT
 );
@@ -109,4 +110,15 @@ CREATE TABLE "UserCategory" (
     PRIMARY KEY("user_id", "category_id"),
     FOREIGN KEY("user_id") REFERENCES "User"("id"),
     FOREIGN KEY("category_id") REFERENCES "Category"("id")
+);
+
+-- Tutor Application Table
+CREATE TABLE "TutorApplication" (
+    "id" INTEGER PRIMARY KEY AUTOINCREMENT,
+    "user_id" INTEGER NOT NULL,
+    "bio" TEXT NOT NULL,
+    "experience" TEXT NOT NULL,
+    "status" TEXT NOT NULL CHECK("status" IN ('Pending', 'Accepted', 'Rejected')),
+    "submitted_at" DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY("user_id") REFERENCES "User"("id")
 );

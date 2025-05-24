@@ -53,9 +53,9 @@ $user_role = get_user_role();
                     <div class="card-box">
                         <h2>Manage Categories</h2>
                     </div>
-                    <div class="card-box">
+                    <a href="/private/admin/application_reviewer.php" class="card-box">
                         <h2>Review Applications</h2>
-                    </div>
+                    </a>
                     <div class="card-box">
                         <h2>Manage Reviews</h2>
                     </div>

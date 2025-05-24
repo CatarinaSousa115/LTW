@@ -114,7 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <?php endforeach; ?>
                     </tbody>
                 </table>
-                <p id="no-users-message" style="display: none; margin-top: 1em;">No users match your search.</p> 
+                <p id="no-users-message" style="display: none; margin-top: 1em;">No users match your search.</p>
             <?php endif; ?>
         </div>
 
@@ -150,16 +150,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </main>
 
-    <script>
-        fetch('../../public/pages/header.php')
-            .then(res => res.text())
-            .then(data => {
-                document.getElementById('header-placeholder').innerHTML = data;
-                const script = document.createElement('script');
-                script.src = '../../public/js/header.js';
-                document.body.appendChild(script);
-            });
+    <script type="module" src="/public/js/header.js"></script>
 
+    <script>
         const searchBar = document.getElementById('search-bar');
         const tableRows = document.querySelectorAll('#user-table tbody tr');
         const noUsersMessage = document.getElementById('no-users-message');
