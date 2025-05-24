@@ -1,0 +1,132 @@
+/* Layout for tutor profile with sessions sidebar */
+.profile-container {
+    display: flex;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.profile-main {
+    flex: 2;
+}
+
+.sessions-sidebar {
+    margin-top: 4em;
+    flex: 1;
+    max-width: 350px;
+}
+
+/* Session card styles */
+.session-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.session-card:hover {
+    transform: translateY(-5px);
+}
+
+.session-image-container {
+    height: 150px;
+    overflow: hidden;
+}
+
+.session-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.session-card:hover .session-image {
+    transform: scale(1.05);
+}
+
+.session-content {
+    padding: 1.2rem;
+}
+
+.session-content h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: #333;
+}
+
+.session-meta {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.meta-item {
+    display: flex;
+    justify-content: space-between;
+}
+
+.meta-label {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.meta-value {
+    font-size: 0.9rem;
+    color: #333;
+    font-weight: 500;
+}
+
+.view-button {
+    display: inline-block;
+    background: #1761FF;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.view-button:hover {
+    background: #0f49c9;
+}
+
+.sessions-sidebar h2 {
+    font-size: 1.3rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e0e6f3;
+}
+
+@media (max-width: 900px) {
+    .profile-container {
+        flex-direction: column;
+    }
+    
+    .sessions-sidebar {
+        max-width: 100%;
+    }
+}
+
+.session-container {
+    display: flex;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.session-main {
+    flex: 2;
+}
+
+.sessions-sidebar {
+    margin-top: 4em;
+    flex: 1;
+    max-width: 350px;
+}

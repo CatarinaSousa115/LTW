@@ -117,15 +117,14 @@ body {
 }
 
 .book-button {
-  margin-top: 2rem;
-  background: linear-gradient(to right, #1761FF, #588bff);
-  color: white;
-  padding: 12px 24px;
-  font-size: 1rem;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: transform 0.2s, background 0.3s;
+  display: inline-block;
+    background: #1761FF;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background 0.3s;
 }
 
 .book-button:hover {
@@ -530,4 +529,10 @@ small {
   .section {
     margin-top: 1.5rem;
   }
+}
+
+#messageButton {
+    display: block;
+    margin-left: auto;  /* This pushes it to the right */
+    margin-right: 0;
 }

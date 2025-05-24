@@ -94,7 +94,7 @@ INSERT INTO "User"
 (35, 'Inês Duarte', 'ines.duarte@example.com', 'pass123', '917890124', 'student', 0, 'Interested in physics and chemistry tutoring.', 'None', 0, 0, 'ines.jpg', 0),
 (36, 'Rui Barbosa', 'rui.barbosa@example.com', 'pass123', '912345678', 'student', 0, 'Computer engineering student.', 'None', 0, 0, 'rui.jpg', 0),
 (37, 'Catarina Lopes', 'catarina.lopes@example.com', 'pass123', '913456789', 'tutor', 15, 'Specialist in applied mathematics.', '5 years', 0, 0, 'catarina.jpg', 4.7),
-(38, 'João Marques', 'joao.marques@example.com', 'pass123', '914567890', 'tutor', 10, 'Focused on physics and exam preparation.', '3 years', 0, 0, 'joao.jpg', 4.5)
+(38, 'João Marques', 'joao.marques@example.com', 'pass123', '914567890', 'tutor', 10, 'Focused on physics and exam preparation.', '3 years', 0, 0, 'joao.jpg', 4.5),
 (39, 'João Silva', 'joao.silva@example.com', 'pass123', '914569891', 'student', 0, 'Student interested in computer science.', 'None', 0, 0, 'joao_silva.jpg', 0),
 (40, 'João Pereira', 'joao.pereira@example.com', 'pass123', '914567892', 'tutor', 20, 'Experienced tutor in math and physics.', '7 years', 0, 0, 'joao_pereira.jpg', 4.8),
 (41, 'Catarina Silva', 'catarina.silva@example.com', 'pass123', '913456781', 'student', 0, 'High school student passionate about chemistry.', 'None', 0, 0, 'catarina_silva.jpg', 0),

@@ -181,6 +181,7 @@ try {
     echo "<script>document.body.innerHTML = '<p class=\"error\">Error: " . addslashes($e->getMessage()) . "</p>';</script>";
     exit;
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -497,7 +498,7 @@ document.querySelector('.payment-content').addEventListener('click', function(e)
   <div class="payment-content">
     <h2>Payment Information</h2>
     <p>Total Amount: <span id="paymentAmount"></span>€</p>
-    
+   
     <form id="paymentForm" class="payment-form">
       <div>
         <label for="cardNumber">Card Number</label>
@@ -521,9 +522,9 @@ document.querySelector('.payment-content').addEventListener('click', function(e)
       </div>
       
       <div class="payment-actions">
-        <button type="button" id="closeModalBtn" class="book-button close-modal">Cancel</button>
-        <button type="submit" id="submitPaymentBtn" class="book-button submit-payment">Pay Now</button>
-      </div>
+    <button type="button" class="close-modal" id="closeModalBtn">Cancel</button>
+    <button type="submit" class="book-button submit-payment" id="submitPaymentBtn">Pay Now</button>
+</div>
     </form>
   </div>
 </div>

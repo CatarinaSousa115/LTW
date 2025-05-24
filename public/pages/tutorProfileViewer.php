@@ -13,6 +13,11 @@ $isLoggedIn = isset($_SESSION['user_id']);
 // Process review submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['review_text']) && isset($_POST['rating'])) {
     try {
+        // Validate rating
+        if (!isset($_POST['rating']) || empty($_POST['rating'])) {
+            throw new Exception("Please select a star rating before submitting");
+        }
+
         $dbPath = __DIR__ . '/../../database/database.db';
         $db = new PDO("sqlite:$dbPath");
         $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -76,6 +81,125 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['review_text']) && iss
         $errorMessage = $e->getMessage();
     }
 }
+
+// Database connection and data fetching
+try {
+    $dbPath = __DIR__ . '/../../database/database.db';
+    $db = new PDO("sqlite:$dbPath");
+    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+    // Get tutor ID from URL
+    $tutorId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+    
+    if ($tutorId <= 0) {
+        throw new Exception("Invalid tutor ID");
+    }
+
+    // Fetch tutor basic info
+    $stmt = $db->prepare("
+        SELECT 
+            u.id, 
+            u.name, 
+            u.bio, 
+            u.rating, 
+            u.hours,
+            u.experience, 
+            u.students,
+            u.classes,
+            u.photo,
+            GROUP_CONCAT(c.name) as subjects
+        FROM 
+            User u
+        LEFT JOIN 
+            UserCategory uc ON u.id = uc.user_id
+        LEFT JOIN 
+            Category c ON uc.category_id = c.id
+        WHERE 
+            u.id = :id AND (u.role = 'tutor' OR u.role = 'both')
+        GROUP BY 
+            u.id
+    ");
+    
+    $stmt->bindParam(':id', $tutorId, PDO::PARAM_INT);
+    $stmt->execute();
+    $tutor = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$tutor) {
+        throw new Exception("Tutor not found");
+    }
+
+    // Fetch tutor's sessions
+    $sessionsStmt = $db->prepare("
+        SELECT id, title, description, price, start_time, end_time, photo 
+        FROM TutoringSession 
+        WHERE user_id = :tutor_id
+        ORDER BY start_time ASC
+    ");
+    $sessionsStmt->bindParam(':tutor_id', $tutorId, PDO::PARAM_INT);
+    $sessionsStmt->execute();
+    $tutorSessions = $sessionsStmt->fetchAll(PDO::FETCH_ASSOC);
+
+    // Fetch reviews
+    $reviewStmt = $db->prepare("
+        SELECT 
+            r.id,
+            u.name as author,
+            u.photo as author_photo,
+            r.rating,
+            r.comment as content,
+            r.date as created_at
+        FROM 
+            Review r
+        JOIN 
+            User u ON r.user_id = u.id
+        JOIN
+            TutoringSession ts ON r.session_id = ts.id
+        WHERE 
+            ts.user_id = :tutor_id
+        ORDER BY 
+            r.date DESC
+    ");
+    
+    $reviewStmt->bindParam(':tutor_id', $tutorId, PDO::PARAM_INT);
+    $reviewStmt->execute();
+    $reviews = $reviewStmt->fetchAll(PDO::FETCH_ASSOC);
+$firstName = explode(' ', $tutor['name'])[0]; // Get first name
+
+    // Prepare tutor data for JavaScript
+    $tutorData = [
+        'id' => $tutor['id'],
+        'name' => htmlspecialchars($tutor['name']),
+        'first_name' => htmlspecialchars($firstName), // Add first name
+        'subject' => 'Tutor', // Default value
+        'subjects' => $tutor['subjects'] ? explode(',', $tutor['subjects']) : [],
+        'rating' => $tutor['rating'] ? '⭐ ' . number_format($tutor['rating'], 1) : 'Not rated yet',
+        'bio' => $tutor['bio'] ? htmlspecialchars($tutor['bio']) : 'No bio available.',
+        'experience' => $tutor['experience'] ? htmlspecialchars($tutor['experience']) : 'No experience listed.',
+        'hours' => (int)$tutor['hours'],
+        'classes' => (int)$tutor['classes'],
+        'students' => (int)$tutor['students'],
+        'photo' => $tutor['photo'] ? '/public/images/tutors/' . htmlspecialchars($tutor['photo']) : '/public/images/tutors/default.jpg',
+        'reviews' => [],
+        'isLoggedIn' => $isLoggedIn
+    ];
+
+    // Prepare reviews data
+    foreach ($reviews as $review) {
+        $tutorData['reviews'][] = [
+            'author' => htmlspecialchars($review['author']),
+            'rating' => (int)$review['rating'],
+            'content' => htmlspecialchars($review['content']),
+            'date' => date('M j, Y', strtotime($review['created_at'])),
+            'photo' => $review['author_photo'] ? '/public/images/tutors/' . htmlspecialchars($review['author_photo']) : '/public/images/tutors/default.jpg'
+        ];
+    }
+
+    // Convert to JSON for JavaScript
+    $tutorJson = json_encode($tutorData);
+} catch (Exception $e) {
+    echo "<script>document.body.innerHTML = '<p class=\"error\">Error: " . addslashes($e->getMessage()) . "</p>';</script>";
+    exit;
+}
 ?>
 
 <!DOCTYPE html>
@@ -87,194 +211,127 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['review_text']) && iss
   <title>Tutor Profile</title>
   <link rel="stylesheet" href="../style/header.css" />
   <link rel="stylesheet" href="../style/tutorProfileViewer.css" />
+    <link rel="stylesheet" href="../style/sessionsSidebar.css" />
+
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
 </head>
 
 <body>
   <div id="header-placeholder"></div>
 
-  <section class="profile">
-    <div class="profile-card">
-      <div class="profile-top">
-        <img id="profileImage" alt="Tutor" class="profile-pic" />
-        <div class="profile-info">
-          <h2 id="name"></h2>
-          <p id="subject" class="tagline"></p>
-          <p id="rating" class="rating-badge"></p>
-          <p id="price" class="price-tag"></p>
-        </div>
-      </div>
-
-      <div class="section">
-        <h3>About</h3>
-        <p id="bio">Loading...</p>
-      </div>
-
-      <div class="section">
-        <h3>Subjects</h3>
-        <ul id="subjects" class="tag-list"></ul>
-      </div>
-
-      <div class="section">
-        <h3>Experience</h3>
-        <p id="experience"></p>
-        <div class="hours-highlight">
-          <div>
-            <span class="hours-number" id="hours">0</span>
-            <span class="hours-label">hours taught</span>
-          </div>
-          <div>
-            <span class="hours-number" id="classes">0</span>
-            <span class="hours-label">classes given</span>
-          </div>
-          <div>
-            <span class="hours-number" id="students">0</span>
-            <span class="hours-label">students</span>
-          </div>
-        </div>
-      </div>
-
-      <button class="book-button">📚 Book a Session</button>
-
-      <div class="section">
-        <h3>Reviews</h3>
-        <?php if (isset($errorMessage)): ?>
-            <div class="error-message"><?php echo htmlspecialchars($errorMessage); ?></div>
-        <?php endif; ?>
-        <div id="reviews-container">
-          <p>Loading reviews...</p>
-        </div>
-
-        <?php if ($isLoggedIn): ?>
-          <form id="review-form" class="review-form" method="POST">
-            <textarea id="review-text" name="review_text" placeholder="Write your review..." required></textarea>
-            <div class="form-actions">
-              <div class="stars">
-                <input type="radio" name="rating" value="5" id="star5"><label for="star5">⭐</label>
-                <input type="radio" name="rating" value="4" id="star4"><label for="star4">⭐</label>
-                <input type="radio" name="rating" value="3" id="star3"><label for="star3">⭐</label>
-                <input type="radio" name="rating" value="2" id="star2"><label for="star2">⭐</label>
-                <input type="radio" name="rating" value="1" id="star1"><label for="star1">⭐</label>
-              </div>
-              <button type="submit" class="book-button">Submit Review</button>
+  <div class="profile-container">
+    <div class="profile-main">
+      <section class="profile">
+        <div class="profile-card">
+          <div class="profile-top">
+            <img id="profileImage" alt="Tutor" class="profile-pic" />
+            <div class="profile-info">
+              <h2 id="name"></h2>
+              <p id="subject" class="tagline"></p>
+              <p id="rating" class="rating-badge"></p>
             </div>
-          </form>
-        <?php else: ?>
-          <div class="login-prompt">
-            <p>You need to <a href="login.php">log in</a> to leave a review.</p>
+            <a id="messageButton" href="../../private/tutee/chat.php?with=<?php echo $tutor['id']; ?>" class="book-button">
+    💬 Send <span id="tutorFirstNameButton"></span> a message!
+</a>
           </div>
-        <?php endif; ?>
-      </div>
+
+          <div class="section">
+            <h3>About</h3>
+            <p id="bio">Loading...</p>
+          </div>
+
+          <div class="section">
+            <h3>Subjects</h3>
+            <ul id="subjects" class="tag-list"></ul>
+          </div>
+
+          <div class="section">
+            <h3>Experience</h3>
+            <p id="experience"></p>
+            <div class="hours-highlight">
+              <div>
+                <span class="hours-number" id="hours">0</span>
+                <span class="hours-label">hours taught</span>
+              </div>
+              <div>
+                <span class="hours-number" id="classes">0</span>
+                <span class="hours-label">classes given</span>
+              </div>
+              <div>
+                <span class="hours-number" id="students">0</span>
+                <span class="hours-label">students</span>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="section">
+            <h3>Reviews</h3>
+            <?php if (isset($errorMessage)): ?>
+                <div class="error-message"><?php echo htmlspecialchars($errorMessage); ?></div>
+            <?php endif; ?>
+            <div id="reviews-container">
+              <p>Loading reviews...</p>
+            </div>
+
+            <?php if ($isLoggedIn): ?>
+              <form id="review-form" class="review-form" method="POST">
+                <textarea id="review-text" name="review_text" placeholder="Write your review..." required></textarea>
+                <div class="form-actions">
+                  <div class="stars">
+                    <input type="radio" name="rating" value="5" id="star5" required><label for="star5">⭐</label>
+                    <input type="radio" name="rating" value="4" id="star4"><label for="star4">⭐</label>
+                    <input type="radio" name="rating" value="3" id="star3"><label for="star3">⭐</label>
+                    <input type="radio" name="rating" value="2" id="star2"><label for="star2">⭐</label>
+                    <input type="radio" name="rating" value="1" id="star1"><label for="star1">⭐</label>
+                  </div>
+                  <button type="submit" class="book-button">Submit Review</button>
+                </div>
+              </form>
+            <?php else: ?>
+              <div class="login-prompt">
+                <p>You need to <a href="login.php">log in</a> to leave a review.</p>
+              </div>
+            <?php endif; ?>
+          </div>
+        </div>
+      </section>
     </div>
-  </section>
 
-  <?php
-  // Database connection and data fetching
-  try {
-    $dbPath = __DIR__ . '/../../database/database.db';
-    $db = new PDO("sqlite:$dbPath");
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-    // Get tutor ID from URL
-    $tutorId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-    
-    if ($tutorId <= 0) {
-      throw new Exception("Invalid tutor ID");
+    <div class="sessions-sidebar">
+    <h2><span id="tutorFirstName"></span>'s Sessions</h2>
+    <?php
+    if (count($tutorSessions) > 0) {
+        foreach ($tutorSessions as $session) {
+            echo '<div class="session-card">
+                <div class="session-image-container">
+                    <img src="'.($session['photo'] ? '/public/images/sessions/'.htmlspecialchars($session['photo']) : '/public/images/sessions/default.jpg').'" alt="Session" class="session-image" />
+                </div>
+                <div class="session-content">
+                    <h3>'.htmlspecialchars($session['title']).'</h3>
+                    <div class="session-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Date:</span>
+                            <span class="meta-value">'.date('M j, Y', strtotime($session['start_time'])).'</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Time:</span>
+                            <span class="meta-value">'.date('g:i A', strtotime($session['start_time'])).' - '.date('g:i A', strtotime($session['end_time'])).'</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Price:</span>
+                            <span class="meta-value">€'.number_format($session['price'], 2).'</span>
+                        </div>
+                    </div>
+                    <a href="sessionDetails.php?id='.$session['id'].'" class="view-button">View Details</a>
+                </div>
+            </div>';
+        }
+    } else {
+        echo '<p>This tutor has no upcoming sessions.</p>';
     }
-
-    // Fetch tutor basic info
-    $stmt = $db->prepare("
-      SELECT 
-        u.id, 
-        u.name, 
-        u.bio, 
-        u.rating, 
-        u.hours,
-        u.experience, 
-        u.students,
-        u.classes,
-        u.photo,
-        GROUP_CONCAT(c.name) as subjects
-      FROM 
-        User u
-      LEFT JOIN 
-        UserCategory uc ON u.id = uc.user_id
-      LEFT JOIN 
-        Category c ON uc.category_id = c.id
-      WHERE 
-        u.id = :id AND (u.role = 'tutor' OR u.role = 'both')
-      GROUP BY 
-        u.id
-    ");
-    
-    $stmt->bindParam(':id', $tutorId, PDO::PARAM_INT);
-    $stmt->execute();
-    $tutor = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if (!$tutor) {
-      throw new Exception("Tutor not found");
-    }
-
-    // Fetch reviews
-    $reviewStmt = $db->prepare("
-      SELECT 
-        r.id,
-        u.name as author,
-        u.photo as author_photo,
-        r.rating,
-        r.comment as content,
-        r.date as created_at
-      FROM 
-        Review r
-      JOIN 
-        User u ON r.user_id = u.id
-      JOIN
-        TutoringSession ts ON r.session_id = ts.id
-      WHERE 
-        ts.user_id = :tutor_id
-      ORDER BY 
-        r.date DESC
-    ");
-    
-    $reviewStmt->bindParam(':tutor_id', $tutorId, PDO::PARAM_INT);
-    $reviewStmt->execute();
-    $reviews = $reviewStmt->fetchAll(PDO::FETCH_ASSOC);
-
-    // Prepare tutor data for JavaScript
-    $tutorData = [
-      'id' => $tutor['id'],
-      'name' => htmlspecialchars($tutor['name']),
-      'subject' => 'Tutor', // Default value
-      'subjects' => $tutor['subjects'] ? explode(',', $tutor['subjects']) : [],
-      'rating' => $tutor['rating'] ? '⭐ ' . number_format($tutor['rating'], 1) : 'Not rated yet',
-      'bio' => $tutor['bio'] ? htmlspecialchars($tutor['bio']) : 'No bio available.',
-      'experience' => $tutor['experience'] ? htmlspecialchars($tutor['experience']) : 'No experience listed.',
-      'hours' => (int)$tutor['hours'],
-      'classes' => (int)$tutor['classes'],
-      'students' => (int)$tutor['students'],
-      'photo' => $tutor['photo'] ? '/public/images/tutors/' . htmlspecialchars($tutor['photo']) : '/public/images/tutors/default.jpg',
-      'reviews' => [],
-      'isLoggedIn' => $isLoggedIn
-    ];
-
-    // Prepare reviews data
-    foreach ($reviews as $review) {
-      $tutorData['reviews'][] = [
-        'author' => htmlspecialchars($review['author']),
-        'rating' => (int)$review['rating'],
-        'content' => htmlspecialchars($review['content']),
-        'date' => date('M j, Y', strtotime($review['created_at'])),
-        'photo' => $review['author_photo'] ? '/public/images/tutors/' . htmlspecialchars($review['author_photo']) : '/public/images/tutors/default.jpg'
-      ];
-    }
-
-    // Convert to JSON for JavaScript
-    $tutorJson = json_encode($tutorData);
-  } catch (Exception $e) {
-    echo "<script>document.body.innerHTML = '<p class=\"error\">Error: " . addslashes($e->getMessage()) . "</p>';</script>";
-    exit;
-  }
-  ?>
+    ?>
+</div>
 
   <script>
     fetch('header.php')
@@ -301,7 +358,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['review_text']) && iss
     };
 
     // Populate tutor info
-    document.getElementById("name").textContent = tutor.name;
+    const tutorName = tutor.name;
+document.getElementById("name").textContent = tutorName;
+document.getElementById("tutorFirstName").textContent = tutor.first_name; // Use first name here
+document.getElementById("tutorFirstNameButton").textContent = tutor.first_name; // For the button
+
+  
     document.getElementById("subject").textContent = tutor.subject;
     document.getElementById("rating").textContent = tutor.rating;
     document.getElementById("bio").textContent = tutor.bio;
@@ -372,8 +434,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['review_text']) && iss
     const form = document.getElementById("review-form");
     if (form) {
       form.addEventListener("submit", (e) => {
-        // The form will submit normally via POST, no need for AJAX here
-        // The PHP code will process the submission and refresh the page
+        const ratingSelected = document.querySelector('input[name="rating"]:checked');
+        if (!ratingSelected) {
+            e.preventDefault();
+            alert('Please select a star rating before submitting');
+            return false;
+        }
+        return true;
       });
     }
   </script>

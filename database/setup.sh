@@ -1,5 +1,6 @@
 #!/bin/bash
 
+
 DB="database.db"
 
 # Delete the database if it exists
@@ -20,3 +21,5 @@ sqlite3 "$DB" < triggers.sql
 
 echo
 echo "Database setup complete!"
+
+#tr -d '\r' < setup.sh > setup_clean.sh && chmod +x setup_clean.sh && ./setup_clean.sh
