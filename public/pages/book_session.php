@@ -2,6 +2,8 @@
 session_start();
 $userId = $_SESSION['user_id'] ?? null;
 
+
+
 if (!isset($_SESSION['user_id'])) {
     header('Content-Type: application/json');
     echo json_encode(['success' => false, 'message' => 'You must be logged in to book a session']);
@@ -72,6 +74,18 @@ try {
             echo json_encode(['success' => false, 'message' => 'You already have a session at this time.']);
             exit();
         }
+    }
+
+    // Check if the session is already booked by any user
+    $availabilityStmt = $db->prepare("SELECT COUNT(*) as count FROM Subscription WHERE session_id = :session_id");
+    $availabilityStmt->bindParam(':session_id', $sessionId, PDO::PARAM_INT);
+    $availabilityStmt->execute();
+    $availability = $availabilityStmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($availability && $availability['count'] > 0) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => 'This session has already been booked by another user.']);
+        exit();
     }
 
     // Create subscription
