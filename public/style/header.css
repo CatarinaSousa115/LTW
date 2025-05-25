@@ -55,7 +55,7 @@
 .pages a {
     color: #333;
     font-weight: 500;
-    padding: 0 1rem;
+    padding: 0 0.5rem;
     transition: color 0.2s;
 }
 
@@ -71,8 +71,7 @@
     cursor: pointer;
 }
 
-@media (max-width: 800px) {
-
+@media (max-width: 850px) {
     .pages {
         display: none;
         flex-direction: column;
