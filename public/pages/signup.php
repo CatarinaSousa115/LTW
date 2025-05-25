@@ -34,18 +34,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         // Process role selection
         if (isset($_POST['role'])) {
-            $selected_roles = $_POST['role'];
-            if (in_array('tutee', $selected_roles) && in_array('tutor', $selected_roles)) {
-                $role = 'tutee';
-                $application_status = 'pending';
-            } elseif (in_array('tutor', $selected_roles)) {
+            $role = $_POST['role'];
+            if ($role === 'tutee') {
+                $application_status = 'none';
+            } elseif ($role === 'tutor') {
                 $role = 'probation';
                 $application_status = 'none';
-            } elseif (in_array('tutee', $selected_roles)) {
-                $role = 'tutee';
+            } else {
+                $errors['role'] = 'Invalid role selected';
             }
         } else {
-            $errors['role'] = 'Please select at least one role';
+            $errors['role'] = 'Please select a role';
         }
 
         // Validation
@@ -212,8 +211,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <div class="input-group">
                     <label>I want to...</label>
                     <div class="role-options">
-                        <label><input type="checkbox" name="role[]" value="tutee" id="tutee" <?php echo (isset($_POST['role']) && in_array('tutee', $_POST['role'])) ? 'checked' : ''; ?> /> Learn (Tutee)</label>
-                        <label><input type="checkbox" name="role[]" value="tutor" id="tutor" <?php echo (isset($_POST['role']) && in_array('tutor', $_POST['role'])) ? 'checked' : ''; ?> /> Teach (Tutor)</label>
+                        <label>
+                            <input type="radio" name="role" value="tutee" id="tutee"
+                                <?php echo (isset($_POST['role']) && $_POST['role'] === 'tutee') ? 'checked' : ''; ?> />
+                            Learn (Tutee)
+                        </label>
+                        <label>
+                            <input type="radio" name="role" value="tutor" id="tutor"
+                                <?php echo (isset($_POST['role']) && $_POST['role'] === 'tutor') ? 'checked' : ''; ?> />
+                            Teach (Tutor)
+                        </label>
                     </div>
                     <?php if (!empty($errors['role'])): ?>
                         <div style="color: red;"><?php echo htmlspecialchars($errors['role']); ?></div>

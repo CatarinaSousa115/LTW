@@ -33,7 +33,6 @@ if (isset($_SESSION['user_id'])) {
                 <!-- Show only the logout button for users with probation role -->
                 <a href="/public/pages/logout.php" id="logout-btn" class="logout-btn">Logout</a>
             <?php elseif ($isTutee): ?>
-                <!-- Show tutee-specific functionality -->
                 <nav class="pages" id="menu-logged-in">
                     <a href="/private/dashboard.php">Dashboard</a>
                     <a href="/public/pages/sessionsPage.php">Sessions</a>
