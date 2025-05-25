@@ -169,6 +169,7 @@ body {
 
 .card-box {
     text-decoration: none;
+    text-align: center;
     aspect-ratio: 1 / 1;
     max-width: 260px;
     max-width: 160px;
@@ -226,6 +227,7 @@ body {
     margin: 0 auto;
     justify-items: center;
 }
+
 
 
 
