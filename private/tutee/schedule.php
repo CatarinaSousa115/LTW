@@ -13,29 +13,38 @@ $stmt = $pdo->prepare(
         TutoringSession.start_time,
         TutoringSession.end_time,
         User.name AS tutor
+     FROM TutoringSession
+     JOIN User ON TutoringSession.user_id = User.id
+     WHERE TutoringSession.user_id = :user_id
+
+     UNION
+
+     SELECT 
+        TutoringSession.id,
+        TutoringSession.title AS subject,
+        TutoringSession.start_time,
+        TutoringSession.end_time,
+        User.name AS tutor
      FROM Subscription
      JOIN TutoringSession ON Subscription.session_id = TutoringSession.id
      JOIN User ON TutoringSession.user_id = User.id
-     WHERE Subscription.user_id = ?
-     ORDER BY TutoringSession.start_time ASC"
-);
-$stmt->execute([$user_id]);
-$sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
+     WHERE Subscription.user_id = :user_id
 
+     ORDER BY start_time ASC"
+);
+$stmt->execute([':user_id' => $user_id]);
+$sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>My Schedule</title>
-    
     <link rel="stylesheet" href="/public/style/header.css" />
     <link rel="stylesheet" href="/public/style/schedule.css" />
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-   
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
 </head>
 <body>
 
@@ -45,7 +54,7 @@ $sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <h1>📅 My Schedule</h1>
 
         <?php if (isset($_SESSION['role']) && in_array($_SESSION['role'], ['tutor', 'admin', 'both'])): ?>
-                <a href="/private/createSession.php" class="newSession">+ Create New Session</a>
+            <a href="/private/createSession.php" class="newSession">+ Create New Session</a>
         <?php endif; ?>
 
         <?php if (empty($sessions)): ?>
@@ -64,7 +73,7 @@ $sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <?php endforeach; ?>
             </div>
         <?php endif; ?>
-            </main>
+    </main>
 
     <script>
         fetch('/public/pages/header.php')

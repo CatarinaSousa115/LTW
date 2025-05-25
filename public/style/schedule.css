@@ -27,6 +27,13 @@ h4 {
     font-weight: 600;
 }
 
+h1 {
+    font-size: 2rem;
+    color: #1761FF;
+    margin-bottom: 1.2em;
+    text-align: center;
+}
+
 img,
 picture {
     max-width: 100%;
@@ -62,29 +69,42 @@ body {
 
 .newSession {
     display: inline-block;
-    margin-bottom: 15px;
-    background: #1761FF;
+    margin: 0 auto 25px;
+    background: linear-gradient(to right, #1761FF, #588bff);
     color: white;
-    padding: 10px 16px;
+    padding: 10px 20px;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     text-decoration: none;
     font-weight: 600;
     cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.newSession:hover {
+    background: #0f49c9;
 }
 
 .session {
     background: white;
-    padding: 20px;
-    margin-bottom: 15px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.session:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
 .session h3 {
     margin-top: 0;
     margin-bottom: 0.75em;
     font-weight: 700;
+    font-size: 1.25rem;
+    color: #333;
 }
 
 .btn {
@@ -96,4 +116,13 @@ body {
     border: none;
     border-radius: 5px;
     text-decoration: none;
+}
+@media (max-width: 600px) {
+    .schedule-container {
+        padding: 1rem;
+    }
+
+    .session {
+        padding: 16px;
+    }
 }
