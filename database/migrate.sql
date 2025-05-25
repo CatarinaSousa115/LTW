@@ -1,3 +1,3 @@
 UPDATE "User"
-SET role = 'tutor'
-WHERE id = 45;
+SET role = 'admin'
+WHERE id = 2;
