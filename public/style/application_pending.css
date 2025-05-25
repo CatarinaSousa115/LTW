@@ -14,7 +14,7 @@ html {
 }
 
 body {
-    background:#1760ff50;
+    background: #1760ff50;
     color: #333;
     display: flex;
     flex-direction: column;
@@ -53,4 +53,21 @@ body {
 .application-pending p {
     font-size: 1rem;
     color: #555;
+}
+
+.apply-again-btn {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.8rem 1.5rem;
+    background-color: #1761FF;
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.apply-again-btn:hover {
+    background-color: #143B6D;
 }

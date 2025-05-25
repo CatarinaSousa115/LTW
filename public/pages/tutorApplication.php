@@ -9,6 +9,15 @@ if (!isset($_SESSION['user_id'])) {
   die("You must be logged in to apply as a tutor.");
 }
 
+// Fetch categories from the database
+$categories = [];
+try {
+  $stmt = $pdo->query("SELECT name FROM Category");
+  $categories = $stmt->fetchAll(PDO::FETCH_COLUMN);
+} catch (PDOException $e) {
+  die("Error fetching categories: " . $e->getMessage());
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $user_id = $_SESSION['user_id'];
 
@@ -16,44 +25,56 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $bio = $_POST['bio'] ?? '';
   $experience = $_POST['availability'] ?? '';
 
-  // Update application_status to 'pending'
-  $updateStatus = $pdo->prepare("UPDATE User SET application_status = 'pending' WHERE id = :id");
-  $updateStatus->bindValue(':id', $user_id, PDO::PARAM_INT);
-  $updateStatus->execute();
+  // Check the user's current application status
+  $stmt = $pdo->prepare("SELECT application_status FROM User WHERE id = :id");
+  $stmt->bindValue(':id', $user_id, PDO::PARAM_INT);
+  $stmt->execute();
+  $result = $stmt->fetch(PDO::FETCH_ASSOC);
+  $currentStatus = $result['application_status'] ?? '';
 
-  // Insert application data into TutorApplication table
-  $insertApplication = $pdo->prepare("INSERT INTO TutorApplication (user_id, bio, experience, status) VALUES (:id, :bio, :exp, 'Pending')");
-  $insertApplication->bindValue(':id', $user_id, PDO::PARAM_INT);
-  $insertApplication->bindValue(':bio', $bio, PDO::PARAM_STR);
-  $insertApplication->bindValue(':exp', $experience, PDO::PARAM_STR);
-  $insertApplication->execute();
+  // Allow reapplication if the status is 'rejected' or update the status to 'pending'
+  if ($currentStatus === 'rejected' || $currentStatus === '') {
+    // Update the user's application status to 'pending'
+    $updateStatus = $pdo->prepare("UPDATE User SET application_status = 'pending' WHERE id = :id");
+    $updateStatus->bindValue(':id', $user_id, PDO::PARAM_INT);
+    $updateStatus->execute();
 
-  // Process subjects
-  $subjectList = array_map('trim', explode(',', $subjects));
+    // Insert a new application into the TutorApplication table
+    $insertApplication = $pdo->prepare("INSERT INTO TutorApplication (user_id, bio, experience, status) VALUES (:id, :bio, :exp, 'Pending')");
+    $insertApplication->bindValue(':id', $user_id, PDO::PARAM_INT);
+    $insertApplication->bindValue(':bio', $bio, PDO::PARAM_STR);
+    $insertApplication->bindValue(':exp', $experience, PDO::PARAM_STR);
+    $insertApplication->execute();
 
-  foreach ($subjectList as $subject) {
-    // Insert category if not exists
-    $insertCategory = $pdo->prepare("INSERT OR IGNORE INTO Category (name) VALUES (:name)");
-    $insertCategory->bindValue(':name', $subject, PDO::PARAM_STR);
-    $insertCategory->execute();
+    // Process subjects
+    $subjectList = array_map('trim', explode(',', $subjects));
 
-    // Get category ID
-    $getCategoryId = $pdo->prepare("SELECT id FROM Category WHERE name = :name");
-    $getCategoryId->bindValue(':name', $subject, PDO::PARAM_STR);
-    $getCategoryId->execute();
-    $category = $getCategoryId->fetch(PDO::FETCH_ASSOC);
-    $categoryId = $category['id'];
+    foreach ($subjectList as $subject) {
+      // Insert category if not exists
+      $insertCategory = $pdo->prepare("INSERT OR IGNORE INTO Category (name) VALUES (:name)");
+      $insertCategory->bindValue(':name', $subject, PDO::PARAM_STR);
+      $insertCategory->execute();
 
-    // Link user to category
-    $linkUserCategory = $pdo->prepare("INSERT OR IGNORE INTO UserCategory (user_id, category_id) VALUES (:uid, :cid)");
-    $linkUserCategory->bindValue(':uid', $user_id, PDO::PARAM_INT);
-    $linkUserCategory->bindValue(':cid', $categoryId, PDO::PARAM_INT);
-    $linkUserCategory->execute();
+      // Get category ID
+      $getCategoryId = $pdo->prepare("SELECT id FROM Category WHERE name = :name");
+      $getCategoryId->bindValue(':name', $subject, PDO::PARAM_STR);
+      $getCategoryId->execute();
+      $category = $getCategoryId->fetch(PDO::FETCH_ASSOC);
+      $categoryId = $category['id'];
+
+      // Link user to category
+      $linkUserCategory = $pdo->prepare("INSERT OR IGNORE INTO UserCategory (user_id, category_id) VALUES (:uid, :cid)");
+      $linkUserCategory->bindValue(':uid', $user_id, PDO::PARAM_INT);
+      $linkUserCategory->bindValue(':cid', $categoryId, PDO::PARAM_INT);
+      $linkUserCategory->execute();
+    }
+
+    // Redirect to application pending page
+    header("Location: /public/pages/application_pending.php");
+    exit();
+  } else {
+    die("You cannot apply again unless your previous application was rejected.");
   }
-
-  // Redirect to application pending page
-  header("Location: /public/pages/application_pending.php");
-  exit();
 }
 ?>
 
@@ -105,7 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   </div>
 
   <script>
-    const availableSubjects = ["Math", "Physics", "English", "Biology", "Chemistry", "Portuguese", "History", "Geography", "Programming"];
+    const availableSubjects = <?php echo json_encode($categories); ?>;
     const input = document.getElementById("subjects-input");
     const selectedList = document.getElementById("selected-subjects");
     const hiddenInput = document.getElementById("subjects-hidden");

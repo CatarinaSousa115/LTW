@@ -72,43 +72,69 @@ $user_role = get_user_role();
             <h2 class="dashboard-title">Tools</h2>
 
             <div class="card-grid">
-                <div class="card-box">
-                    <h2>Upcoming</h2>
-                </div>
-                <div class="card-box">
-                    <h2>Profile</h2>
-                    <p>Edit your info</p>
-                </div>
-                <div class="card-box">
-                    <h2>Messages</h2>
-                    <p>Check your inbox</p>
-                </div>
-                <div class="card-box">
-                    <h2>Resources</h2>
-                    <p>View materials</p>
-                </div>
+                <a href="/private/tutee/schedule.php" class="card-box">
+                    <h2>My Schedule</h2>
+                </a>
+                <a href="/public/pages/tutorsPage.php" class="card-box">
+                    <h2>Payments</h2>
+                </a>
+                <a href="/private/tutee/inbox.php" class="card-box">
+                    <h2>Inbox</h2>
+                </a>
+
+                <a href="/private/tutee/profile.php" class="card-box">
+                    <h2>Edit Profile</h2>
+                </a>
+
             </div>
         </div>
+
+
     <?php endif; ?>
 
     <?php if ($user_role == 'tutee'): ?>
         <ul>
             <div class="dashboard-section">
-                <h2 class="dashboard-title">Control Panel</h2>
+                <h2 class="dashboard-title">Tools</h2>
 
                 <div class="card-grid">
                     <a href="/private/tutee/schedule.php" class="card-box">
                         <h2>My Schedule</h2>
                     </a>
-                    <a href="/public/pages/tutorsPage.php"class="card-box">
+                    <a href="/public/pages/tutorsPage.php" class="card-box">
                         <h2>Book a Tutor</h2>
                     </a>
-                    <a href="/private/tutee/inbox.php"class="card-box">
+                    <a href="/private/tutee/inbox.php" class="card-box">
                         <h2>Inbox</h2>
                     </a>
 
                     <a href="/private/tutee/profile.php" class="card-box">
-                        <h2>My Profile</h2>
+                        <h2>Edit Profile</h2>
+                    </a>
+
+                </div>
+            </div>
+        </ul>
+    <?php endif; ?>
+
+    <?php if ($user_role == 'both'): ?>
+        <ul>
+            <div class="dashboard-section">
+                <h2 class="dashboard-title">Tools</h2>
+
+                <div class="card-grid">
+                    <a href="/private/tutee/schedule.php" class="card-box">
+                        <h2>My Schedule</h2>
+                    </a>
+                    <a href="/public/pages/tutorsPage.php" class="card-box">
+                        <h2>Payments</h2>
+                    </a>
+                    <a href="/private/tutee/inbox.php" class="card-box">
+                        <h2>Inbox</h2>
+                    </a>
+
+                    <a href="/private/tutee/profile.php" class="card-box">
+                        <h2>Edit Profile</h2>
                     </a>
 
                 </div>
