@@ -1,9 +1,18 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['user_id']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'tutor' || $_SESSION['role'] == 'both' || $_SESSION['role'] == 'admin') {
+header("Content-Security-Policy: default-src 'self'");
+header("X-Content-Type-Options: nosniff");
+header("X-Frame-Options: SAMEORIGIN");
+header("X-XSS-Protection: 1; mode=block");
+
+if (!isset($_SESSION['user_id']) || !in_array($_SESSION['role'], ['tutor'])) {
     header('Location: login.php');
     exit();
+}
+
+if (!isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
 $errorMessage = '';
@@ -11,6 +20,10 @@ $successMessage = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
+        if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+            throw new Exception("Invalid CSRF token.");
+        }
+
         $title = trim($_POST['title'] ?? '');
         $description = trim($_POST['description'] ?? '');
         $price = floatval($_POST['price'] ?? 0);
@@ -34,6 +47,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw new Exception("You must upload a photo for the session.");
         }
 
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $mimeType = $finfo->file($_FILES['session_photo']['tmp_name']);
+        $allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+        if (!in_array($mimeType, $allowedTypes)) {
+            throw new Exception("Invalid image type.");
+        }
+
         $uploadDir = __DIR__ . '/../public/images/sessions/';
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0755, true);
@@ -52,10 +72,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             VALUES (:user_id, :title, :description, :price, :start_time, :end_time, :photo)
         ");
         $stmt->execute([
-            ':user_id' => $_SESSION['user_id'],
+            ':user_id' => intval($_SESSION['user_id']),
             ':title' => $title,
             ':description' => $description,
-            ':price' => $price,
+            ':price' => floatval($price),
             ':start_time' => $start_time,
             ':end_time' => $end_time,
             ':photo' => $photoName
@@ -64,7 +84,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header("Location: /private/tutee/schedule.php");
         exit();
     } catch (Exception $e) {
-        $errorMessage = $e->getMessage();
+        error_log($e->getMessage());
+        $errorMessage = "Something went wrong. Please try again.";
     }
 }
 
@@ -137,6 +158,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <label for="session_photo">Session Photo *</label><br />
             <input type="file" id="session_photo" name="session_photo" accept="image/*" required />
           </div>
+
+          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>" />
 
           <button type="submit" class="book-button">Create Session</button>
 

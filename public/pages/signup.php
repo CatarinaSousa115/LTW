@@ -1,6 +1,15 @@
 <?php
 session_start();
 
+header("Content-Security-Policy: default-src 'self'");
+header("X-Frame-Options: SAMEORIGIN");
+header("X-Content-Type-Options: nosniff");
+header("X-XSS-Protection: 1; mode=block");
+
+if (!isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 // Database configuration
 $database_path = __DIR__ . '/../../database/database.db';
 
@@ -10,110 +19,115 @@ $errors = [];
 
 // Check if form is submitted
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    // Sanitize and validate inputs
-    $name = trim($_POST['name']);
-    $email = trim($_POST['email']);
-    $phone = trim($_POST['phone']);
-    $password = trim($_POST['password']);
-    $confirm_password = trim($_POST['confirm-password']);
-
-    $role = '';
-    $application_status = 'none';
-
-    // Process role selection
-    if (isset($_POST['role'])) {
-        $selected_roles = $_POST['role'];
-        if (in_array('tutee', $selected_roles) && in_array('tutor', $selected_roles)) {
-            $role = 'tutee';
-            $application_status = 'pending';
-        } elseif (in_array('tutor', $selected_roles)) {
-            $role = 'probation';
-            $application_status = 'pending';
-        } elseif (in_array('tutee', $selected_roles)) {
-            $role = 'tutee';
-        }
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        $errors['csrf'] = 'Invalid CSRF token';
     } else {
-        $errors['role'] = 'Please select at least one role';
-    }
+        // Sanitize and validate inputs
+        $name = trim($_POST['name']);
+        $email = trim($_POST['email']);
+        $phone = trim($_POST['phone']);
+        $password = trim($_POST['password']);
+        $confirm_password = trim($_POST['confirm-password']);
 
-    // Validation
-    if (empty($name)) {
-        $errors['name'] = 'Full name is required';
-    }
-    if (empty($email)) {
-        $errors['email'] = 'Email is required';
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors['email'] = 'Invalid email format';
-    }
-    if (empty($phone)) {
-        $errors['phone'] = 'Phone number is required';
-    }
-    if (empty($password)) {
-        $errors['password'] = 'Password is required';
-    } elseif (strlen($password) < 8) {
-        $errors['password'] = 'Password must be at least 8 characters';
-    }
-    if ($password !== $confirm_password) {
-        $errors['confirm_password'] = 'Passwords do not match';
-    }
+        $role = '';
+        $application_status = 'none';
 
-    // If no errors, proceed
-    if (empty($errors)) {
-        try {
-            $db = new PDO("sqlite:$database_path");
-            $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-            // Check if email already exists
-            $stmt = $db->prepare("SELECT id FROM User WHERE email = :email");
-            $stmt->bindParam(':email', $email);
-            $stmt->execute();
-            if ($stmt->fetch()) {
-                $errors['email'] = 'Email already exists';
+        // Process role selection
+        if (isset($_POST['role'])) {
+            $selected_roles = $_POST['role'];
+            if (in_array('tutee', $selected_roles) && in_array('tutor', $selected_roles)) {
+                $role = 'tutee';
+                $application_status = 'pending';
+            } elseif (in_array('tutor', $selected_roles)) {
+                $role = 'probation';
+                $application_status = 'pending';
+            } elseif (in_array('tutee', $selected_roles)) {
+                $role = 'tutee';
             }
+        } else {
+            $errors['role'] = 'Please select at least one role';
+        }
 
-            // Check if phone number already exists
-            $stmt = $db->prepare("SELECT id FROM User WHERE phone_number = :phone");
-            $stmt->bindParam(':phone', $phone);
-            $stmt->execute();
-            if ($stmt->fetch()) {
-                $errors['phone'] = 'Phone number already exists';
-            }
+        // Validation
+        if (empty($name)) {
+            $errors['name'] = 'Full name is required';
+        }
+        if (empty($email)) {
+            $errors['email'] = 'Email is required';
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = 'Invalid email format';
+        }
+        if (empty($phone)) {
+            $errors['phone'] = 'Phone number is required';
+        }
+        if (empty($password)) {
+            $errors['password'] = 'Password is required';
+        } elseif (strlen($password) < 8) {
+            $errors['password'] = 'Password must be at least 8 characters';
+        }
+        if ($password !== $confirm_password) {
+            $errors['confirm_password'] = 'Passwords do not match';
+        }
 
-            if (empty($errors)) {
-                $stmt = $db->prepare("
-                    INSERT INTO User (name, email, password, phone_number, role, application_status)
-                    VALUES (:name, :email, :password, :phone, :role, :status)
-                ");
+        // If no errors, proceed
+        if (empty($errors)) {
+            try {
+                $db = new PDO("sqlite:$database_path");
+                $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-                $stmt->bindParam(':name', $name);
+                // Check if email already exists
+                $stmt = $db->prepare("SELECT id FROM User WHERE email = :email");
                 $stmt->bindParam(':email', $email);
-                $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-                $stmt->bindValue(':password', $hashedPassword);
-                $stmt->bindParam(':phone', $phone);
-                $stmt->bindParam(':role', $role);
-                $stmt->bindParam(':status', $application_status);
-
-                if ($stmt->execute()) {
-                    // Get the newly created user ID
-                    $user_id = $db->lastInsertId();
-
-                    // Store user info in session
-                    $_SESSION['user_id'] = $user_id;
-                    $_SESSION['role'] = $role;
-                    $_SESSION['email'] = $email;
-                    $_SESSION['name'] = $name;
-
-                    // Redirect based on role
-                    if ($role === 'probation' || $application_status === 'pending') {
-                        header("Location: tutorApplication.php");
-                    } else {
-                        header("Location: ../../private/index.php");
-                    }
-                    exit();
+                $stmt->execute();
+                if ($stmt->fetch()) {
+                    $errors['email'] = 'Email already exists';
                 }
+
+                // Check if phone number already exists
+                $stmt = $db->prepare("SELECT id FROM User WHERE phone_number = :phone");
+                $stmt->bindParam(':phone', $phone);
+                $stmt->execute();
+                if ($stmt->fetch()) {
+                    $errors['phone'] = 'Phone number already exists';
+                }
+
+                if (empty($errors)) {
+                    $stmt = $db->prepare("
+                        INSERT INTO User (name, email, password, phone_number, role, application_status)
+                        VALUES (:name, :email, :password, :phone, :role, :status)
+                    ");
+
+                    $stmt->bindParam(':name', $name);
+                    $stmt->bindParam(':email', $email);
+                    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+                    $stmt->bindValue(':password', $hashedPassword);
+                    $stmt->bindParam(':phone', $phone);
+                    $stmt->bindParam(':role', $role);
+                    $stmt->bindParam(':status', $application_status);
+
+                    if ($stmt->execute()) {
+                        // Get the newly created user ID
+                        $user_id = $db->lastInsertId();
+
+                        // Store user info in session
+                        $_SESSION['user_id'] = $user_id;
+                        $_SESSION['role'] = $role;
+                        $_SESSION['email'] = $email;
+                        $_SESSION['name'] = $name;
+
+                        // Redirect based on role
+                        if ($role === 'probation' || $application_status === 'pending') {
+                            header("Location: tutorApplication.php");
+                        } else {
+                            header("Location: ../../private/index.php");
+                        }
+                        exit();
+                    }
+                }
+            } catch (PDOException $e) {
+                error_log($e->getMessage());
+                $errors['database'] = 'Database error. Please try again later.';
             }
-        } catch (PDOException $e) {
-            $errors['database'] = 'Database error: ' . $e->getMessage();
         }
     }
 }
@@ -145,6 +159,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <?php if (!empty($errors['database'])): ?>
                 <div class="error-message" style="color: red; margin-bottom: 15px;">
                     <?php echo htmlspecialchars($errors['database']); ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if (!empty($errors['csrf'])): ?>
+                <div class="error-message" style="color: red; margin-bottom: 15px;">
+                    <?php echo htmlspecialchars($errors['csrf']); ?>
                 </div>
             <?php endif; ?>
 
@@ -199,6 +219,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <div style="color: red;"><?php echo htmlspecialchars($errors['role']); ?></div>
                     <?php endif; ?>
                 </div>
+
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
 
                 <button type="submit" id="signup-btn2">Sign Up</button>
 

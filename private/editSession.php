@@ -1,6 +1,11 @@
 <?php
 session_start();
 
+header("Content-Security-Policy: default-src 'self'");
+header("X-Frame-Options: SAMEORIGIN");
+header("X-Content-Type-Options: nosniff");
+header("X-XSS-Protection: 1; mode=block");
+
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit();
@@ -9,6 +14,10 @@ if (!isset($_SESSION['user_id'])) {
 $dbPath = __DIR__ . '/../database/database.db';
 $db = new PDO("sqlite:$dbPath");
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+if (!isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 
 $sessionId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
@@ -33,6 +42,11 @@ if ($_SESSION['user_id'] !== $session['user_id'] && (!isset($_SESSION['is_admin'
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        echo "Invalid CSRF token.";
+        exit();
+    }
+
     $title = trim(strip_tags($_POST['title']));
     $description = trim(strip_tags($_POST['description']));
     $price = (float)$_POST['price'];
@@ -89,6 +103,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $allowedfileExtensions = ['jpg', 'jpeg', 'png', 'gif'];
         if (in_array($fileExtension, $allowedfileExtensions)) {
+
+            $finfo = new finfo(FILEINFO_MIME_TYPE);
+            $mimeType = $finfo->file($fileTmpPath);
+            $allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif'];
+            if (!in_array($mimeType, $allowedMimeTypes)) {
+                echo "Invalid image type.";
+                exit();
+            }
+
             $newFileName = 'session_' . $sessionId . '.' . $fileExtension;
             $uploadFileDir = __DIR__ . '/../../uploads/';
             $dest_path = $uploadFileDir . $newFileName;
@@ -158,6 +181,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
               <label>Image:<br>
                   <input type="file" name="image">
               </label><br><br>
+
+              <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
 
               <button type="submit">Save Changes</button>
           </form>

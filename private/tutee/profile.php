@@ -1,5 +1,12 @@
 <?php
+
 session_start();
+
+// Security headers
+header("Content-Security-Policy: default-src 'self'");
+header("X-Frame-Options: SAMEORIGIN");
+header("X-Content-Type-Options: nosniff");
+header("X-XSS-Protection: 1; mode=block");
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../../public/login.php");
@@ -24,6 +31,11 @@ try {
     if (!$user) {
         echo "User not found.";
         exit();
+    }
+
+    // CSRF token generation
+    if (!isset($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
     }
 
     // Initialize variables with user data
@@ -98,8 +110,14 @@ try {
 
     // Handle form submission
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        // CSRF token check
+        if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+            $errors[] = "Invalid CSRF token.";
+        }
+
+        // Only process POST if CSRF valid (or errors[] will block update)
         // Handle photo upload if a file was submitted
-        if (isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK) {
+        if (empty($errors) && isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK) {
             $uploadResult = handlePhotoUpload($pdo, $user_id);
             if (!$uploadResult['success']) {
                 $errors[] = $uploadResult['message'];
@@ -109,7 +127,7 @@ try {
         }
         
         // Handle photo deletion if delete button was clicked
-        if (isset($_POST['delete_photo'])) {
+        if (empty($errors) && isset($_POST['delete_photo'])) {
             $deleteResult = deletePhoto($pdo, $user_id);
             if ($deleteResult['success']) {
                 $success = true;
@@ -332,6 +350,8 @@ if (!empty($photo_filename)) {
                 <small>Leave blank to keep current password</small>
             </div>
 
+            <!-- CSRF Token -->
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
             <div class="section">
                 <button class="book-button" type="submit">💾 Save Changes</button>
             </div>

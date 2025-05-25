@@ -1,5 +1,9 @@
 <?php
 session_start();
+header("Content-Security-Policy: default-src 'self'");
+header("X-Frame-Options: SAMEORIGIN");
+header("X-Content-Type-Options: nosniff");
+header("X-XSS-Protection: 1; mode=block");
 require __DIR__ . '/../db.php';
 require_once __DIR__ . '/photo_path.php';
 
@@ -8,16 +12,21 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $user_id = $_SESSION['user_id'];
-$other_id = $_GET['with'] ?? null;
-
-if (!$other_id) die("No user selected.");
+$other_id = filter_input(INPUT_GET, 'with', FILTER_VALIDATE_INT);
+if (!$other_id) {
+    http_response_code(400);
+    exit('Invalid user ID.');
+}
 
 
 $stmt = $pdo->prepare("SELECT name, photo, role FROM User WHERE id = ?");
 $stmt->execute([$other_id]);
 $other_user = $stmt->fetch();
 
-if (!$other_user) die("User not found.");
+if (!$other_user) {
+    http_response_code(404);
+    exit('User not found.');
+}
 
 $is_tutor = in_array($other_user['role'] ?? '', ['tutor', 'both']);
 
@@ -30,6 +39,9 @@ $stmt = $pdo->prepare("SELECT * FROM Message
 $stmt->execute([$user_id, $other_id, $other_id, $user_id]);
 $messages = $stmt->fetchAll();
 
+if (!isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 ?>
 <!DOCTYPE html>
 <html>
@@ -69,6 +81,7 @@ $messages = $stmt->fetchAll();
                 <form action="send_message.php" method="post">
                     <input type="hidden" name="receiver_id" value="<?= $other_id ?>">
                     <textarea name="message" required></textarea>
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                     <button type="submit">Send</button>
                 </form>
             </section>
