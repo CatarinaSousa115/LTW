@@ -207,19 +207,6 @@
         }
         ?>
     </div>
-
-    <div class="pagination-container">
-        <p>page 1</p>
-        <div class="pagination">
-            <a class="disabled">previous</a>
-            <a class="active">1</a>
-            <a href="#">2</a>
-            <span>…</span>
-            <a href="#">10</a>
-            <a href="#">next</a>
-        </div>
-    </div>
-
     <script>
         function loadHeader() {
             fetch('header.php')
