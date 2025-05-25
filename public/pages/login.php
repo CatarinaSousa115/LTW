@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             if (($user['role'] === 'tutor' || $user['role'] === 'both') && $user['application_status'] === 'pending') {
                 header("Location: /public/pages/application_pending.php");
             } elseif ($user['role'] === 'tutee') {
-                header("Location: /private/tutee/dashboard.php");
+                header("Location: /private/dashboard.php");
             } else {
                 header("Location: /private/dashboard.php");
             }
