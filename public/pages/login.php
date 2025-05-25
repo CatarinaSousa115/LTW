@@ -1,44 +1,58 @@
 <?php
 session_start();
 
+header("Content-Security-Policy: default-src 'self'");
+header("X-Frame-Options: SAMEORIGIN");
+header("X-Content-Type-Options: nosniff");
+header("X-XSS-Protection: 1; mode=block");
+
+if (!isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 // Database configuration
 $database_path = __DIR__ . '/../../database/database.db';
 $error = '';
 $email = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $email = trim($_POST['email']);
-    $password = trim($_POST['password']);
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        $error = "Invalid CSRF token.";
+    } else {
+        $email = trim($_POST['email']);
+        $password = trim($_POST['password']);
 
-    try {
-        $db = new PDO("sqlite:$database_path");
-        $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        try {
+            $db = new PDO("sqlite:$database_path");
+            $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-        $stmt = $db->prepare("SELECT id, email, password, role, application_status FROM User WHERE email = :email");
-        $stmt->bindParam(':email', $email);
-        $stmt->execute();
+            $stmt = $db->prepare("SELECT id, email, password, role, application_status FROM User WHERE email = :email");
+            $stmt->bindParam(':email', $email);
+            $stmt->execute();
 
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($user && password_verify($password, $user['password'])) {
-            $_SESSION['user_id'] = $user['id'];
-            $_SESSION['role'] = $user['role'];
-            $_SESSION['application_status'] = $user['application_status'];
+            if ($user && password_verify($password, $user['password'])) {
+                $_SESSION['user_id'] = $user['id'];
+                $_SESSION['role'] = $user['role'];
+                $_SESSION['application_status'] = $user['application_status'];
 
-            // Redirect based on role and application status
-            if (($user['role'] === 'tutor' || $user['role'] === 'both') && $user['application_status'] === 'pending') {
-                header("Location: /public/pages/application_pending.php");
-            } elseif ($user['role'] === 'tutee') {
-                header("Location: /private/dashboard.php");
+                // Redirect based on role and application status
+                if (($user['role'] === 'tutor' || $user['role'] === 'both') && $user['application_status'] === 'pending') {
+                    header("Location: /public/pages/application_pending.php");
+                } elseif ($user['role'] === 'tutee') {
+                    header("Location: /private/dashboard.php");
+                } else {
+                    header("Location: /private/dashboard.php");
+                }
+                exit();
             } else {
-                header("Location: /private/dashboard.php");
+                $error = "Invalid email or password";
             }
-            exit();
-        } else {
-            $error = "Invalid email or password";
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            $error = "Database error. Please try again later.";
         }
-    } catch (PDOException $e) {
-        $error = "Database error: " . $e->getMessage();
     }
 }
 ?>
@@ -71,6 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <form class="login-form" action="login.php" method="POST">
                 <input type="email" placeholder="Email" name="email" value="<?php echo htmlspecialchars($email); ?>" required />
                 <input type="password" placeholder="Password" name="password" required />
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
                 <button type="submit">Log In</button>
             </form>
 

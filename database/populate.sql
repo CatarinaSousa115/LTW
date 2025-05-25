@@ -12,7 +12,7 @@ INSERT INTO "User"
  'Passionate about helping students unlock their potential.',
  '5+ years teaching high school math and SAT prep.', 12, 30, '1.jpeg', 4.8),
 
-(2, 'Bob Smith', 'bob@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '2345678901', 'tutee', 60,
+(2, 'Bob Smith', 'bob@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '2345678901', 'admin', 60,
  'High school senior preparing for engineering entrance exams.', NULL, 0, 0, '2.jpeg', NULL),
 
 (3, 'Clara Lee', 'clara@example.com', '$2y$10$tcAE/CAGbp3j8fi0HgID/OXV4NjJaRzGt5gGTsNRLASfFG7LBMjl6', '3456789012', 'tutor', 73,

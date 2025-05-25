@@ -1,15 +1,28 @@
 <?php
 session_start();
+header("Content-Security-Policy: default-src 'self'");
+header("X-Frame-Options: SAMEORIGIN");
+header("X-Content-Type-Options: nosniff");
+header("X-XSS-Protection: 1; mode=block");
 require __DIR__ . '/../db.php';
 
 if (!isset($_SESSION['user_id'])) {
-    die("Not logged in.");
+    http_response_code(403);
+    exit("Not logged in.");
 }
 
 $errors = [];
 $success = "";
 
+if (!isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        http_response_code(403);
+        exit("Invalid CSRF token.");
+    }
     $sender_id = $_SESSION['user_id'];
     $receiver_name = trim($_POST['receiver_name'] ?? '');
     $message = trim($_POST['message']);
@@ -60,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <ul id="suggestions" class="autocomplete-list"></ul>
             <label>Message:</label>
             <textarea name="message" rows="6" cols="40" required></textarea><br><br>
-            
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
             <button type="submit">Send</button>
             <a href="inbox.php" class="inbox-button">Inbox</a>
         </form>
