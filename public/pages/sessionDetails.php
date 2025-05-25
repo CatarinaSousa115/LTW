@@ -204,6 +204,9 @@ $isBooked = (bool)$checkAnyBookingStmt->fetch(PDO::FETCH_ASSOC);
 
       <div class="session-header">
         <h1 id="sessionTitle"></h1>
+        <?php if ($isLoggedIn && ($_SESSION['user_id'] === $session['tutor_id'] || (isset($_SESSION['is_admin']) && $_SESSION['is_admin']))): ?>
+          <a href="/private/editSession.php?id=<?php echo $session['id']; ?>" class="edit-button">Edit Session</a>
+        <?php endif; ?>
       </div>
 
       <div class="session-content">
