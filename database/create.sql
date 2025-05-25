@@ -56,6 +56,7 @@ CREATE TABLE "Review" (
     "date" DATETIME NOT NULL,
     FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id") ON DELETE CASCADE,
     FOREIGN KEY("user_id") REFERENCES "User"("id") ON DELETE CASCADE
+    
 );
 
 -- Subscription Table (Users subscribing to sessions)
