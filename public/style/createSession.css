@@ -1,0 +1,152 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #f5f7fc;
+  color: #222;
+}
+
+.session-details {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 1rem;
+  min-height: 100vh;
+}
+
+.session-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+  width: 100%;
+  max-width: 750px;
+  animation: fadeInUp 0.6s ease both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.session-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border-bottom: 1px solid #e0e6f3;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.session-header h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #222;
+}
+
+
+.session-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+
+.section {
+  margin-top: 1.8rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.section label {
+  font-weight: 600;
+  color: #1761FF;
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+}
+
+.section input[type="text"],
+.section input[type="number"],
+.section input[type="datetime-local"],
+.section input[type="file"],
+.section textarea {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid #d0d7e6;
+  border-radius: 8px;
+  transition: border-color 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  resize: vertical;
+}
+
+.section input[type="text"]:focus,
+.section input[type="number"]:focus,
+.section input[type="datetime-local"]:focus,
+.section input[type="file"]:focus,
+.section textarea:focus {
+  outline: none;
+  border-color: #1761FF;
+  box-shadow: 0 0 0 3px rgba(23, 97, 255, 0.15);
+}
+
+ 
+.book-button {
+  margin-top: 2rem;
+  background: linear-gradient(to right, #1761FF, #588bff);
+  color: white;
+  padding: 12px 24px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+  font-weight: 600;
+}
+
+.book-button:hover {
+  transform: translateY(-2px);
+  background: #0f49c9;
+}
+
+.error-message,
+.success-message {
+  font-weight: 600;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.error-message {
+  background: #ffebee;
+  color: #d32f2f;
+  border-left: 5px solid #d32f2f;
+}
+
+.success-message {
+  background: #e6f4ea;
+  color: #2e7d32;
+  border-left: 5px solid #2e7d32;
+}
+
+@media (max-width: 600px) {
+  .session-details {
+    padding: 2rem 1rem;
+  }
+
+  .session-card {
+    padding: 1.5rem;
+  }
+}
