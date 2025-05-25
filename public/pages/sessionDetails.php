@@ -192,6 +192,9 @@ try {
 
       <div class="session-header">
         <h1 id="sessionTitle"></h1>
+        <?php if ($isLoggedIn && ($_SESSION['user_id'] === $session['tutor_id'] || (isset($_SESSION['is_admin']) && $_SESSION['is_admin']))): ?>
+          <a href="/private/editSession.php?id=<?php echo $session['id']; ?>" class="edit-button">Edit Session</a>
+        <?php endif; ?>
       </div>
 
       <div class="session-content">
@@ -239,7 +242,7 @@ try {
 
 <?php if ($isLoggedIn): ?>
   <button id="bookButton" class="book-button">Book This Session (<span id="sessionPrice" ></span>€)</button>
-  
+
   <?php else: ?>
     <div class="login-prompt">
       <p>You need to <a href="login.php">log in</a> to book this session.</p>

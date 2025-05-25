@@ -81,25 +81,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
   <div id="header-placeholder"></div>
 
-  <section class="session-details">
-    <div class="session-card">
+  <main class="session-details">
+    <article class="session-card">
 
-      <div class="session-header">
+      <header class="session-header">
         <h1>Create New Tutoring Session</h1>
-      </div>
+      </header>
 
-      <div class="session-content">
+      <section class="session-content">
 
         <?php if ($errorMessage): ?>
-          <div style="color: red; font-weight: bold; margin-bottom: 1rem;">
+          <p class="error-message" role="alert">
             <?= htmlspecialchars($errorMessage) ?>
-          </div>
+          </p>
         <?php endif; ?>
 
         <?php if ($successMessage): ?>
-          <div style="color: green; font-weight: bold; margin-bottom: 1rem;">
+          <p class="success-message" role="alert">
             <?= htmlspecialchars($successMessage) ?>
-          </div>
+          </p>
         <?php endif; ?>
 
         <form method="POST" enctype="multipart/form-data" id="createSessionForm">
@@ -137,10 +137,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <button type="submit" class="book-button">Create Session</button>
 
         </form>
-      </div>
+      </section>
 
-    </div>
-  </section>
+    </article>
+  </main>
 
   <script type="module" src="/public/js/header.js"></script>
 </body>
