@@ -50,7 +50,7 @@ $user_role = get_user_role();
                     <a href="/private/admin/role_elevator.php" class="card-box">
                         <h2>Manage Users</h2>
                     </a>
-                    <a href="/private/admin/session_manager.php" class="card-box">
+                    <a href="/private/admin/manage_sessions.php" class="card-box">
                         <h2>Manage Sessions</h2>
                     </a>
                     <a href="/private/admin/application_reviewer.php" class="card-box">
