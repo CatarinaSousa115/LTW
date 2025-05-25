@@ -1,6 +1,5 @@
 <?php
 session_start();
-require_once __DIR__ . '/photo_path.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../../public/login.php");
@@ -27,8 +26,6 @@ try {
         exit();
     }
 
-    $photo_path = getUserPhotoPath($user_id, $user['photo'] ?? null);
-
     // Initialize variables with user data
     $name = $user['name'] ?? '';
     $email = $user['email'] ?? '';
@@ -39,65 +36,65 @@ try {
 
     // Handle photo upload
     function handlePhotoUpload($pdo, $user_id) {
-        if (!isset($_FILES['photo']) || $_FILES['photo']['error'] !== UPLOAD_ERR_OK) {
-            return ['success' => false, 'message' => 'No file uploaded or upload error'];
-        }
-
-        $file = $_FILES['photo'];
-        
-        // Validate file type and size
-        $allowed_types = ['image/jpeg', 'image/png', 'image/gif'];
-        $max_size = 2 * 1024 * 1024; // 2MB
-        
-        if (!in_array($file['type'], $allowed_types)) {
-            return ['success' => false, 'message' => 'Only JPG, PNG, and GIF files are allowed'];
-        }
-        
-        if ($file['size'] > $max_size) {
-            return ['success' => false, 'message' => 'File size must be less than 2MB'];
-        }
-        
-        // Create the target directory if it doesn't exist
-        $target_dir = __DIR__ . '/../../public/images/tutors/';
-        if (!file_exists($target_dir)) {
-            mkdir($target_dir, 0755, true);
-        }
-        
-        // Get file extension
-        $file_ext = pathinfo($file['name'], PATHINFO_EXTENSION);
-        $filename = $user_id . '.' . $file_ext;
-        $target_path = $target_dir . $filename;
-        
-        // Move the uploaded file
-        if (move_uploaded_file($file['tmp_name'], $target_path)) {
-            // Update database with new photo path
-            $stmt = $pdo->prepare("UPDATE User SET photo = ? WHERE id = ?");
-            $stmt->execute(['images/tutors/' . $filename, $user_id]);
-            
-            return ['success' => true, 'message' => 'Photo uploaded successfully', 'path' => 'images/tutors/' . $filename];
-        } else {
-            return ['success' => false, 'message' => 'Error moving uploaded file'];
-        }
+    if (!isset($_FILES['photo']) || $_FILES['photo']['error'] !== UPLOAD_ERR_OK) {
+        return ['success' => false, 'message' => 'No file uploaded or upload error'];
     }
+
+    $file = $_FILES['photo'];
+    
+    // Validate file type and size
+    $allowed_types = ['image/jpeg', 'image/png', 'image/gif'];
+    $max_size = 2 * 1024 * 1024; // 2MB
+    
+    if (!in_array($file['type'], $allowed_types)) {
+        return ['success' => false, 'message' => 'Only JPG, PNG, and GIF files are allowed'];
+    }
+    
+    if ($file['size'] > $max_size) {
+        return ['success' => false, 'message' => 'File size must be less than 2MB'];
+    }
+    
+    // Create the target directory if it doesn't exist
+    $target_dir = __DIR__ . '/../../public/images/tutors/';
+    if (!file_exists($target_dir)) {
+        mkdir($target_dir, 0755, true);
+    }
+    
+    // Get file extension
+    $file_ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+    $filename = $user_id . '.' . $file_ext;
+    $target_path = $target_dir . $filename;
+    
+    // Move the uploaded file
+    if (move_uploaded_file($file['tmp_name'], $target_path)) {
+        // Update database with just the filename (no path)
+        $stmt = $pdo->prepare("UPDATE User SET photo = ? WHERE id = ?");
+        $stmt->execute([$filename, $user_id]);
+        
+        return ['success' => true, 'message' => 'Photo uploaded successfully', 'filename' => $filename];
+    } else {
+        return ['success' => false, 'message' => 'Error moving uploaded file'];
+    }
+}
 
     // Handle photo deletion
     function deletePhoto($pdo, $user_id) {
-        $target_dir = __DIR__ . '/../../public/images/tutors/';
-        
-        // Find and delete any existing photo with this user_id (regardless of extension)
-        $files = glob($target_dir . $user_id . '.*');
-        foreach ($files as $file) {
-            if (is_file($file)) {
-                unlink($file);
-            }
+    $target_dir = __DIR__ . '/../../public/images/tutors/';
+    
+    // Find and delete any existing photo with this user_id (regardless of extension)
+    $files = glob($target_dir . $user_id . '.*');
+    foreach ($files as $file) {
+        if (is_file($file)) {
+            unlink($file);
         }
-        
-        // Update database to set photo to default
-        $stmt = $pdo->prepare("UPDATE User SET photo = 'images/tutors/default.jpg' WHERE id = ?");
-        $stmt->execute([$user_id]);
-        
-        return ['success' => true, 'message' => 'Photo reset to default'];
     }
+    
+    // Update database to set photo to empty string or NULL
+    $stmt = $pdo->prepare("UPDATE User SET photo = '' WHERE id = ?");
+    $stmt->execute([$user_id]);
+    
+    return ['success' => true, 'message' => 'Photo deleted successfully'];
+}
 
     // Handle form submission
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -233,6 +230,17 @@ try {
     <link rel="stylesheet" href="../../public/style/header.css">
     <link rel="stylesheet" href="../../public/style/tutorProfileViewer.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        .photo-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .photo-actions button {
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+    </style>
 </head>
 
 <body>
@@ -242,6 +250,21 @@ try {
     <div class="profile-card">
         <form method="POST" enctype="multipart/form-data">
             <div class="profile-top">
+    <?php
+    // Determine the correct photo path
+    $photo_path = 'images/tutors/default.jpg';
+    
+    // Check if photo exists in database
+    $photo_filename = $user['photo'] ?? '';
+$photo_path = 'images/tutors/default.jpg';
+
+if (!empty($photo_filename)) {
+    $potential_path = 'images/tutors/' . $photo_filename;
+    if (file_exists(__DIR__ . '/../../public/' . $potential_path)) {
+        $photo_path = $potential_path;
+    }
+}
+    ?>
     <img src="../../public/<?= htmlspecialchars($photo_path) ?>" alt="Profile Picture" class="profile-pic" />
     <div class="profile-info">
         <input type="text" name="name" class="editable-input" value="<?= htmlspecialchars($name) ?>" required />
@@ -328,6 +351,102 @@ try {
     </div>
 </section>
 
-<script type="module" src="/public/js/header.js"></script>
+<script>
+    fetch('../../public/pages/header.php')
+        .then(res => res.text())
+        .then(data => {
+            document.getElementById('header-placeholder').innerHTML = data;
+            const script = document.createElement('script');
+            script.src = '../../public/js/header.js';
+            document.body.appendChild(script);
+        });
+
+    // Subjects selection functionality
+    <?php if ($user['role'] === 'tutor' || $user['role'] === 'both'): ?>
+        const availableSubjects = <?= json_encode($availableSubjects) ?>;
+        const input = document.getElementById("subjects-input");
+        const selectedList = document.getElementById("selected-subjects");
+        const hiddenInput = document.getElementById("subjects-hidden");
+        const suggestionsList = document.getElementById("suggestions-list");
+
+        // Initialize with existing subjects
+        let selectedSubjects = hiddenInput.value ? hiddenInput.value.split(', ') : [];
+        
+        // Create tags for existing subjects
+        selectedSubjects.forEach(subject => {
+            if (subject.trim()) createTag(subject.trim());
+        });
+
+        function updateHiddenInput() {
+            hiddenInput.value = selectedSubjects.filter(s => s.trim()).join(", ");
+        }
+
+        function createTag(subject) {
+            const li = document.createElement("li");
+            li.textContent = subject;
+
+            const removeBtn = document.createElement("span");
+            removeBtn.textContent = "×";
+            removeBtn.classList.add("remove-btn");
+
+            removeBtn.onclick = () => {
+                selectedSubjects = selectedSubjects.filter(s => s !== subject);
+                selectedList.removeChild(li);
+                updateHiddenInput();
+            };
+
+            li.appendChild(removeBtn);
+            selectedList.appendChild(li);
+        }
+
+        function showSuggestions(value) {
+            suggestionsList.innerHTML = "";
+            if (!value.trim()) return;
+
+            const filtered = availableSubjects.filter(
+                sub => sub.toLowerCase().includes(value.toLowerCase()) && !selectedSubjects.includes(sub)
+            );
+
+            filtered.forEach(subject => {
+                const item = document.createElement("li");
+                item.textContent = subject;
+                item.onclick = () => {
+                    if (!selectedSubjects.includes(subject)) {
+                        selectedSubjects.push(subject);
+                        createTag(subject);
+                        updateHiddenInput();
+                    }
+                    suggestionsList.innerHTML = "";
+                    input.value = "";
+                };
+                suggestionsList.appendChild(item);
+            });
+        }
+
+        input.addEventListener("input", () => {
+            showSuggestions(input.value);
+        });
+
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                const val = input.value.trim();
+                if (val && !selectedSubjects.includes(val)) {
+                    selectedSubjects.push(val);
+                    createTag(val);
+                    updateHiddenInput();
+                }
+                input.value = "";
+                suggestionsList.innerHTML = "";
+            }
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".multi-select-container")) {
+                suggestionsList.innerHTML = "";
+            }
+        });
+    <?php endif; ?>
+</script>
 </body>
 </html>

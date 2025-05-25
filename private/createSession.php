@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw new Exception("You must upload a photo for the session.");
         }
 
-        $uploadDir = __DIR__ . '/../../public/images/sessions/';
+        $uploadDir = __DIR__ . '/../public/images/sessions/';
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0755, true);
         }

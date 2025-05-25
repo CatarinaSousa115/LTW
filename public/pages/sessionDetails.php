@@ -138,7 +138,7 @@ try {
         'date' => $formattedDate,
         'time' => $formattedTime,
         'duration' => $duration,
-        'photo' => htmlspecialchars($session['session_photo']) ? '/public/images/sessions/' . htmlspecialchars($session['session_photo']) : '/public/images/session/default.jpg',
+        'photo' => htmlspecialchars($session['session_photo']) ? '/public/images/sessions/' . htmlspecialchars($session['session_photo']) : '/public/images/sessions/default.jpg',
         'tutor' => [
             'id' => $session['tutor_id'],
             'name' => htmlspecialchars($session['tutor_name']),
@@ -305,7 +305,7 @@ try {
       const sessionPhoto = document.getElementById("session_photo");
       sessionPhoto.src = session.photo;
       sessionPhoto.onerror = function() {
-        this.src = '/public/images/session/default.jpg';
+        this.src = '/public/images/sessions/default.jpg';
       };
       
       document.getElementById("sessionTitle").textContent = session.title;

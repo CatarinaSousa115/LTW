@@ -20,12 +20,16 @@ CREATE TABLE "User" (
     "password" TEXT NOT NULL,
     "phone_number" TEXT NOT NULL UNIQUE,
     "role" TEXT NOT NULL,  -- probation, tutor, tutee, both
+    "hours" INTEGER NOT NULL DEFAULT 0,
     "application_status" TEXT DEFAULT 'none',  -- none, pending, accepted, rejected
     "bio" TEXT,
     "experience" TEXT,
+    "students" INTEGER NOT NULL DEFAULT 0,
+    "classes" INTEGER NOT NULL DEFAULT 0,
     "photo" TEXT,
     "rating" FLOAT
 );
+
 
 -- Category Table
 CREATE TABLE "Category" (
