@@ -83,4 +83,5 @@ if (isset($_SESSION['user_id'])) {
             </nav>
         <?php endif; ?>
     </div>
+    <button id="mobile-menu">☰</button>
 </header>
