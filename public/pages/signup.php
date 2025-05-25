@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $application_status = 'pending';
             } elseif (in_array('tutor', $selected_roles)) {
                 $role = 'probation';
-                $application_status = 'pending';
+                $application_status = 'none';
             } elseif (in_array('tutee', $selected_roles)) {
                 $role = 'tutee';
             }

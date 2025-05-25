@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   // Determine if the user is eligible to apply
   if (
     ($currentRole === 'tutee' && ($currentStatus === 'none' || $currentStatus === 'rejected')) ||
-    ($currentRole === 'probation' && $currentStatus === 'rejected')
+    ($currentRole === 'probation' && ($currentStatus === 'rejected' || $currentStatus === 'none'))
   ) {
     // Update the user's application status to 'pending'
     $updateStatus = $pdo->prepare("UPDATE User SET application_status = 'pending' WHERE id = :id");
