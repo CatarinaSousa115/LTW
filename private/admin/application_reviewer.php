@@ -50,8 +50,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt = $pdo->prepare("UPDATE TutorApplication SET status = 'Rejected' WHERE id = ?");
         $stmt->execute([$applicationId]);
 
-        // Reset user's application_status
-        $stmt = $pdo->prepare("UPDATE User SET application_status = 'none' WHERE id = ?");
+        // Reset user's application_status to 'rejected'
+        $stmt = $pdo->prepare("UPDATE User SET application_status = 'rejected' WHERE id = ?");
         $stmt->execute([$userId]);
     }
 
