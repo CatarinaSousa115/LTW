@@ -469,5 +469,7 @@ try {
             });
         <?php endif; ?>
     </script>
+
+<script type="module" src="/public/js/header.js"></script>
 </body>
 </html>
