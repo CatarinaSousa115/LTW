@@ -26,14 +26,6 @@
             <h1>Find Your Tutor</h1>
         </header>
         <div class="selectors">
-            <div id="chooseLevel">
-                <label for="Level">Level</label>
-                <select name="Level" id="level">
-                    <option value="clear">All Levels</option>
-                    <option value="primary" <?php echo isset($_GET['level']) && $_GET['level'] == 'primary' ? 'selected' : '' ?>>Primary</option>
-                    <option value="secondary" <?php echo isset($_GET['level']) && $_GET['level'] == 'secondary' ? 'selected' : '' ?>>Secondary</option>
-                </select>
-            </div>
             <div id="chooseSubject">
                 <label for="Subject">Subject</label>
                 <select name="Subject" id="subject">
@@ -82,7 +74,6 @@
             $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
             // Initialize filter variables from GET parameters
-            $levelFilter = isset($_GET['level']) && $_GET['level'] !== 'clear' ? $_GET['level'] : null;
             $subjectFilter = isset($_GET['subject']) && $_GET['subject'] !== 'clear' ? $_GET['subject'] : null;
             $sortFilter = isset($_GET['sort']) ? $_GET['sort'] : null;
 
@@ -109,12 +100,6 @@
             // Add WHERE clauses based on filters
             $whereClauses = [];
             $params = [];
-
-            // Level filter (if you have this field in your database)
-            if ($levelFilter) {
-                $whereClauses[] = "u.level = :level";
-                $params[':level'] = $levelFilter;
-            }
 
             // Subject filter
             if ($subjectFilter) {
@@ -225,12 +210,10 @@
         }
 
         document.getElementById('searchButton').addEventListener('click', function() {
-            const level = document.getElementById('level').value;
             const subject = document.getElementById('subject').value;
             const sort = document.getElementById('sort').value;
             
             let queryParams = [];
-            if (level !== 'clear') queryParams.push(`level=${level}`);
             if (subject !== 'clear') queryParams.push(`subject=${subject}`);
             if (sort !== 'clear') queryParams.push(`sort=${sort}`);
             
@@ -240,7 +223,5 @@
         document.addEventListener('DOMContentLoaded', loadHeader);
     </script>
     <script type="module" src="/public/js/header.js"></script>
-
-
 </body>
 </html>
