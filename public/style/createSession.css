@@ -103,7 +103,7 @@ body {
   box-shadow: 0 0 0 3px rgba(23, 97, 255, 0.15);
 }
 
- 
+
 .book-button {
   margin-top: 2rem;
   background: linear-gradient(to right, #1761FF, #588bff);
@@ -148,5 +148,27 @@ body {
 
   .session-card {
     padding: 1.5rem;
+  }
+
+  .session-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .section label {
+    font-size: 0.9rem;
+  }
+
+  .section input[type="text"],
+  .section input[type="number"],
+  .section input[type="datetime-local"],
+  .section input[type="file"],
+  .section textarea {
+    font-size: 0.9rem;
+    padding: 8px 10px;
+  }
+
+  .book-button {
+    font-size: 0.9rem;
+    padding: 10px 20px;
   }
 }

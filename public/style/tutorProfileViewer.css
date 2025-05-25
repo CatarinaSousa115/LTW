@@ -149,6 +149,43 @@ body {
   .profile-info {
     width: 100%;
   }
+
+  .hours-highlight {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  #messageButton {
+    margin: 1rem auto 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .profile-card {
+    padding: 1.5rem;
+  }
+
+  .profile-pic {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profile-info h2 {
+    font-size: 1.5rem;
+  }
+
+  .hours-number {
+    font-size: 1.5rem;
+  }
+
+  .hours-label {
+    font-size: 0.85rem;
+  }
+
+  #messageButton {
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+  }
 }
 
 .hours-highlight {

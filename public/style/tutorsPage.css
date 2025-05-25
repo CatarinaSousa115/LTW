@@ -60,7 +60,6 @@ body {
     font-weight: 700;
     margin-bottom: 1.5rem;
     color: #222;
-
 }
 
 #tutorSearch::after {
@@ -71,7 +70,6 @@ body {
     background: linear-gradient(to right, transparent, #1761FF, transparent);
     margin-top: 2rem;
 }
-
 
 #tutorSearch>div {
     margin-bottom: 10px;
@@ -125,15 +123,14 @@ body {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     background-color: #1760ff50;
-    gap: 25px; 
-    padding: 25px; 
+    gap: 25px;
+    padding: 25px;
 }
 
 .tutorCard {
     background: white;
     border: 1px solid #ddd;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     display: flex;
     margin: 10px;
@@ -148,7 +145,7 @@ body {
 .tutorCard:hover {
     transform: scale(1.02);
     box-shadow: 0 8px 20px rgba(23, 97, 255, 0.15);
-}    
+}
 
 .tutorImage {
     width: 100px;
@@ -241,17 +238,82 @@ body {
     pointer-events: none;
 }
 
-@media (max-width: 600px) {
-    #tutorList {
-        display: flex;
+@media (max-width: 768px) {
+    #tutorSearch {
+        padding: 1.5rem 1rem;
+    }
+
+    #tutorSearch h1 {
+        font-size: 1.5rem;
+    }
+
+    .selectors {
         flex-direction: column;
         align-items: center;
-        padding: 1rem;
-        gap: 25px;
+    }
+
+    .selectors>div {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    #tutorList {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        padding: 1.5rem;
     }
 
     .tutorCard {
-        max-width: 90%;
-        margin: 15px 0;
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    .tutorInfo h3 {
+        font-size: 1.1rem;
+    }
+
+    .tutorInfo p {
+        font-size: 0.9rem;
+    }
+
+    .viewProfile {
+        font-size: 0.9rem;
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 425px) {
+    #tutorSearch {
+        padding: 1rem;
+    }
+
+    #tutorSearch h1 {
+        font-size: 1.3rem;
+    }
+
+    .selectors>div {
+        max-width: 100%;
+    }
+
+    #tutorList {
+        gap: 10px;
+        padding: 1rem;
+    }
+
+    .tutorCard {
+        padding: 10px;
+    }
+
+    .tutorInfo h3 {
+        font-size: 1rem;
+    }
+
+    .tutorInfo p {
+        font-size: 0.85rem;
+    }
+
+    .viewProfile {
+        font-size: 0.85rem;
+        padding: 8px 16px;
     }
 }

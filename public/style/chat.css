@@ -30,7 +30,7 @@ p {
     padding: 2rem;
     width: 90%;
 }
-  
+
 .user {
     border-bottom: 1px solid #ccc;
     padding-bottom: 1rem;
@@ -42,7 +42,7 @@ p {
     height: 4rem;
     object-fit: cover;
     vertical-align: middle;
-    width: 4rem;   
+    width: 4rem;
 }
 
 .chat-username {
@@ -54,13 +54,13 @@ p {
     vertical-align: middle;
 }
 
-.sent{
+.sent {
     align-self: flex-end;
     background-color: #a7c0fd;
-    border:1px solid #1761FF;
+    border: 1px solid #1761FF;
     border-radius: 12px;
     margin: 0.5rem 0;
-    margin-left: auto;;
+    margin-left: auto;
     max-width: 56%;
     padding: 0.5rem;
     text-align: right;
@@ -98,16 +98,13 @@ small {
     align-items: center;
     display: flex;
     margin-top: 1rem;
-    background-color: pink;
 }
 
-form{
+form {
     align-items: center;
     display: flex;
-    flex-direction: column;
     flex-direction: row;
     width: 100%;
-    border-radius: 90%;
     gap: 0.5rem;
     margin-top: 1rem;
 }
@@ -154,4 +151,34 @@ button[type="submit"]:hover {
 
 .autocomplete-list li:hover {
     background-color: #f0f0f0;
+}
+
+@media (max-width: 600px) {
+    .chat-box {
+        margin: 2rem auto;
+        padding: 1.5rem;
+    }
+
+    .profile-pic {
+        height: 3rem;
+        width: 3rem;
+    }
+
+    .chat-username {
+        font-size: 1.1rem;
+    }
+
+    .sent,
+    .received {
+        max-width: 80%;
+    }
+
+    textarea {
+        font-size: 0.9rem;
+    }
+
+    button[type="submit"] {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
 }

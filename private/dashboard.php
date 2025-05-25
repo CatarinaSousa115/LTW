@@ -14,6 +14,7 @@ $user_role = get_user_role();
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Dashboard</title>
 
@@ -75,8 +76,8 @@ $user_role = get_user_role();
                 <a href="/private/tutee/schedule.php" class="card-box">
                     <h2>My Schedule</h2>
                 </a>
-                <a href="/public/pages/tutorsPage.php" class="card-box">
-                    <h2>Payments</h2>
+                <a href="/private/mySessions.php" class="card-box">
+                    <h2>My Sessions</h2>
                 </a>
                 <a href="/private/tutee/inbox.php" class="card-box">
                     <h2>Inbox</h2>
@@ -126,8 +127,8 @@ $user_role = get_user_role();
                     <a href="/private/tutee/schedule.php" class="card-box">
                         <h2>My Schedule</h2>
                     </a>
-                    <a href="/public/pages/tutorsPage.php" class="card-box">
-                        <h2>Payments</h2>
+                    <a href="/private/mySessions.php" class="card-box">
+                        <h2>My Sessions</h2>
                     </a>
                     <a href="/private/tutee/inbox.php" class="card-box">
                         <h2>Inbox</h2>

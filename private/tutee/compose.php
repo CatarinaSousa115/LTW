@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt = $pdo->prepare("SELECT id FROM User WHERE name = ?");
         $stmt->execute([$receiver_name]);
         $receiver = $stmt->fetch();
-        
+
         if (!$receiver) {
             $errors[] = "Receiver not found.";
         } else {
@@ -51,22 +51,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!DOCTYPE html>
 <html>
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Send Message</title>
     <link rel="stylesheet" href="/public/style/compose.css">
     <link rel="stylesheet" href="../../public/style/header.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <header id="header-placeholder"></header>
 
     <main class="compose-box">
         <h2>Send a New Message</h2>
-        
+
         <?php foreach ($errors as $error): ?>
             <p class="error"><?= htmlspecialchars($error) ?></p>
         <?php endforeach; ?>
-        
+
         <form method="POST">
             <label>Send to:</label>
             <input type="text" name="receiver_name" id="receiver_name" autocomplete="off">
@@ -77,10 +81,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <button type="submit">Send</button>
             <a href="inbox.php" class="inbox-button">Inbox</a>
         </form>
-        
+
     </main>
 
     <script type="module" src="/public/js/autocomplete.js"></script>
     <script type="module" src="/public/js/header.js"></script>
 </body>
+
 </html>

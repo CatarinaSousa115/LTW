@@ -47,6 +47,7 @@ if (!isset($_SESSION['csrf_token'])) {
 <html>
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Inbox</title>
         <link rel="stylesheet" href="/public/style/chat.css">
         <link rel="stylesheet" href="../../public/style/header.css">

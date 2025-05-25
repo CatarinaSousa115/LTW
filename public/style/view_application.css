@@ -35,7 +35,7 @@ textarea:not([rows]) {
 }
 
 body {
-    background:#1760ff50;
+    background: #1760ff50;
     color: #333;
     display: flex;
     flex-direction: column;
@@ -108,4 +108,45 @@ h2 {
 
 .back-button:hover {
     background: #143B6D;
+}
+
+@media (max-width: 768px) {
+    .application-container {
+        padding: 1.5rem;
+        max-width: 90%;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    .readonly-box {
+        font-size: 0.9rem;
+        padding: 0.7rem;
+    }
+
+    .back-button {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 425px) {
+    .application-container {
+        padding: 1rem;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    .readonly-box {
+        font-size: 0.8rem;
+        padding: 0.6rem;
+    }
+
+    .back-button {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
 }

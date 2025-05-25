@@ -35,7 +35,7 @@ textarea:not([rows]) {
 }
 
 body {
-    background:#1760ff50;
+    background: #1760ff50;
     color: #333;
     display: flex;
     flex-direction: column;
@@ -46,11 +46,11 @@ body {
     padding: 0;
 }
 
-header{
+header {
     align-items: center;
 }
 
-#content{
+#content {
     background: linear-gradient(to bottom, #e8f0ff, #d6e4f9);
 }
 
@@ -81,4 +81,42 @@ header{
     font-size: 1.3rem;
     font-weight: bold;
     margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+    .about-section {
+        padding: 1.5rem;
+        max-width: 90%;
+    }
+
+    .about-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .about-section p {
+        font-size: 1rem;
+    }
+
+    .about-section .tagline {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 425px) {
+    .about-section {
+        padding: 1rem;
+        max-width: 95%;
+    }
+
+    .about-section h2 {
+        font-size: 1.3rem;
+    }
+
+    .about-section p {
+        font-size: 0.95rem;
+    }
+
+    .about-section .tagline {
+        font-size: 1.1rem;
+    }
 }

@@ -23,42 +23,45 @@ $conversations = $stmt->fetchAll();;
 
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>Inbox</title>
-        <link rel="stylesheet" href="/public/style/inbox.css">
-        <link rel="stylesheet" href="../../public/style/header.css">
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    </head>
-    
-    
-    <body>
-        <header id="header-placeholder"></header>
-        
-        <main class="Inbox">
-            
-            <h2>Your Inbox</h2>
-            
-            <ul>
-                <?php foreach ($conversations as $conv): ?>
-                    <li>
-                        <a href="chat.php?with=<?= $conv['user_id'] ?>">
-                            <?php
-                $photo_path = getUserPhotoPath($conv['user_id'], $conv['photo']);                    
-                
-                ?>
 
-<img src="../../public/<?= htmlspecialchars($photo_path) ?>" alt="Profile Picture" class="profile-pic" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox</title>
+    <link rel="stylesheet" href="/public/style/inbox.css">
+    <link rel="stylesheet" href="../../public/style/header.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
 
-<?= htmlspecialchars($conv['sender_name']) ?>
 
-</a>
-</li>
-<?php endforeach; ?>
-</ul>
+<body>
+    <header id="header-placeholder"></header>
 
-<p ><a class="newMessage" href="compose.php">Send a new message</a></p>
+    <main class="Inbox">
 
-<script type="module" src="/public/js/header.js"></script>
+        <h2>Your Inbox</h2>
+
+        <ul>
+            <?php foreach ($conversations as $conv): ?>
+                <li>
+                    <a href="chat.php?with=<?= $conv['user_id'] ?>">
+                        <?php
+                        $photo_path = getUserPhotoPath($conv['user_id'], $conv['photo']);
+
+                        ?>
+
+                        <img src="../../public/<?= htmlspecialchars($photo_path) ?>" alt="Profile Picture" class="profile-pic" />
+
+                        <?= htmlspecialchars($conv['sender_name']) ?>
+
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+
+        <p><a class="newMessage" href="compose.php">Send a new message</a></p>
+
+        <script type="module" src="/public/js/header.js"></script>
 </body>
+
 </html>

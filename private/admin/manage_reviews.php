@@ -90,17 +90,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_review_id'])) 
     <script>
         const searchBar = document.getElementById('search-bar');
         const tableRows = document.querySelectorAll('#reviews-table tbody tr');
+        const table = document.getElementById('reviews-table');
+
+        // Create a "no results" message element
+        const noResultsMessage = document.createElement('p');
+        noResultsMessage.textContent = 'No reviews match your search.';
+        noResultsMessage.className = 'no-results-message';
+        noResultsMessage.style.display = 'none'; // Initially hidden
+        table.parentElement.appendChild(noResultsMessage); // Append it after the table
 
         searchBar.addEventListener('input', () => {
             const searchValue = searchBar.value.toLowerCase();
+            let hasVisibleRows = false;
+
             tableRows.forEach(row => {
                 const nameCell = row.querySelector('td:first-child').textContent.toLowerCase();
                 if (nameCell.includes(searchValue)) {
                     row.style.display = '';
+                    hasVisibleRows = true;
                 } else {
                     row.style.display = 'none';
                 }
             });
+
+            // Show or hide the "no results" message based on visible rows
+            if (hasVisibleRows) {
+                table.style.display = ''; // Show the table
+                noResultsMessage.style.display = 'none'; // Hide the message
+            } else {
+                table.style.display = 'none'; // Hide the table
+                noResultsMessage.style.display = 'block'; // Show the message
+            }
         });
     </script>
 

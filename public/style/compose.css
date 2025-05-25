@@ -87,7 +87,6 @@ button[type="submit"]:hover {
     background-color: #0f4c8a;
 }
 
-
 .inbox-button {
     display: inline-block;
     background-color: white;
@@ -106,8 +105,6 @@ button[type="submit"]:hover {
     background-color: #0f4c8a;
     color: white;
 }
-
-
 
 p.success {
     background-color: #d4edda;
@@ -149,4 +146,55 @@ p.error {
 
 .autocomplete-list li:hover {
     background-color: #f0f0f0;
+}
+
+@media (max-width: 768px) {
+    .compose-box {
+        margin: 2rem auto;
+        padding: 1.5rem;
+        max-width: 90%;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    input[type="text"],
+    textarea {
+        font-size: 0.95rem;
+        padding: 0.6rem;
+    }
+
+    button[type="submit"],
+    .inbox-button {
+        font-size: 0.9rem;
+        padding: 0.6rem 1.2rem;
+    }
+}
+
+@media (max-width: 425px) {
+    .compose-box {
+        margin: 1.5rem auto;
+        padding: 1rem;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    input[type="text"],
+    textarea {
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+
+    button[type="submit"],
+    .inbox-button {
+        font-size: 0.85rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .autocomplete-list {
+        width: 90%;
+    }
 }

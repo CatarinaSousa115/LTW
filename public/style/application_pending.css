@@ -25,8 +25,6 @@ body {
     padding: 0;
 }
 
-
-
 .center-container {
     display: flex;
     justify-content: center;
@@ -70,4 +68,43 @@ body {
 
 .apply-again-btn:hover {
     background-color: #143B6D;
+}
+
+@media (max-width: 768px) {
+    .application-pending {
+        padding: 1.5rem;
+        max-width: 90%;
+    }
+
+    .application-pending h2 {
+        font-size: 1.3rem;
+    }
+
+    .application-pending p {
+        font-size: 0.9rem;
+    }
+
+    .apply-again-btn {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 425px) {
+    .application-pending {
+        padding: 1rem;
+    }
+
+    .application-pending h2 {
+        font-size: 1.2rem;
+    }
+
+    .application-pending p {
+        font-size: 0.8rem;
+    }
+
+    .apply-again-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
 }
