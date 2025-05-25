@@ -168,12 +168,10 @@ body {
 }
 
 .card-box {
+    width: 200px;
+    height: 200px;
     text-decoration: none;
     text-align: center;
-    aspect-ratio: 1 / 1;
-    max-width: 260px;
-    max-width: 160px;
-    max-height: 160px;
     display: flex;
     flex-direction: column;
     justify-content: center;

@@ -16,17 +16,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $bio = $_POST['bio'] ?? '';
   $experience = $_POST['availability'] ?? '';
 
-    $currentRoleStmt = $db->prepare("SELECT role FROM User WHERE id = :id");
-    $currentRoleStmt->bindValue(':id', $user_id, SQLITE3_INTEGER);
-    $result = $currentRoleStmt->execute()->fetchArray(SQLITE3_ASSOC);
-    $currentRole = $result ? $result['role'] : '';
-
-    if ($currentRole === 'tutee') {
-        $newRole = 'both';
-    } else {
-        $newRole = 'tutor';
-    }
-
   // Update application_status to 'pending'
   $updateStatus = $pdo->prepare("UPDATE User SET application_status = 'pending' WHERE id = :id");
   $updateStatus->bindValue(':id', $user_id, PDO::PARAM_INT);
@@ -38,13 +27,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $insertApplication->bindValue(':bio', $bio, PDO::PARAM_STR);
   $insertApplication->bindValue(':exp', $experience, PDO::PARAM_STR);
   $insertApplication->execute();
-    // Update user to tutor and update bio/experience
-    $update = $db->prepare("UPDATE User SET role = :role, bio = :bio, experience = :exp WHERE id = :id");
-    $update->bindValue(':role', $newRole, SQLITE3_TEXT);
-    $update->bindValue(':bio', $bio, SQLITE3_TEXT);
-    $update->bindValue(':exp', $experience, SQLITE3_TEXT);
-    $update->bindValue(':id', $user_id, SQLITE3_INTEGER);
-    $update->execute();
 
   // Process subjects
   $subjectList = array_map('trim', explode(',', $subjects));
