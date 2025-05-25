@@ -52,6 +52,7 @@ if (isset($_SESSION['user_id'])) {
                     <a href="/public/pages/sessionsPage.php">Sessions</a>
                     <a href="/public/pages/tutorsPage.php">Tutors</a>
                     <a href="/private/tutee/schedule.php">Schedule</a>
+                    <a href="/private/mySessions.php">My Sessions</a>
                     <?php if ($isAdmin): ?>
                         <!-- ADMIN HEADER -->
                     <?php endif; ?>

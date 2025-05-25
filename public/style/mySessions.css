@@ -1,0 +1,146 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    text-wrap: balance;
+    margin-bottom: 0.5em;
+    font-weight: 600;
+}
+
+img,
+picture {
+    max-width: 100%;
+    display: block;
+}
+
+textarea:not([rows]) {
+    min-height: 10em;
+}
+
+:target {
+    scroll-margin-block: 5ex;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+    background: linear-gradient(to bottom right, #e4ecff, #cdddff);
+    color: #333;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.schedule-container {
+    padding: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.btn {
+    display: inline-block;
+    background: #1761FF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.session {
+    background: white;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    border-left: 5px solid #1761FF;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.session:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.session h3 {
+    margin-top: 0;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #1761FF;
+}
+
+.session p {
+    margin: 4px 0;
+    font-size: 0.95rem;
+    color: #444;
+}
+
+.session-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.session-image {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+    margin-bottom: 0;
+}
+
+.session-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.newSession {
+    padding: 10px 16px;
+    margin-bottom: 15px;
+}
+
+.btn.small {
+    padding: 8px 12px;
+    margin-top: 10px;
+}
+@media (max-width: 600px) {
+    .session {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .session-image {
+        width: 100%;
+        height: auto;
+    }
+
+    .session-content {
+        text-align: center;
+    }
+}

@@ -6,34 +6,41 @@ require_login();
 
 $user_id = $_SESSION['user_id'];
 
-$stmt = $pdo->prepare(
-    "SELECT 
-        TutoringSession.id,
-        TutoringSession.title AS subject,
-        TutoringSession.start_time,
-        TutoringSession.end_time,
-        TutoringSession.photo,
-        User.name AS tutor
-     FROM TutoringSession
-     JOIN User ON TutoringSession.user_id = User.id
-     WHERE TutoringSession.user_id = :user_id
+$now = date('Y-m-d H:i:s');
+$deleteStmt = $pdo->prepare("DELETE FROM TutoringSession WHERE end_time < :now");
+$deleteStmt->execute([':now' => $now]);
 
-     UNION
-
-     SELECT 
-        TutoringSession.id,
-        TutoringSession.title AS subject,
-        TutoringSession.start_time,
-        TutoringSession.end_time,
-        TutoringSession.photo,
-        User.name AS tutor
-     FROM Subscription
-     JOIN TutoringSession ON Subscription.session_id = TutoringSession.id
-     JOIN User ON TutoringSession.user_id = User.id
-     WHERE Subscription.user_id = :user_id
-
-     ORDER BY start_time ASC"
-);
+if ($_SESSION['role'] === 'tutor' || $_SESSION['role'] === 'both') {
+    $stmt = $pdo->prepare(
+        "SELECT 
+            TutoringSession.id,
+            TutoringSession.title AS subject,
+            TutoringSession.start_time,
+            TutoringSession.end_time,
+            TutoringSession.photo,
+            Buyer.name AS student
+         FROM TutoringSession
+         JOIN Subscription ON TutoringSession.id = Subscription.session_id
+         JOIN User AS Buyer ON Subscription.user_id = Buyer.id
+         WHERE TutoringSession.user_id = :user_id
+         ORDER BY start_time ASC"
+    );
+} else {
+    $stmt = $pdo->prepare(
+        "SELECT 
+            TutoringSession.id,
+            TutoringSession.title AS subject,
+            TutoringSession.start_time,
+            TutoringSession.end_time,
+            TutoringSession.photo,
+            User.name AS tutor
+         FROM Subscription
+         JOIN TutoringSession ON Subscription.session_id = TutoringSession.id
+         JOIN User ON TutoringSession.user_id = User.id
+         WHERE Subscription.user_id = :user_id
+         ORDER BY start_time ASC"
+    );
+}
 $stmt->execute([':user_id' => $user_id]);
 $sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
@@ -55,10 +62,6 @@ $sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <main class="schedule-container">
         <h1>📅 My Schedule</h1>
 
-        <?php if (isset($_SESSION['role']) && in_array($_SESSION['role'], ['tutor', 'admin', 'both'])): ?>
-            <a href="/private/createSession.php" class="newSession btn small">+ Create New Session</a>
-        <?php endif; ?>
-
         <?php if (empty($sessions)): ?>
             <p>You have no upcoming sessions.</p>
         <?php else: ?>
@@ -73,7 +76,10 @@ $sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <img src="<?= $imagePath ?>" alt="Session Image" class="session-image">
                         <div class="session-content">
                             <h3><?= htmlspecialchars($session['subject']) ?></h3>
-                            <p><strong>Tutor:</strong> <?= htmlspecialchars($session['tutor']) ?></p>
+                            <p>
+                                <strong><?= ($_SESSION['role'] === 'tutor' || $_SESSION['role'] === 'both') ? 'Tutee' : 'Tutor' ?>:</strong>
+                                <?= htmlspecialchars($_SESSION['role'] === 'tutor' || $_SESSION['role'] === 'both' ? $session['student'] : $session['tutor']) ?>
+                            </p>
                             <p><strong>Date:</strong> <?= date('Y-m-d', strtotime($session['start_time'])) ?></p>
                             <p><strong>Time:</strong> <?= date('H:i', strtotime($session['start_time'])) ?> - <?= date('H:i', strtotime($session['end_time'])) ?></p>
                         </div>

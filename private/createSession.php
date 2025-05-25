@@ -22,6 +22,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw new Exception("Please fill in all required fields correctly.");
         }
 
+        if (strtotime($start_time) <= time()) {
+            throw new Exception("Start time must be in the future.");
+        }
+        
         if (strtotime($end_time) <= strtotime($start_time)) {
             throw new Exception("End time must be after start time.");
         }

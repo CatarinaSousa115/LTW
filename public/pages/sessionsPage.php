@@ -30,6 +30,10 @@
                         $dbPath = __DIR__ . '/../../database/database.db'; 
                         $db = new PDO("sqlite:$dbPath");
                         $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+                        $now = date('Y-m-d H:i:s');
+                        $cleanupStmt = $db->prepare("DELETE FROM TutoringSession WHERE end_time < :now");
+                        $cleanupStmt->execute([':now' => $now]);
                         
                         $stmt = $db->query("SELECT id, name FROM Category");
                         while ($category = $stmt->fetch(PDO::FETCH_ASSOC)) {
