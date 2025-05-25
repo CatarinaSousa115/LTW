@@ -1,5 +1,6 @@
 <?php
 session_start();
+date_default_timezone_set('Europe/Lisbon');
 header("Content-Security-Policy: default-src 'self'");
 header("X-Frame-Options: SAMEORIGIN");
 header("X-Content-Type-Options: nosniff");
@@ -74,7 +75,8 @@ if (!isset($_SESSION['csrf_token'])) {
                 <div class="<?= $msg['sender_id'] == $user_id ? 'sent' : 'received' ?>">
                     <p><?= nl2br(htmlspecialchars($msg['message'])) ?></p>
                     <small><?php
-                    $date = new DateTime($msg['timestamp']);
+                    $date = new DateTime($msg['timestamp'], new DateTimeZone('UTC'));
+                    $date->setTimezone(new DateTimeZone('Europe/Lisbon'));
                     echo '<small>' . $date->format('d/m/Y H:i') . '</small>';
                     ?></small>
                 </div>

@@ -93,7 +93,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <tr>
                                 <td><?= htmlspecialchars($app['name']) ?></td>
                                 <td><?= htmlspecialchars($app['email']) ?></td>
-                                <td><?= htmlspecialchars($app['submitted_at']) ?></td>
+                                <?php
+                                    $date = new DateTime($app['submitted_at'], new DateTimeZone('UTC'));
+                                    $date->setTimezone(new DateTimeZone('Europe/Lisbon'));
+                                ?>
+                                <td><?= $date->format('d/m/Y H:i:s') ?></td>
                                 <td>
                                     <a href="view_application.php?id=<?= $app['application_id'] ?>" class="application-button">Application</a>
                                     <form method="POST" style="display: inline;">
