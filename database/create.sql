@@ -68,6 +68,7 @@ CREATE TABLE "Subscription" (
     "user_id" INTEGER NOT NULL,
     "session_id" INTEGER NOT NULL,
     PRIMARY KEY("user_id", "session_id"),
+    UNIQUE("session_id"),
     FOREIGN KEY("user_id") REFERENCES "User"("id") ON DELETE CASCADE,
     FOREIGN KEY("session_id") REFERENCES "TutoringSession"("id") ON DELETE CASCADE
 );
