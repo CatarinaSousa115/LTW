@@ -61,7 +61,7 @@ if (isset($_SESSION['user_id'])) {
                     <a href="/private/dashboard.php">Dashboard</a>
                     <a href="/public/pages/sessionsPage.php">Sessions</a>
                     <a href="/public/pages/tutorsPage.php">Tutors</a>
-                    <a href="admin/payments_overview.php">Payments</a>
+                    <a href="/private/admin/payments_overview.php">Payments</a>
                     <a href="/private/tutee/inbox.php">Inbox</a>
                     <a href="/public/pages/logout.php" id="logout-btn" class="logout-btn">Logout</a>
                 </nav>
