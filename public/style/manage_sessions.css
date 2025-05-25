@@ -163,3 +163,114 @@ table tr:hover {
 .delete-button:hover {
     background: #CC0000;
 }
+
+.no-results-message {
+    text-align: center;
+    color: #555;
+    font-size: 1rem;
+    margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+    .manage-sessions-box {
+        min-width: 100%;
+        max-width: 100%;
+        padding: 1rem;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        width: 100%;
+        max-width: 95%;
+        margin: 0 auto;
+        border: 0;
+    }
+
+    table th,
+    table td {
+        text-align: left;
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+
+    table th {
+        font-size: 0.8rem;
+    }
+
+    .details-button,
+    .delete-button {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    .search-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: stretch;
+    }
+
+    .search-bar input[type="text"] {
+        width: 100%;
+    }
+
+    .search-bar .search-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    .manage-sessions-box {
+        padding: 0.8rem;
+    }
+
+    table {
+        max-width: 90%;
+        margin: 0 auto;
+    }
+
+    table th,
+    table td {
+        font-size: 0.85rem;
+        padding: 0.45rem;
+    }
+
+    .details-button,
+    .delete-button {
+        padding: 0.35rem 0.7rem;
+        font-size: 0.75rem;
+    }
+
+    .search-bar {
+        gap: 1.8rem;
+    }
+}
+
+@media (max-width: 425px) {
+    .manage-sessions-box {
+        padding: 0.5rem;
+    }
+
+    table {
+        max-width: 85%;
+        margin: 0 auto;
+    }
+
+    table th,
+    table td {
+        font-size: 0.8rem;
+        padding: 0.4rem;
+    }
+
+    .details-button,
+    .delete-button {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.7rem;
+    }
+
+    .search-bar {
+        gap: 2rem;
+    }
+}

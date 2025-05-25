@@ -183,3 +183,74 @@ table tr:nth-child(odd) {
     justify-content: center;
     align-items: center;
 }
+
+@media (max-width: 768px) {
+    .role-elevator-box {
+        min-width: 100%;
+        max-width: 100%;
+        padding: 1rem;
+    }
+
+    #search-bar {
+        margin-bottom: 1.5rem; /* Add more space below the search bar */
+    }
+
+    .admins-button {
+        margin-bottom: 1rem; /* Add space below the Admin button */
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        width: 100%;
+        border: 0;
+    }
+
+    table th,
+    table td {
+        text-align: left;
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+
+    table th {
+        font-size: 0.8rem;
+    }
+
+    .elevate-button,
+    .admins-button,
+    .remove-admin-button,
+    .kick-out-button {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 425px) {
+    .role-elevator-box {
+        padding: 0.5rem;
+    }
+
+    #search-bar {
+        margin-bottom: 1.5rem; /* Ensure consistent spacing for smaller screens */
+    }
+
+    .admins-button {
+        margin-bottom: 1rem; /* Add space below the Admin button */
+    }
+
+    table th,
+    table td {
+        font-size: 0.8rem;
+        padding: 0.4rem;
+    }
+
+    .elevate-button,
+    .admins-button,
+    .remove-admin-button,
+    .kick-out-button {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.7rem;
+    }
+}

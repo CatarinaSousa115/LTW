@@ -25,15 +25,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $bio = $_POST['bio'] ?? '';
   $experience = $_POST['availability'] ?? '';
 
-  // Check the user's current application status
-  $stmt = $pdo->prepare("SELECT application_status FROM User WHERE id = :id");
+  // Check the user's current application status and role
+  $stmt = $pdo->prepare("SELECT application_status, role FROM User WHERE id = :id");
   $stmt->bindValue(':id', $user_id, PDO::PARAM_INT);
   $stmt->execute();
   $result = $stmt->fetch(PDO::FETCH_ASSOC);
   $currentStatus = $result['application_status'] ?? '';
+  $currentRole = $result['role'] ?? '';
 
-  // Allow reapplication if the status is 'rejected' or update the status to 'pending'
-  if ($currentStatus === 'rejected' || $currentStatus === '') {
+  // Determine if the user is eligible to apply
+  if (
+    ($currentRole === 'tutee' && ($currentStatus === 'none' || $currentStatus === 'rejected')) ||
+    ($currentRole === 'probation' && $currentStatus === 'rejected')
+  ) {
     // Update the user's application status to 'pending'
     $updateStatus = $pdo->prepare("UPDATE User SET application_status = 'pending' WHERE id = :id");
     $updateStatus->bindValue(':id', $user_id, PDO::PARAM_INT);
@@ -72,8 +76,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Redirect to application pending page
     header("Location: /public/pages/application_pending.php");
     exit();
+  } elseif ($currentStatus === 'pending' || $currentStatus === 'accepted') {
+    die("You cannot apply again while your application is pending or already accepted.");
   } else {
-    die("You cannot apply again unless your previous application was rejected.");
+    die("You are not eligible to apply.");
   }
 }
 ?>

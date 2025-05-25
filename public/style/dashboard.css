@@ -229,19 +229,64 @@ body {
 
 
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
     .dashboard-section {
         padding: 1.5rem 0.5rem;
     }
 
     .card-grid {
+        display: grid;
         grid-template-columns: 1fr;
-        gap: 1.5rem;
-        max-width: 95vw;
+        gap: 1rem;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        max-width: 90%;
+        margin: 0 auto;
+        justify-items: center;
     }
 
     .card-box {
-        max-width: 95vw;
+        max-width: 95%;
         min-width: 0;
+        width: 100%;
+        height: auto;
+        padding: 0.8rem;
+    }
+
+    .card-box h2 {
+        font-size: 0.9rem;
+    }
+
+    .card-box p {
+        font-size: 0.8rem;
+    }
+
+    #clock-box {
+        display: none;
+    }
+}
+
+@media (max-width: 375px) {
+    .dashboard-section {
+        padding: 1rem 0.5rem;
+    }
+
+    .card-grid {
+        gap: 0.8rem;
+        max-width: 90%;
+    }
+
+    .card-box {
+        max-width: 80%;
+        padding: 0.6rem;
+    }
+
+    .card-box h2 {
+        font-size: 0.8rem;
+    }
+
+    .card-box p {
+        font-size: 0.7rem;
     }
 }

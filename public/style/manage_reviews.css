@@ -122,3 +122,52 @@ table tr:hover {
 .delete-button:hover {
     background: #CC0000;
 }
+
+@media (max-width: 768px) {
+    .manage-reviews-box {
+        min-width: 100%;
+        max-width: 100%;
+        padding: 1rem;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        width: 100%;
+        border: 0;
+    }
+
+    table th,
+    table td {
+        text-align: left;
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+
+    table th {
+        font-size: 0.8rem;
+    }
+
+    .delete-button {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 425px) {
+    .manage-reviews-box {
+        padding: 0.5rem;
+    }
+
+    table th,
+    table td {
+        font-size: 0.8rem;
+        padding: 0.4rem;
+    }
+
+    .delete-button {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.7rem;
+    }
+}
