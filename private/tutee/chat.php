@@ -12,11 +12,14 @@ $other_id = $_GET['with'] ?? null;
 
 if (!$other_id) die("No user selected.");
 
-$stmt = $pdo->prepare("SELECT name, photo FROM User WHERE id = ?");
+
+$stmt = $pdo->prepare("SELECT name, photo, role FROM User WHERE id = ?");
 $stmt->execute([$other_id]);
 $other_user = $stmt->fetch();
 
 if (!$other_user) die("User not found.");
+
+$is_tutor = in_array($other_user['role'] ?? '', ['tutor', 'both']);
 
 $photo_path = getUserPhotoPath($other_id, $other_user['photo']);    
 
@@ -43,7 +46,13 @@ $messages = $stmt->fetchAll();
         <main class="chat-box">
             
             <section class="user">
+                <?php if ($is_tutor): ?>
+                    <a href="/public/pages/tutorProfileViewer.php?id=<?= urlencode($other_id) ?>">
+                <?php endif; ?>
                 <img src="../../public/<?= htmlspecialchars($photo_path) ?>" alt="Profile Picture" class="profile-pic" />
+                <?php if ($is_tutor): ?>
+                    </a>
+                <?php endif; ?>
                 <h2 class='chat-username'> <?= htmlspecialchars($other_user['name']) ?></h2>
             </section>
             

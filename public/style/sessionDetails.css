@@ -12,6 +12,22 @@ body {
   color: #222;
 }
 
+.edit-button {
+  background-color: #1761FF;
+  text-decoration: none;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.edit-btn:hover {
+  background-color: #0f4c8a;
+}
+
 .session-details {
   display: flex;
   justify-content: center;
@@ -43,12 +59,14 @@ body {
 }
 
 .session-header {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  align-items: center;
   border-bottom: 1px solid #e0e6f3;
-  padding-bottom: 1rem;
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+  justify-content: space-between;
   margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
 }
 
 .tutor-info {
