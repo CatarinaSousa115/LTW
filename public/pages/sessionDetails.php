@@ -98,6 +98,17 @@ try {
     $stmt->execute();
     $session = $stmt->fetch(PDO::FETCH_ASSOC);
 
+    $isBooked = false;
+$checkAnyBookingStmt = $db->prepare("
+    SELECT 1 FROM Subscription 
+    WHERE session_id = :session_id
+    LIMIT 1
+");
+$checkAnyBookingStmt->bindParam(':session_id', $sessionId, PDO::PARAM_INT);
+$checkAnyBookingStmt->execute();
+$isBooked = (bool)$checkAnyBookingStmt->fetch(PDO::FETCH_ASSOC);
+
+
     if (!$session) {
         throw new Exception("Session not found");
     }
@@ -154,6 +165,7 @@ try {
     foreach ($reviews as $review) {
         $sessionData['reviews'][] = [
             'author' => htmlspecialchars($review['author']),
+            'isBooked' => $isBooked,
             'rating' => (int)$review['rating'],
             'content' => htmlspecialchars($review['content']),
             'date' => date('M j, Y', strtotime($review['created_at'])),
@@ -192,9 +204,6 @@ try {
 
       <div class="session-header">
         <h1 id="sessionTitle"></h1>
-        <?php if ($isLoggedIn && ($_SESSION['user_id'] === $session['tutor_id'] || (isset($_SESSION['is_admin']) && $_SESSION['is_admin']))): ?>
-          <a href="/private/editSession.php?id=<?php echo $session['id']; ?>" class="edit-button">Edit Session</a>
-        <?php endif; ?>
       </div>
 
       <div class="session-content">
@@ -241,13 +250,14 @@ try {
 
 
 <?php if ($isLoggedIn): ?>
-  <button id="bookButton" class="book-button">Book This Session (<span id="sessionPrice" ></span>€)</button>
-
-  <?php else: ?>
-    <div class="login-prompt">
-      <p>You need to <a href="login.php">log in</a> to book this session.</p>
-    </div>
-    <?php endif; ?>
+  <button id="bookButton" class="book-button <?php echo $isBooked ? 'booked' : ''; ?>">
+    <?php echo $isBooked ? 'Already Booked' : 'Book This Session'; ?> (<span id="sessionPrice"></span>€)
+  </button>
+<?php else: ?>
+  <div class="login-prompt">
+    <p>You need to <a href="login.php">log in</a> to book this session.</p>
+  </div>
+<?php endif; ?>
     
     <div class="section">
       <h3>Session Reviews</h3>
@@ -356,6 +366,13 @@ try {
 
       document.addEventListener('DOMContentLoaded', function() {
         const bookButton = document.getElementById("bookButton");
+  
+  if (bookButton && session.isBooked) {
+    bookButton.disabled = true;
+    bookButton.addEventListener("click", function(e) {
+      e.preventDefault();
+    });
+  }
         const paymentModal = document.getElementById("paymentModal");
         const paymentAmount = document.getElementById("paymentAmount");
         const closeModalBtn = document.getElementById("closeModalBtn");
@@ -409,6 +426,35 @@ try {
               paymentMessage.textContent = "Please fill in all payment details";
               return;
             }
+
+            const cardRegex = /^\d{16}$/;
+const cvvRegex = /^\d{3}$/;
+const expiryRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+
+if (!cardRegex.test(cardNumber)) {
+  paymentMessage.textContent = "Card number must be 16 digits";
+  return;
+}
+
+if (!cvvRegex.test(cvv)) {
+  paymentMessage.textContent = "CVV must be 3 digits";
+  return;
+}
+
+if (!expiryRegex.test(expiryDate)) {
+  paymentMessage.textContent = "Expiry must be in MM/YY format";
+  return;
+}
+
+const [mm, yy] = expiryDate.split('/');
+const expMonth = parseInt(mm, 10);
+const expYear = parseInt(yy, 10) + 2000;
+const now = new Date();
+const expiry = new Date(expYear, expMonth);
+if (expiry <= now) {
+  paymentMessage.textContent = "Card is expired";
+  return;
+}
             
             submitPaymentBtn.disabled = true;
             submitPaymentBtn.textContent = "Processing...";
@@ -454,6 +500,7 @@ try {
         form.addEventListener("submit", (e) => {
         });
       }
+      
       </script>
 
 <!-- Payment Modal -->

@@ -39,7 +39,7 @@ if (isset($_SESSION['user_id'])) {
                     <a href="/public/pages/sessionsPage.php">Sessions</a>
                     <a href="/public/pages/tutorsPage.php">Tutors</a>
                     <a href="/private/tutee/schedule.php">Schedule</a>
-                    <a href="">Payments</a>
+                    <a href="/private/tutee/payments.php">Payments</a>
                     <a href="/public/pages/applyPage.php">Apply</a>
                     <a href="/private/tutee/inbox.php">Inbox</a>
                     <a href="/private/tutee/profile.php" class="button-link">Profile</a>
@@ -53,7 +53,7 @@ if (isset($_SESSION['user_id'])) {
                     <a href="/public/pages/tutorsPage.php">Tutors</a>
                     <a href="/private/tutee/schedule.php">Schedule</a>
                     <a href="/private/mySessions.php">My Sessions</a>
-                    <a href="">Payments</a>
+                    <a href="/private/tutee/payments.php">Payments</a>
                     <a href="/private/tutee/inbox.php">Inbox</a>
                     <a href="/private/tutee/profile.php" class="button-link">Profile</a>
                     <a href="/public/pages/logout.php" id="logout-btn" class="logout-btn">Logout</a>
@@ -64,7 +64,7 @@ if (isset($_SESSION['user_id'])) {
                     <a href="/private/dashboard.php">Dashboard</a>
                     <a href="/private/tutee/schedule.php">Schedule</a>
                     <a href="/private/mySessions.php">My Sessions</a>
-                    <a href="">Payments</a>
+                    <a href="/private/tutee/payments.php">Payments</a>
                     <?php if ($isAdmin): ?>
                         <!-- ADMIN HEADER -->
                     <?php endif; ?>
