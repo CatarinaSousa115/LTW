@@ -75,6 +75,36 @@ body {
     margin-bottom: 10px;
 }
 
+.sessionDescription.expanded {
+    display: block;
+}
+
+.read-more-toggle {
+    background: none;
+    border: none;
+    color: #0066cc;
+    cursor: pointer;
+    padding: 0;
+    margin-top: 5px;
+}
+.price-range {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.price-range input {
+    width: 80px;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.price-range input:focus {
+    border-color: #1761FF;
+    box-shadow: 0 0 0 3px rgba(23, 97, 255, 0.2);
+    outline: none;
+}
+
 .selectors {
     display: flex;
     flex-wrap: wrap;
@@ -155,9 +185,9 @@ body {
 .tutorImageContainer {
     position: relative;
     width: 100%;
-    height: 180px; /* Fixed height for consistency */
+    height: 180px; 
     margin-bottom: 15px;
-    border-radius: 12px; /* Slightly rounded corners */
+    border-radius: 12px; 
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
@@ -180,7 +210,7 @@ body {
     border-radius: 0 0 12px 12px;
 }
 
-/* Hover effects */
+
 .sessionCard:hover .tutorImage {
     transform: scale(1.05);
 }
@@ -189,10 +219,10 @@ body {
     background: linear-gradient(to bottom, transparent, rgba(23,97,255,0.3));
 }
 
-/* Truncated description with fade effect */
-.sessionInfo p:nth-of-type(1) { /* Target the description paragraph */
+
+.sessionInfo p:nth-of-type(1) { 
     position: relative;
-    max-height: 6em; /* Show about 5 lines of text (1.2em line-height × 5) */
+    max-height: 6em; 
     overflow: hidden;
     margin-bottom: 1em;
     line-height: 1.3em;
@@ -209,7 +239,6 @@ body {
     pointer-events: none;
 }
 
-/* Add a "Read more" button that can expand the text */
 .sessionInfo .read-more-toggle {
     display: inline-block;
     color: #1761FF;
@@ -225,7 +254,6 @@ body {
     text-decoration: underline;
 }
 
-/* Expanded state when JavaScript adds .expanded class */
 .sessionInfo p.expanded {
     max-height: none;
 }
@@ -234,7 +262,6 @@ body {
     display: none;
 }
 
-/* ... (keep all your existing styles below) ... */
 .sessionInfo {
     flex-grow: 1;
     margin-bottom: 15px;
@@ -360,4 +387,11 @@ body {
         width: 100%;
         max-width: 250px;
     }
+}
+
+.error {
+    color: red;
+    padding: 20px;
+    border: 1px solid red;
+    margin: 20px;
 }

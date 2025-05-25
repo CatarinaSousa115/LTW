@@ -41,20 +41,30 @@ $sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <div id="header-placeholder"></div>
 
-    <h1>📅 My Schedule</h1>
+    <main class="schedule-container">
+        <h1>📅 My Schedule</h1>
 
-    <?php if (empty($sessions)): ?>
-        <p>You have no upcoming sessions.</p>
-    <?php else: ?>
-        <?php foreach ($sessions as $session): ?>
-            <div class="session">
-                <h3><?= htmlspecialchars($session['subject']) ?></h3>
-                <p><strong>Tutor:</strong> <?= htmlspecialchars($session['tutor']) ?></p>
-                <p><strong>Date:</strong> <?= date('Y-m-d', strtotime($session['start_time'])) ?></p>
-                <p><strong>Time:</strong> <?= date('H:i', strtotime($session['start_time'])) ?> - <?= date('H:i', strtotime($session['end_time'])) ?></p>
+        <?php if (isset($_SESSION['role']) && in_array($_SESSION['role'], ['tutor', 'admin', 'both'])): ?>
+                <a href="/private/createSession.php" class="newSession">+ Create New Session</a>
+        <?php endif; ?>
+
+        <?php if (empty($sessions)): ?>
+            <p>You have no upcoming sessions.</p>
+        <?php else: ?>
+            <div class="sessions">
+            <?php foreach ($sessions as $session): ?>
+                <a class="session-link" href="/public/pages/sessionDetails.php?id=<?= $session['id'] ?>">
+                    <div class="session">
+                        <h3><?= htmlspecialchars($session['subject']) ?></h3>
+                        <p><strong>Tutor:</strong> <?= htmlspecialchars($session['tutor']) ?></p>
+                        <p><strong>Date:</strong> <?= date('Y-m-d', strtotime($session['start_time'])) ?></p>
+                        <p><strong>Time:</strong> <?= date('H:i', strtotime($session['start_time'])) ?> - <?= date('H:i', strtotime($session['end_time'])) ?></p>
+                    </div>
+                </a>
+            <?php endforeach; ?>
             </div>
-        <?php endforeach; ?>
-    <?php endif; ?>
+        <?php endif; ?>
+            </main>
 
     <script>
         fetch('/public/pages/header.php')

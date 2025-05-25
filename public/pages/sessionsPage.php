@@ -1,3 +1,8 @@
+<?php
+    session_start();
+    $userId = $_SESSION['user_id'] ?? null;
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,47 +12,7 @@
     <link rel="stylesheet" href="../style/sessionsPage.css">
     <link rel="stylesheet" href="../style/header.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        .error {
-            color: red;
-            padding: 20px;
-            border: 1px solid red;
-            margin: 20px;
-        }
-        .sessionDescription {
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .sessionDescription.expanded {
-            display: block;
-        }
-        .read-more-toggle {
-            background: none;
-            border: none;
-            color: #0066cc;
-            cursor: pointer;
-            padding: 0;
-            margin-top: 5px;
-        }
-        .price-range {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .price-range input {
-            width: 80px;
-            padding: 8px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-        }
-        .price-range input:focus {
-            border-color: #1761FF;
-            box-shadow: 0 0 0 3px rgba(23, 97, 255, 0.2);
-            outline: none;
-        }
-    </style>
+
 </head>
 <body>
     <div id="header-placeholder"></div>
@@ -148,11 +113,13 @@
                     TutoringSession ts
                 JOIN 
                     User u ON ts.user_id = u.id
+                LEFT JOIN 
+                    Subscription s ON ts.id = s.session_id AND s.user_id = :currentUserId
             ";
 
             // Add WHERE clauses
             $whereClauses = [];
-            $params = [];
+            $params = [':currentUserId' => $userId];
 
             if ($subjectFilter) {
                 $whereClauses[] = "ts.id IN (SELECT session_id FROM SessionCategory WHERE category_id = :subject)";
@@ -176,6 +143,9 @@
                 $whereClauses[] = "ts.price <= :maxPrice";
                 $params[':maxPrice'] = $maxPriceFilter;
             }
+
+            // Exclude sessions the user is already subscribed to
+            $whereClauses[] = "s.user_id IS NULL";
 
             if (!empty($whereClauses)) {
                 $query .= " WHERE " . implode(" AND ", $whereClauses);
