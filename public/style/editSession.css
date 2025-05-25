@@ -149,4 +149,78 @@ button {
   .session-card {
     padding: 1.5rem;
   }
+
+  .session-header h1 {
+    font-size: 1.5rem;
+  }
+
+  label {
+    font-size: 0.9rem;
+  }
+
+  label input[type="text"],
+  label input[type="number"],
+  label input[type="datetime-local"],
+  label input[type="file"],
+  label textarea {
+    font-size: 0.9rem;
+    padding: 8px 10px;
+  }
+
+  .description textarea {
+    min-height: 120px;
+  }
+
+  button {
+    font-size: 0.9rem;
+    padding: 10px 20px;
+  }
+
+  .error-message,
+  .success-message {
+    font-size: 0.9rem;
+    padding: 0.8rem;
+  }
+}
+
+@media (max-width: 425px) {
+  .session-details {
+    padding: 1.5rem 1rem;
+  }
+
+  .session-card {
+    padding: 1rem;
+  }
+
+  .session-header h1 {
+    font-size: 1.3rem;
+  }
+
+  label {
+    font-size: 0.85rem;
+  }
+
+  label input[type="text"],
+  label input[type="number"],
+  label input[type="datetime-local"],
+  label input[type="file"],
+  label textarea {
+    font-size: 0.85rem;
+    padding: 6px 8px;
+  }
+
+  .description textarea {
+    min-height: 100px;
+  }
+
+  button {
+    font-size: 0.85rem;
+    padding: 8px 16px;
+  }
+
+  .error-message,
+  .success-message {
+    font-size: 0.85rem;
+    padding: 0.6rem;
+  }
 }

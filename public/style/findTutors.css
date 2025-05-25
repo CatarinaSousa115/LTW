@@ -237,16 +237,82 @@ body {
     pointer-events: none;
 }
 
-@media (max-width: 600px) {
-    #tutorList {
-        display: flex;
+@media (max-width: 768px) {
+    #tutorSearch {
+        padding: 1.5rem 1rem;
+    }
+
+    #tutorSearch h1 {
+        font-size: 1.5rem;
+    }
+
+    .selectors {
         flex-direction: column;
         align-items: center;
+    }
+
+    .selectors>div {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    #tutorList {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        padding: 1.5rem;
+    }
+
+    .tutorCard {
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    .tutorInfo h3 {
+        font-size: 1.1rem;
+    }
+
+    .tutorInfo p {
+        font-size: 0.9rem;
+    }
+
+    .viewProfile {
+        font-size: 0.9rem;
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 425px) {
+    #tutorSearch {
+        padding: 1rem;
+    }
+
+    #tutorSearch h1 {
+        font-size: 1.3rem;
+    }
+
+    .selectors>div {
+        max-width: 100%;
+    }
+
+    #tutorList {
+        gap: 10px;
         padding: 1rem;
     }
 
     .tutorCard {
-        max-width: 90%;
+        padding: 10px;
+    }
+
+    .tutorInfo h3 {
+        font-size: 1rem;
+    }
+
+    .tutorInfo p {
+        font-size: 0.85rem;
+    }
+
+    .viewProfile {
+        font-size: 0.85rem;
+        padding: 8px 16px;
     }
 }
-

@@ -87,6 +87,7 @@ body {
     padding: 0;
     margin-top: 5px;
 }
+
 .price-range {
     display: flex;
     align-items: center;
@@ -99,6 +100,7 @@ body {
     border-radius: 5px;
     border: 1px solid #ccc;
 }
+
 .price-range input:focus {
     border-color: #1761FF;
     box-shadow: 0 0 0 3px rgba(23, 97, 255, 0.2);
@@ -185,9 +187,9 @@ body {
 .tutorImageContainer {
     position: relative;
     width: 100%;
-    height: 180px; 
+    height: 180px;
     margin-bottom: 15px;
-    border-radius: 12px; 
+    border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
@@ -199,30 +201,27 @@ body {
     transition: transform 0.4s ease;
 }
 
-/* Gradient fade overlay */
 .tutorImageOverlay {
     position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
     height: 40%;
-    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.5));
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5));
     border-radius: 0 0 12px 12px;
 }
-
 
 .sessionCard:hover .tutorImage {
     transform: scale(1.05);
 }
 
 .sessionCard:hover .tutorImageOverlay {
-    background: linear-gradient(to bottom, transparent, rgba(23,97,255,0.3));
+    background: linear-gradient(to bottom, transparent, rgba(23, 97, 255, 0.3));
 }
 
-
-.sessionInfo p:nth-of-type(1) { 
+.sessionInfo p:nth-of-type(1) {
     position: relative;
-    max-height: 6em; 
+    max-height: 6em;
     overflow: hidden;
     margin-bottom: 1em;
     line-height: 1.3em;

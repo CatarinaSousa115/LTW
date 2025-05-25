@@ -46,7 +46,6 @@ body {
   flex-direction: column;
 }
 
-
 #Welcome {
   background-color: #1760ff50;
   display: flex;
@@ -55,58 +54,56 @@ body {
   padding: 2rem 2rem 0;
   text-align: start;
   flex-wrap: wrap;
-
   align-items: center;
   justify-content: center;
+}
 
-  #text {
-    flex: 1;
-    max-width: 600px;
+#Welcome #text {
+  flex: 1;
+  max-width: 600px;
+}
 
-    h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 1.5rem;
-    }
+#Welcome #text h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
 
-    p {
-      font-weight: 500;
-      margin-bottom: 1.5rem;
-      align-items: start;
-    }
-  }
+#Welcome #text p {
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  align-items: start;
+}
 
-  #applyBtn {
-    text-decoration: none;
-    text-align: center;
-    width: auto;
-    font-size: 1rem;
-    align-self: center;
-    color: white;
-    background-color: #1760ff;
-    border: none;
-    border-radius: 5px;
-    display: inline-block;
-    margin: 1rem auto 0 auto;
-    padding: 10px 20px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+#Welcome #applyBtn {
+  text-decoration: none;
+  text-align: center;
+  width: auto;
+  font-size: 1rem;
+  align-self: center;
+  color: white;
+  background-color: #1760ff;
+  border: none;
+  border-radius: 5px;
+  display: inline-block;
+  margin: 1rem auto 0 auto;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
 
-    &:hover {
-      background-color: #0f4c8a;
-    }
-  }
+#Welcome #applyBtn:hover {
+  background-color: #0f4c8a;
+}
 
-  #onlineTutor {
-    flex: 2;
-    width: 40%;
-    max-width: 300px;
-    height: auto;
-    border-radius: 10px;
-    margin: 2rem;
-    align-self: flex-start;
-
-  }
+#Welcome #onlineTutor {
+  flex: 2;
+  width: 40%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 10px;
+  margin: 2rem;
+  align-self: flex-start;
 }
 
 #body {
@@ -116,68 +113,65 @@ body {
   font-size: small;
   gap: 10px;
   padding: 2rem;
+}
 
-  section {
-    padding: 3rem 1.5rem;
-    max-width: 900px;
-    margin: 0px auto;
-  }
+#body section {
+  padding: 3rem 1.5rem;
+  max-width: 900px;
+  margin: 0px auto;
+}
 
-  h2 {
-    font-size: 2rem;
-    margin-bottom: 1.5rem;
-    text-align: center;
-  }
+#body h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
 
+#body .features-list {
+  list-style: none;
+  padding-left: 0;
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
 
-  .features-list {
-    li {
-      margin-bottom: 1rem;
-    }
+#body .features-list li {
+  margin-bottom: 1rem;
+}
 
-    list-style: none;
-    padding-left: 0;
-    line-height: 1.8;
-    font-size: 1.1rem;
-  }
+#body .how-it-works {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
 
-  .how-it-works {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
+#body .steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
 
-  .steps {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    margin-bottom: 2rem;
-    font-size: 1.1rem;
-  }
+#body .step h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
 
-  .step h3 {
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-  }
+#body .faq-item {
+  margin-bottom: 2rem;
+  padding-left: 0;
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
 
-  .faq-item {
-    margin-bottom: 2rem;
-    padding-left: 0;
-    line-height: 1.8;
-    font-size: 1.1rem;
-  }
-
-
-  .divider-line {
-    content: "";
-    display: block;
-    height: 2px;
-    width: 100%;
-    background: linear-gradient(to right, transparent, #595a5b50, transparent);
-    margin: 2rem 0;
-  }
-
+#body .divider-line {
+  content: "";
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(to right, transparent, #595a5b50, transparent);
+  margin: 2rem 0;
 }
 
 .final-cta {
@@ -215,11 +209,10 @@ body {
   padding: 10px 20px;
   cursor: pointer;
   transition: background-color 0.3s ease;
+}
 
-  &:hover {
-    background-color: #0f4c8a;
-  }
-
+#applyFinalBtn:hover {
+  background-color: #0f4c8a;
 }
 
 @media (max-width: 768px) {
@@ -252,7 +245,6 @@ body {
     grid-template-columns: 1fr;
     gap: 1.5rem;
     flex-direction: column;
-
   }
 
   .features-list {

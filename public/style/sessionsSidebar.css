@@ -107,7 +107,7 @@
     .profile-container {
         flex-direction: column;
     }
-    
+
     .sessions-sidebar {
         max-width: 100%;
     }
@@ -129,4 +129,62 @@
     margin-top: 4em;
     flex: 1;
     max-width: 350px;
+}
+
+@media (max-width: 768px) {
+    .profile-container {
+        flex-direction: column;
+        padding: 1.5rem;
+    }
+
+    .sessions-sidebar {
+        max-width: 100%;
+        margin-top: 2rem;
+    }
+
+    .session-card {
+        margin-bottom: 1rem;
+    }
+
+    .session-content h3 {
+        font-size: 1rem;
+    }
+
+    .meta-label,
+    .meta-value {
+        font-size: 0.85rem;
+    }
+
+    .view-button {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 425px) {
+    .profile-container {
+        padding: 1rem;
+    }
+
+    .sessions-sidebar {
+        margin-top: 1.5rem;
+    }
+
+    .session-card {
+        margin-bottom: 0.8rem;
+    }
+
+    .session-content h3 {
+        font-size: 0.9rem;
+    }
+
+    .meta-label,
+    .meta-value {
+        font-size: 0.8rem;
+    }
+
+    .view-button {
+        font-size: 0.8rem;
+        padding: 5px 10px;
+    }
 }

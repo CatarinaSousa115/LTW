@@ -116,6 +116,59 @@ body {
     font-weight: bold;
 }
 
+
 .signup-btn:hover {
     background-color: #f0f4ff;
+}
+
+@media (max-width: 768px) {
+    .login-container {
+        padding: 1.5rem;
+        max-width: 90%;
+    }
+
+    .login-form input {
+        font-size: 0.95rem;
+        padding: 8px;
+    }
+
+    .login-form button {
+        font-size: 0.95rem;
+        padding: 8px 12px;
+    }
+
+    .signup-message {
+        font-size: 0.9rem;
+    }
+
+    .signup-btn {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+}
+
+@media (max-width: 425px) {
+    .login-container {
+        padding: 1rem;
+        max-width: 95%;
+    }
+
+    .login-form input {
+        font-size: 0.85rem;
+        padding: 6px;
+    }
+
+    .login-form button {
+        font-size: 0.85rem;
+        padding: 6px 10px;
+    }
+
+    .signup-message {
+        font-size: 0.85rem;
+    }
+
+    .signup-btn {
+        font-size: 0.85rem;
+        padding: 6px 10px;
+    }
 }

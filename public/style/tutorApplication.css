@@ -90,6 +90,7 @@ button[type="submit"] {
 button[type="submit"]:hover {
   background-color: #0f4bd4;
 }
+
 .multi-select-container {
   position: relative;
   display: flex;
@@ -152,4 +153,68 @@ button[type="submit"]:hover {
 
 .suggestions li:hover {
   background-color: #f0f0f0;
+}
+
+@media (max-width: 768px) {
+  .application-container {
+    padding: 1.5rem;
+    max-width: 90%;
+  }
+
+  .application-container h2 {
+    font-size: 1.4rem;
+  }
+
+  .input-group input,
+  .input-group textarea {
+    font-size: 0.95rem;
+    padding: 8px;
+  }
+
+  button[type="submit"] {
+    font-size: 0.95rem;
+    padding: 10px;
+  }
+
+  #selected-subjects li {
+    font-size: 0.85rem;
+    padding: 4px 8px;
+  }
+
+  .suggestions li {
+    font-size: 0.85rem;
+    padding: 6px 8px;
+  }
+}
+
+@media (max-width: 425px) {
+  .application-container {
+    padding: 1rem;
+    max-width: 95%;
+  }
+
+  .application-container h2 {
+    font-size: 1.2rem;
+  }
+
+  .input-group input,
+  .input-group textarea {
+    font-size: 0.85rem;
+    padding: 6px;
+  }
+
+  button[type="submit"] {
+    font-size: 0.85rem;
+    padding: 8px;
+  }
+
+  #selected-subjects li {
+    font-size: 0.8rem;
+    padding: 3px 6px;
+  }
+
+  .suggestions li {
+    font-size: 0.8rem;
+    padding: 5px 6px;
+  }
 }
