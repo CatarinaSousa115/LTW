@@ -35,7 +35,7 @@ textarea:not([rows]) {
 }
 
 body {
-    background:#1760ff50;
+    background: #1760ff50;
     color: #333;
     display: flex;
     flex-direction: column;
@@ -77,6 +77,13 @@ table td {
     border: 1px solid #ddd;
 }
 
+table td {
+    text-align: center;
+    /* Center-align the content in table cells */
+    vertical-align: middle;
+    /* Vertically align the content to the middle */
+}
+
 table th {
     background: #1761FF;
     color: #fff;
@@ -95,14 +102,64 @@ table tr:hover {
 
 .details-button {
     background: #1761FF;
+    margin-right: 1rem;
     color: #fff;
     padding: 0.5rem 1rem;
     border-radius: 6px;
     text-decoration: none;
     font-size: 0.9rem;
     transition: background 0.3s;
+    display: inline-block;
+    /* Ensure buttons are inline elements */
 }
 
 .details-button:hover {
     background: #143B6D;
+}
+
+.search-bar {
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: flex-start;
+    gap: 0.5rem;
+}
+
+.search-bar input[type="text"] {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    width: 200px;
+}
+
+.search-bar .search-button {
+    background: #1761FF;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+.search-bar .search-button:hover {
+    background: #143B6D;
+}
+
+.delete-button {
+    background: #FF4D4D;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+    display: inline-block;
+    /* Ensure buttons are inline elements */
+}
+
+.delete-button:hover {
+    background: #CC0000;
 }
