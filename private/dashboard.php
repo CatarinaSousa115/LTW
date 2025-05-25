@@ -74,8 +74,6 @@ $user_role = get_user_role();
             <div class="card-grid">
                 <div class="card-box">
                     <h2>Upcoming</h2>
-                    <p>11:00 - 12:00</p>
-                    <p>Math Lesson</p>
                 </div>
                 <div class="card-box">
                     <h2>Profile</h2>
@@ -94,12 +92,27 @@ $user_role = get_user_role();
     <?php endif; ?>
 
     <?php if ($user_role == 'tutee'): ?>
-        <h2>Your Learning</h2>
         <ul>
-            <li><a href="/private/tutee/schedule.php">Upcoming Sessions</a></li>
-            <li><a href="/public/pages/tutorsPage.php">Book a Tutor</a></li>
-            <li><a href="/private/tutee/inbox.php">Inbox</a></li>
-            <li><a href="/private/tutee/profile.php">Profile</a></li>
+            <div class="dashboard-section">
+                <h2 class="dashboard-title">Control Panel</h2>
+
+                <div class="card-grid">
+                    <a href="/private/tutee/schedule.php" class="card-box">
+                        <h2>My Schedule</h2>
+                    </a>
+                    <a href="/public/pages/tutorsPage.php"class="card-box">
+                        <h2>Book a Tutor</h2>
+                    </a>
+                    <a href="/private/tutee/inbox.php"class="card-box">
+                        <h2>Inbox</h2>
+                    </a>
+
+                    <a href="/private/tutee/profile.php" class="card-box">
+                        <h2>My Profile</h2>
+                    </a>
+
+                </div>
+            </div>
         </ul>
     <?php endif; ?>
 

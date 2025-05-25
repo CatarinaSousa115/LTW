@@ -2,11 +2,11 @@
 session_start();
 
 require_once __DIR__ . '/../../private/auth.php';
-require_once __DIR__ . '/../../private/db.php'; // Use centralized database connection
+require_once __DIR__ . '/../../private/db.php';
 
 // Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
-  die("You must be logged in to apply as a tutor.");
+  die("You must create an account to apply as a tutor.");
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -16,60 +16,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $bio = $_POST['bio'] ?? '';
   $experience = $_POST['availability'] ?? '';
 
-    $currentRoleStmt = $db->prepare("SELECT role FROM User WHERE id = :id");
-    $currentRoleStmt->bindValue(':id', $user_id, SQLITE3_INTEGER);
-    $result = $currentRoleStmt->execute()->fetchArray(SQLITE3_ASSOC);
-    $currentRole = $result ? $result['role'] : '';
+  // Fetch the current role
+  $currentRoleStmt = $db->prepare("SELECT role FROM User WHERE id = :id");
+  $currentRoleStmt->bindValue(':id', $user_id, SQLITE3_INTEGER);
+  $result = $currentRoleStmt->execute()->fetchArray(SQLITE3_ASSOC);
+  $currentRole = $result ? $result['role'] : '';
 
-    if ($currentRole === 'tutee') {
-        $newRole = 'both';
-    } else {
-        $newRole = 'tutor';
-    }
-
-  // Update application_status to 'pending'
-  $updateStatus = $pdo->prepare("UPDATE User SET application_status = 'pending' WHERE id = :id");
-  $updateStatus->bindValue(':id', $user_id, PDO::PARAM_INT);
-  $updateStatus->execute();
-
-  // Insert application data into TutorApplication table
-  $insertApplication = $pdo->prepare("INSERT INTO TutorApplication (user_id, bio, experience, status) VALUES (:id, :bio, :exp, 'Pending')");
-  $insertApplication->bindValue(':id', $user_id, PDO::PARAM_INT);
-  $insertApplication->bindValue(':bio', $bio, PDO::PARAM_STR);
-  $insertApplication->bindValue(':exp', $experience, PDO::PARAM_STR);
-  $insertApplication->execute();
-    // Update user to tutor and update bio/experience
-    $update = $db->prepare("UPDATE User SET role = :role, bio = :bio, experience = :exp WHERE id = :id");
-    $update->bindValue(':role', $newRole, SQLITE3_TEXT);
-    $update->bindValue(':bio', $bio, SQLITE3_TEXT);
-    $update->bindValue(':exp', $experience, SQLITE3_TEXT);
-    $update->bindValue(':id', $user_id, SQLITE3_INTEGER);
-    $update->execute();
-
-  // Process subjects
-  $subjectList = array_map('trim', explode(',', $subjects));
-
-  foreach ($subjectList as $subject) {
-    // Insert category if not exists
-    $insertCategory = $pdo->prepare("INSERT OR IGNORE INTO Category (name) VALUES (:name)");
-    $insertCategory->bindValue(':name', $subject, PDO::PARAM_STR);
-    $insertCategory->execute();
-
-    // Get category ID
-    $getCategoryId = $pdo->prepare("SELECT id FROM Category WHERE name = :name");
-    $getCategoryId->bindValue(':name', $subject, PDO::PARAM_STR);
-    $getCategoryId->execute();
-    $category = $getCategoryId->fetch(PDO::FETCH_ASSOC);
-    $categoryId = $category['id'];
-
-    // Link user to category
-    $linkUserCategory = $pdo->prepare("INSERT OR IGNORE INTO UserCategory (user_id, category_id) VALUES (:uid, :cid)");
-    $linkUserCategory->bindValue(':uid', $user_id, PDO::PARAM_INT);
-    $linkUserCategory->bindValue(':cid', $categoryId, PDO::PARAM_INT);
-    $linkUserCategory->execute();
+  // Update the role and application status
+  if ($currentRole === 'tutee') {
+    $newRole = 'tutee'; // Keep the user as a tutee
+    $applicationStatus = 'pending'; // Set application status to pending
+  } else {
+    die("You cannot apply to be a tutor with your current role.");
   }
 
-  // Redirect to application pending page
+  // Update the user's application status
+  $updateStatus = $db->prepare("UPDATE User SET application_status = :status WHERE id = :id");
+  $updateStatus->bindValue(':status', $applicationStatus, SQLITE3_TEXT);
+  $updateStatus->bindValue(':id', $user_id, SQLITE3_INTEGER);
+  $updateStatus->execute();
+
+  // Insert the application into the TutorApplication table
+  $insertApplication = $db->prepare("INSERT INTO TutorApplication (user_id, bio, experience, status) VALUES (:id, :bio, :exp, 'Pending')");
+  $insertApplication->bindValue(':id', $user_id, SQLITE3_INTEGER);
+  $insertApplication->bindValue(':bio', $bio, SQLITE3_TEXT);
+  $insertApplication->bindValue(':exp', $experience, SQLITE3_TEXT);
+  $insertApplication->execute();
+
+  // Redirect to the application pending page
   header("Location: /public/pages/application_pending.php");
   exit();
 }
