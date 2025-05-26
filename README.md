@@ -32,5 +32,5 @@
 
 ## Credentials
 
-- bob@axample.com/pass1234 (admin)
+- bob@axample.com/pass123 (admin)
 - alice@example.com/pass123 (tutor)
