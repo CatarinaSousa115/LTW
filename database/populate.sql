@@ -161,7 +161,7 @@ INSERT INTO "Category" ("id", "name") VALUES
 (12, 'Spanish'),
 (13, 'French'),
 (14, 'Public Speaking'),
-(15, 'Marketing');
+(15, 'Marketing'),
 (16, 'History'),
 (17, 'Geography'),
 (18, 'Economics'),
@@ -191,7 +191,7 @@ INSERT INTO "Category" ("id", "name") VALUES
 (42, 'Resume Writing'),
 (43, 'Entrepreneurship'),
 (44, 'Business Strategy'),
-(45, 'Project Management');
+(45, 'Project Management'),
 (46, 'Statistics'),
 (47, 'Algebra'),
 (48, 'Geometry'),
@@ -246,7 +246,7 @@ INSERT INTO "Category" ("id", "name") VALUES
 (97, 'Baking & Pastry'),
 (98, 'Gardening'),
 (99, 'DIY & Crafts'),
-(100, 'Parenting');
+(100, 'Parenting'),
 (101, 'Artificial Intelligence'),
 (102, 'Deep Learning'),
 (103, 'Natural Language Processing'),

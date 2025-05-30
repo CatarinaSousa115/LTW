@@ -1,13 +1,38 @@
-# ltw01g06
+# EUREKA - Online Tutoring Platform
+
+## Final Grade: **17.2 / 20.0**
+
+## Team
+
+- **Ana Catarina Monteiro de Sousa** ([up202306419](https://sigarra.up.pt/feup/pt/fest_geral.cursos_list?pv_num_unico=202306419)) — **17.2**
+- **Matilde de Sá Nogueira de Sousa** ([up202305502](https://sigarra.up.pt/feup/pt/fest_geral.cursos_list?pv_num_unico=202305502)) — **17.2**
+- **Vitor de Sá Carneiro Bizarro** ([up202007888](https://sigarra.up.pt/feup/pt/fest_geral.cursos_list?pv_num_unico=202007888)) — **16.2**
+
+---
+
+## Description
+
+**EUREKA** is a comprehensive online tutoring ecosystem designed to bridge the gap between academic expertise and student needs. Developed as part of the LTW course, the platform empowers tutors to share their knowledge across diverse subjects while providing tutees with a streamlined interface to discover, book, and attend personalized learning sessions.
+
+Key architectural highlights include a robust session management system, a secure messaging infrastructure for seamless coordination, and a transparent review system that ensures high-quality educational standards. Whether mastering complex mathematics or exploring creative arts, EUREKA provides the tools necessary for an effective and flexible learning experience.
+
+## Technologies Used
+
+- **Backend:** PHP
+- **Database:** SQLite
+- **Frontend:** Vanilla CSS, JavaScript
+- **Styling:** Custom CSS with a focus on responsiveness
 
 ## Features
 
 **User:**
+
 - [x] Register a new account.
 - [x] Log in and out.
 - [x] Edit their profile, including their name, username, password, and email.
 
 **Freelancers:**
+
 - [x] List new services, providing details such as category, pricing, delivery time, and service description, along with images or videos.
 - [x] Track and manage their offered services.
 - [x] Respond to inquiries from clients regarding their services and provide custom offers if needed.
@@ -27,10 +52,18 @@
 
 ## Running
 
-    sqlite3 database/database.db < database/populate.sql
-    php -S localhost:9000
+1. Initialize the database:
+   ```bash
+   sqlite3 database/database.db < database/create.sql
+   sqlite3 database/database.db < database/populate.sql
+   ```
+2. Start the PHP server:
+   ```bash
+   php -S localhost:9000
+   ```
 
 ## Credentials
 
-- bob@axample.com/pass123 (admin)
-- alice@example.com/pass123 (tutor)
+- **Admin:** `bob@example.com` / `pass123`
+- **Tutor:** `alice@example.com` / `pass123`
+- **Tutee:** `david@example.com` / `pass123`
