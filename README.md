@@ -1,69 +1,133 @@
-# EUREKA - Online Tutoring Platform
+# EUREKA - Plataforma de Tutoria Online
 
-## Final Grade: **17.2 / 20.0**
+[English Version](README_EN.md)
 
-## Team
+> Um ecossistema de tutoria online que liga tutores e tutorandos para sessões de aprendizagem personalizadas.
 
-- **Ana Catarina Monteiro de Sousa** ([up202306419](https://sigarra.up.pt/feup/pt/fest_geral.cursos_list?pv_num_unico=202306419)) — **17.2**
-- **Matilde de Sá Nogueira de Sousa** ([up202305502](https://sigarra.up.pt/feup/pt/fest_geral.cursos_list?pv_num_unico=202305502)) — **17.2**
-- **Vitor de Sá Carneiro Bizarro** ([up202007888](https://sigarra.up.pt/feup/pt/fest_geral.cursos_list?pv_num_unico=202007888)) — **16.2**
+## Autores
 
----
+| Nome                            | E-Mail                   | Nota |
+| ------------------------------- | ------------------------ | ---- |
+| Ana Catarina Monteiro de Sousa  | up202306419@edu.fe.up.pt | 17.2 |
+| Matilde de Sá Nogueira de Sousa | up202305502@edu.fe.up.pt | 17.2 |
+| Vitor de Sá Carneiro Bizarro    | up202007888@edu.fe.up.pt | 16.2 |
 
-## Description
+## Contexto Académico
 
-**EUREKA** is a comprehensive online tutoring ecosystem designed to bridge the gap between academic expertise and student needs. Developed as part of the LTW course, the platform empowers tutors to share their knowledge across diverse subjects while providing tutees with a streamlined interface to discover, book, and attend personalized learning sessions.
+- **Unidade Curricular:** LTW (Laboratório de Tecnologias Web)
+- **Instituição:** FEUP — Faculdade de Engenharia da Universidade do Porto
+- **Ano/Semestre:** 2024/2025 — 2.º semestre
+- **Nota obtida:** 17.2 / 20.0
 
-Key architectural highlights include a robust session management system, a secure messaging infrastructure for seamless coordination, and a transparent review system that ensures high-quality educational standards. Whether mastering complex mathematics or exploring creative arts, EUREKA provides the tools necessary for an effective and flexible learning experience.
+## Descrição
 
-## Technologies Used
+**EUREKA** é um ecossistema completo de tutoria online, pensado para fazer a ponte entre o conhecimento académico e as necessidades dos estudantes. Desenvolvida no âmbito da unidade curricular de LTW, a plataforma permite aos tutores partilhar o seu conhecimento em diversas áreas, oferecendo aos tutorandos uma interface simples para descobrir, reservar e frequentar sessões de aprendizagem personalizadas.
+
+Os principais destaques arquitetónicos incluem um sistema robusto de gestão de sessões, uma infraestrutura de mensagens segura para coordenação entre utilizadores, e um sistema de avaliações transparente que garante um elevado padrão educativo. Desde matemática avançada a artes criativas, o EUREKA fornece as ferramentas necessárias para uma experiência de aprendizagem eficaz e flexível.
+
+### Funcionalidades
+
+**Utilizador:**
+
+- [x] Registar uma nova conta.
+- [x] Iniciar e terminar sessão.
+- [x] Editar o perfil, incluindo nome, username, password e email.
+
+**Freelancers (tutores):**
+
+- [x] Listar novos serviços, com detalhes como categoria, preço, tempo de entrega e descrição, além de imagens ou vídeos.
+- [x] Acompanhar e gerir os serviços oferecidos.
+- [x] Responder a pedidos de clientes sobre os seus serviços e propor ofertas personalizadas, se necessário.
+- [x] Marcar serviços como concluídos após a entrega.
+
+**Clientes (tutorandos):**
+
+- [x] Explorar serviços usando filtros como categoria, preço e classificação.
+- [x] Contactar freelancers para tirar dúvidas ou pedir encomendas personalizadas.
+- [x] Contratar freelancers e avançar para o checkout (simulação do processo de pagamento).
+- [x] Deixar classificações e avaliações para serviços concluídos.
+
+**Administradores:**
+
+- [x] Promover um utilizador a administrador.
+- [ ] Introduzir novas categorias de serviços e outras entidades relevantes.
+- [x] Supervisionar e garantir o bom funcionamento de todo o sistema.
+
+## Tecnologias Utilizadas
 
 - **Backend:** PHP
-- **Database:** SQLite
-- **Frontend:** Vanilla CSS, JavaScript
-- **Styling:** Custom CSS with a focus on responsiveness
+- **Base de dados:** SQLite
+- **Frontend:** CSS puro, JavaScript
+- **Estilo:** CSS personalizado com foco em responsividade
 
-## Features
+## Estrutura do Projeto
 
-**User:**
+```text
+.
+├── database/
+│   ├── create.sql          # Definição do esquema
+│   ├── database.db         # Base de dados SQLite
+│   ├── migrate.sql         # Migrações
+│   ├── populate.sql        # Dados iniciais
+│   ├── setup.sh            # Script de configuração
+│   ├── setup_clean.sh      # Script de configuração (reset)
+│   └── triggers.sql        # Triggers da base de dados
+├── private/                # Código PHP não exposto diretamente
+│   ├── admin/              # Funcionalidades de administração (revisão de candidaturas, gestão de sessões e avaliações, pagamentos, elevação de utilizadores)
+│   ├── tutee/               # Funcionalidades do tutorando (chat, mensagens, pagamentos, perfil, horário)
+│   ├── auth.php
+│   ├── createSession.php
+│   ├── dashboard.php
+│   ├── db.php
+│   ├── editSession.php
+│   ├── index.php
+│   ├── mySessions.php
+│   ├── subscribe.php
+│   └── tutors.json
+├── public/                 # Recursos públicos
+│   ├── images/             # Imagens (candidaturas, página principal, sessões, tutores)
+│   ├── js/                 # Scripts do frontend (autocomplete, relógio, filtros, header)
+│   ├── pages/               # Páginas PHP/HTML (login, signup, sessões, perfis, candidatura a tutor, etc.)
+│   ├── style/               # Folhas de estilo CSS por página/componente
+│   └── tutors.json
+├── index.html
+├── start-server.sh          # Script para arrancar o servidor
+├── update_passwords.php
+└── README.md
+```
 
-- [x] Register a new account.
-- [x] Log in and out.
-- [x] Edit their profile, including their name, username, password, and email.
+## Requisitos
 
-**Freelancers:**
+- PHP (com o servidor de desenvolvimento embutido)
+- SQLite 3
 
-- [x] List new services, providing details such as category, pricing, delivery time, and service description, along with images or videos.
-- [x] Track and manage their offered services.
-- [x] Respond to inquiries from clients regarding their services and provide custom offers if needed.
-- [x] Mark services as completed once delivered.
+## Como Compilar / Executar
 
-**Clients:**
-- [x] Browse services using filters like category, price, and rating.
-- [x] Engage with freelancers to ask questions or request custom orders.
-- [x] Hire freelancers and proceed to checkout (simulate payment process).
-- [x] Leave ratings and reviews for completed services.
+### 1. Inicializar a base de dados
 
-**Admins:**
-- [x] Elevate a user to admin status.
-- [ ] Introduce new service categories and other pertinent entities.
-- [x] Oversee and ensure the smooth operation of the entire system.
+```bash
+sqlite3 database/database.db < database/create.sql
+sqlite3 database/database.db < database/populate.sql
+```
 
+### 2. Iniciar o servidor PHP
 
-## Running
+```bash
+php -S localhost:9000
+```
 
-1. Initialize the database:
-   ```bash
-   sqlite3 database/database.db < database/create.sql
-   sqlite3 database/database.db < database/populate.sql
-   ```
-2. Start the PHP server:
-   ```bash
-   php -S localhost:9000
-   ```
+Depois abrir `http://localhost:9000` no browser.
 
-## Credentials
+## Como Usar
+
+Iniciar sessão com uma das contas pré-criadas abaixo para explorar a plataforma como tutorando, tutor ou administrador.
+
+### Credenciais
 
 - **Admin:** `bob@example.com` / `pass123`
 - **Tutor:** `alice@example.com` / `pass123`
-- **Tutee:** `david@example.com` / `pass123`
+- **Tutorando:** `david@example.com` / `pass123`
+
+## Notas Adicionais
+
+O papel de administrador suporta atualmente a promoção de utilizadores e a supervisão do sistema; a adição de novas categorias de serviços e outras entidades através do painel de administração ainda não está implementada.
